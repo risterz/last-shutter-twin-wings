@@ -1,0 +1,19 @@
+{
+  "name": "last-shutter-twin-wings",
+  "version": "1.0.0",
+  "description": "Twin Wings: local WebGL host, two-guard relay and Cloudflare Worker",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "start": "node server/server.js",
+    "pack": "node server/pack.js",
+    "dev": "wrangler dev --local",
+    "test": "node --test server/test/*.test.js",
+    "test:worker": "node server/test/worker-smoke.js",
+    "test:soak": "node server/test/soak.js",
+    "check:worker": "wrangler deploy --dry-run"
+  },
+  "dependencies": { "ws": "8.23.2" },
+  "devDependencies": { "wrangler": "4.173.1" }
+}

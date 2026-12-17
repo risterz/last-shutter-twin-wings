@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ms-MY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b0b">
+  <meta name="referrer" content="no-referrer">
+  <title>Last Shutter: Twin Wings · Karya Risterz</title>
+  <meta name="description" content="Last Shutter: Twin Wings — 2-player online co-op horror in Galeri Seri, Kuala Lumpur. Made by Risterz.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Last Shutter: Twin Wings · Made by Risterz">
+  <meta property="og:description" content="Two night security guards on one closing shift at Galeri Seri, Kuala Lumpur. Play solo or 2-player online co-op in your browser.">
+  <meta property="og:image" content="/lift-04.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Last Shutter: Twin Wings · Made by Risterz">
+  <meta name="twitter:description" content="Two night security guards on one closing shift at Galeri Seri, Kuala Lumpur.">
+  <meta name="twitter:image" content="/lift-04.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23080b0b'/%3E%3Crect x='10' y='12' width='44' height='7' rx='2' fill='%23e1c452'/%3E%3Crect x='10' y='24' width='44' height='7' rx='2' fill='%23222b2b'/%3E%3Crect x='10' y='36' width='44' height='7' rx='2' fill='%23222b2b'/%3E%3Ccircle cx='49' cy='51' r='4' fill='%23d94444'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="lobby.css">
+  <script defer src="lobby.js"></script>
+</head>
+<body>
+  <canvas id="unity-canvas" width="1280" height="720" tabindex="-1" aria-label="Permainan Last Shutter" data-en-aria="Last Shutter game"></canvas>
+  <main id="lobby">
+    <div class="still" aria-hidden="true"></div>
+    <header>
+      <span class="location"><i></i> Galeri Seri <b>/</b> Kuala Lumpur</span>
+      <span class="camera">REC <b>·</b> <span data-en="Lift 04">Lif 04</span> <b>/</b> 02:17</span>
+      <div class="language-picker">
+        <label for="language" data-en="Language">Bahasa</label>
+        <select id="language" aria-describedby="language-note" autocomplete="off">
+          <option value="ms" lang="ms-MY">Bahasa Malaysia</option>
+          <option value="en" lang="en">English</option>
+        </select>
+        <span id="language-note" hidden></span>
+      </div>
+    </header>
+    <section class="desk">
+      <h1><img src="last-shutter.png" width="1210" height="465" alt="Last Shutter"><span>Twin Wings</span></h1>
+      <p class="premise" data-en="Food Court. B1 Plant. Get out together.">Medan Selera. Bilik Loji B1. Keluar bersama.</p>
+      <form id="profile-form" class="profile-card" novalidate>
+        <div class="profile-head"><label for="username" data-en="Username">Nama pemain</label><span data-en="Staff check-in">Daftar masuk</span></div>
+        <input id="username" name="username" type="text" maxlength="96" placeholder="Masukkan nama pemain" data-en-placeholder="Enter a username" autocomplete="nickname" autocapitalize="words" aria-describedby="username-hint">
+        <p id="username-hint" data-en="Optional · Up to 24 characters · Visible to your partner">Pilihan · Maksimum 24 aksara · Rakan boleh lihat nama ini</p>
+        <fieldset id="character-choice">
+          <legend data-en="Choose character">Pilih watak</legend>
+          <div class="character-pick">
+            <label for="character-male"><input id="character-male" type="radio" name="character" value="male" checked><span data-en="Male">Lelaki</span></label>
+            <label for="character-female"><input id="character-female" type="radio" name="character" value="female"><span data-en="Female">Wanita</span></label>
+          </div>
+        </fieldset>
+        <p id="profile-feedback" role="status" hidden></p>
+      </form>
+      <div id="choose">
+        <ul class="ending-seats" aria-label="Rekod pengakhiran dua pemain" data-en-aria="Two-player ending records">
+          <li class="ending-seat ending-seat-local">
+            <span class="ending-seat-title" data-en="You">Anda</span>
+            <span class="ending-tally"><span data-en="Endings">Pengakhiran</span> <strong id="local-endings" aria-live="polite">0/3</strong></span>
+          </li>
+          <li class="ending-seat ending-seat-partner">
+            <span class="ending-seat-title" data-en="Partner">Rakan</span>
+            <span class="ending-pending" data-en="Waiting for partner">Menunggu rakan</span>
+          </li>
+        </ul>
+        <button class="primary" id="create"><span data-en="Create Private Shift">Cipta bilik peribadi</span> <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+        <form id="join-form" novalidate>
+          <label for="code" data-en="Room code">Kod bilik</label>
+          <input id="code" placeholder="K7MP" pattern="[A-HJ-NP-Za-hj-np-z2-9]{4}" autocomplete="off" autocapitalize="characters" maxlength="4" required aria-describedby="status" title="Masukkan empat aksara yang diberikan oleh hos. Jangan gunakan I, O, 0 atau 1." data-en-title="Enter the four characters shown by the host. No I, O, 0 or 1.">
+          <button id="join" type="submit" data-en="Join Shift">Sertai bilik</button>
+        </form>
+        <button class="quiet" id="solo"><span data-en="Play Solo">Main solo</span> <span aria-hidden="true">→</span></button>
+      </div>
+      <div id="loading" hidden>
+        <progress id="progress" max="1" value="0" aria-label="Memuatkan Galeri Seri" data-en-aria="Loading the mall"></progress>
+      </div>
+      <div id="private" hidden>
+        <div class="ticket"><span id="role"></span><strong id="room-code"></strong></div>
+        <ul class="room-roster" aria-label="Senarai pengawal" data-en-aria="Shift roster" aria-live="polite">
+          <li class="roster-host">
+            <span class="guard-role"><span data-en="Guard 01 · Host">Pengawal 01 · Hos</span> <span id="host-you" class="your-seat" data-en="· You" hidden>· Anda</span></span>
+            <strong id="host-name" dir="auto">Pengawal 1</strong>
+            <span id="host-character" class="guard-character"></span>
+            <span class="ending-tally"><span data-en="Endings">Pengakhiran</span> <strong id="host-endings">—</strong></span>
+          </li>
+          <li class="roster-guest">
+            <span class="guard-role"><span data-en="Guard 02 · Guest">Pengawal 02 · Rakan</span> <span id="guest-you" class="your-seat" data-en="· You" hidden>· Anda</span></span>
+            <strong id="guest-name" dir="auto">Menunggu rakan</strong>
+            <span id="guest-character" class="guard-character"></span>
+            <span class="ending-tally"><span data-en="Endings">Pengakhiran</span> <strong id="guest-endings">—</strong></span>
+          </li>
+        </ul>
+        <button id="copy">Salin pautan jemputan</button>
+        <input id="invite" aria-label="Pilih dan salin pautan jemputan peribadi anda" data-en-aria="Select and copy your private invite link" readonly hidden>
+        <button id="start" class="primary" hidden><span data-en="2/2 Ready — Start Shift">2/2 bersedia · Mula syif</span> <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <button class="primary" id="reload-build" hidden><span data-en="Reload game">Muat semula permainan</span> <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 3v7h-7M20 10a8 8 0 1 0 0 5"/></svg></button>
+      <button class="quiet" id="leave" hidden data-en="← Back to lobby">← Kembali ke lobi</button>
+      <p class="tip" data-en="Team calls: X · Ghost here    /    B · Don’t come yet    /    G · Pin">Isyarat: X · Hantu di sini    /    B · Jangan datang dulu    /    G · Tanda lokasi</p>
+    </section>
+    <aside>
+      <span data-en="Night security">Pengawal malam</span>
+      <span class="line"></span>
+      <span>01 <b>+</b> 02</span>
+    </aside>
+    <footer>
+      <span><span data-en="Made by">Karya</span> <strong>Risterz</strong> <b>/</b> <a href="/AUDIO-CREDITS.txt" target="_blank" rel="noopener" data-en="Audio credits">Kredit audio</a> <b>/</b> <a href="/UNITY-NOTICES.txt" target="_blank" rel="noopener" data-en="Notices">Notis</a></span>
+      <span><span data-en="Keyboard + mouse">Papan kekunci + tetikus</span> <b>/</b> <span data-en="Sudden scares &amp; loud audio">Adegan seram mengejut &amp; bunyi kuat</span></span>
+    </footer>
+    <noscript>Aktifkan JavaScript untuk masuk ke Galeri Seri. <span lang="en">Enable JavaScript to enter Galeri Seri.</span></noscript>
+  </main>
+  <div id="focus" hidden>
+    <button class="primary" id="resume">Klik untuk masuk ke Galeri Seri</button>
+    <p id="focus-note">P · Pause controls &nbsp; / &nbsp; F · Torch &nbsp; / &nbsp; E · Interact</p>
+    <button class="quiet" id="exit" data-en="Leave shift">Keluar dari syif</button>
+  </div>
+  <section id="link-hold" hidden aria-label="Pemulihan sambungan radio" data-en-aria="Radio link recovery">
+    <div class="link-card">
+      <div><span>GALERI SERI &nbsp; / &nbsp; <span data-en="RADIO HOLD">RADIO TERPUTUS</span></span> <strong id="link-seconds">30s</strong></div>
+      <h2 id="link-message" role="status">Menyambung semula radio</h2>
+      <p data-en="Keep this tab open. The shift and rescue timer are paused.">Jangan tutup tab ini. Syif dan kiraan masa menyelamat dijeda.</p>
+    </div>
+  </section>
+</body>
+</html>

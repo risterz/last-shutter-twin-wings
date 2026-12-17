@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "last-shutter-twin-wings",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": ["/ws", "/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "POSTS", "class_name": "GuardPosts" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GuardPosts"] }]
+}

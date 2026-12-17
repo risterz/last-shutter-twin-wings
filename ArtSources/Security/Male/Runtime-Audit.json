@@ -1,0 +1,38 @@
+{
+  "vertexCount": 26285,
+  "triangleCount": 42566,
+  "weightJointCount": 17,
+  "texturePixels": [
+    1024,
+    1024
+  ],
+  "roleVertices": 609,
+  "reflectorVertices": 418,
+  "torchGlassVertices": 48,
+  "armDegrees": 23.0,
+  "torchLensPosition": [
+    0.383761465549469,
+    0.7676796317100525,
+    0.0689999982714653
+  ],
+  "torchAimPosition": [
+    0.383761465549469,
+    0.6676796078681946,
+    0.0689999982714653
+  ],
+  "maxBlendInfluences": 2,
+  "bMin": [
+    -0.47093653678894043,
+    -9.225653130329192e-09,
+    -0.12915964424610138
+  ],
+  "bMax": [
+    0.4395025968551636,
+    1.7714548110961914,
+    0.18954826891422272
+  ],
+  "zeroAreaInPacket": 0,
+  "opposingNormals": 35,
+  "sha256": "9fac3f5f844104f121c8822c033ba5c9f4c7ff3b483e2e10e104ac64bc3c1e28",
+  "atlasSha256": "ff6da94b2da3269a567416a5bf8e0280da5023c470bca159cf5238ecb36e27c6"
+}

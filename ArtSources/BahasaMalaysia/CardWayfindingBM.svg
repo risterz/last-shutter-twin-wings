@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="160" viewBox="0 0 768 160">
+  <title>03 / KAD AKSES</title>
+  <rect x="0" y="0" width="768" height="160" fill="#1f3238"/>
+  <rect x="9" y="9" width="750" height="142" stroke="#b0fff0" stroke-width="5" fill="none"/>
+  <g fill="#b0fff0" font-family="Inter" font-weight="700" font-size="89" text-anchor="middle">
+    <text x="96" y="111">03</text>
+    <path d="M197,123 l36,-86 h16 l-36,86 z"/>
+    <text x="513.5" y="111" transform="translate(513.5,0) scale(0.853,1) translate(-513.5,0)">KAD AKSES</text>
+  </g>
+</svg>

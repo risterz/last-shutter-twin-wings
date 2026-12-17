@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="160" viewBox="0 0 768 160">
+  <title>02 / KUASA</title>
+  <rect x="0" y="0" width="768" height="160" fill="#202d33"/>
+  <rect x="9" y="9" width="750" height="142" stroke="#ffd793" stroke-width="5" fill="none"/>
+  <g fill="#ffd793" font-family="Inter" font-weight="700" font-size="90" text-anchor="middle">
+    <text x="96" y="111">02</text>
+    <path d="M217,123 l36,-86 h16 l-36,86 z"/>
+    <text x="533.5" y="111" transform="translate(533.5,0) scale(1.207,1) translate(-533.5,0)">KUASA</text>
+  </g>
+</svg>

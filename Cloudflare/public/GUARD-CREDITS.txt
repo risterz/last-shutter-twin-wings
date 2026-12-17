@@ -1,0 +1,22 @@
+LAST SHUTTER: TWIN WINGS
+NIGHT SECURITY  /  GALERI SERI
+Made by Risterz
+
+The two selectable adult guards were modeled, fitted and rigged in Blender.
+Original uniform pieces, duty badges, trousers, boots, utility equipment, hair
+and handheld torches were made for the game. Gold marks the host, cyan the
+second guard. The identities on the shift roster are player-chosen nicknames,
+not the names of real employees or verified accounts.
+
+Selected head/hand topology, proportion targets and skin texture components
+come from the MakeHuman Community graphical assets, distributed as CC0 1.0.
+The geometry and textures have been fitted and altered for this game.
+No MakeHuman application code is included.
+
+MakeHuman Community:
+https://github.com/makehumancommunity/makehuman
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+https://creativecommons.org/publicdomain/zero/1.0/
+
+This notice covers the identified guard source components, not the entire game.
+See AUDIO-CREDITS.txt and UNITY-NOTICES.txt separately.
