@@ -1,0 +1,42 @@
+/* Only the phone controller uses this layout. Never acquire events behind a lobby. */
+#tw-touch[hidden],#tw-touch [hidden]{display:none!important}
+#tw-touch{--tw-pad:clamp(9px,2.3vmin,16px);--tw-keyw:clamp(52px,9vw,80px);--tw-keyh:clamp(42px,11.5vmin,52px);
+  --tw-bottom:max(var(--tw-pad),env(safe-area-inset-bottom,0px));
+  --tw-left:max(var(--tw-pad),env(safe-area-inset-left,0px));
+  --tw-right:max(var(--tw-pad),env(safe-area-inset-right,0px));
+  --tw-top:max(var(--tw-pad),env(safe-area-inset-top,0px));
+  position:fixed;inset:0;z-index:12;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;pointer-events:auto;color:#f1eee5;
+  font:600 13px/1.1 system-ui,sans-serif!important;
+}
+#tw-touch .tw-look{position:absolute;inset:0;touch-action:none}
+#tw-touch .tw-stick{width:clamp(92px,29vmin,143px);height:clamp(92px,29vmin,143px);
+  position:absolute;left:calc(var(--tw-left) + 3px);bottom:calc(var(--tw-bottom) + 2px);border-radius:50%;border:1.5px solid rgba(236,227,191,.57);
+  background:radial-gradient(circle,rgba(113,122,107,.2),rgba(13,22,25,.29) 56%,rgba(10,20,24,.48) 57%,transparent 60%);box-sizing:border-box;touch-action:none;}
+#tw-touch .tw-nub{will-change:transform;box-sizing:border-box;position:absolute;top:50%;left:50%;width:43%;height:43%;transform:translate(-50%,-50%);
+  border-radius:50%;background:rgba(44,61,60,.76);border:2px solid rgba(231,222,185,.64);pointer-events:none;}
+#tw-touch .tw-dock{position:absolute;right:var(--tw-right);bottom:var(--tw-bottom);display:grid;gap:5px;grid-template-columns:repeat(2,var(--tw-keyw));}
+#tw-touch button{all:unset;box-sizing:border-box;min-width:44px;min-height:var(--tw-keyh);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border:1px solid rgba(197,207,189,.58);border-radius:9px;padding:3px 6px;
+  background:rgba(13,26,28,.79);color:#f1f3e8;
+  font:600 clamp(11px,2.9vmin,14px)/1.05 system-ui,sans-serif;
+  letter-spacing:.01em;touch-action:none;cursor:pointer;box-shadow:0 1px 4px #0005;
+}
+#tw-touch button:focus-visible{outline:3px solid #ffe0a1;outline-offset:1px}
+#tw-touch .tw-action[data-key="E"],#tw-touch .tw-action[data-key="Enter"],#tw-touch .tw-action[data-key="I"]{
+  border-color:#dbc578b8;color:#fff1c2;background:rgba(47,44,29,.83);}
+#tw-touch .tw-action.tw-pressed{background:#d9c989;color:#171810;border-color:#fff4ca;}
+#tw-touch .tw-more{position:absolute;top:var(--tw-top);right:var(--tw-right);min-height:42px;padding:3px 13px;font-size:12px;}
+#tw-touch .tw-tools{position:absolute;top:calc(var(--tw-top) + 46px);right:var(--tw-right);max-width:calc(100% - 2 * var(--tw-pad));
+  display:grid;grid-template-columns:repeat(3,minmax(48px,auto));gap:4px;padding:6px;background:#122124f0;border:1px solid #a89c73;border-radius:9px;
+  max-height:calc(100% - 63px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;}
+#tw-touch .tw-tools button{min-height:42px;max-width:106px;}
+#tw-touch .tw-touch-tip{position:absolute;right:calc(var(--tw-right) + 2px);bottom:calc(var(--tw-bottom) + var(--tw-keyh)*2 + 12px);
+ font:600 9px/1.1 system-ui,sans-serif;letter-spacing:.08em;opacity:.75;pointer-events:none;text-shadow:0 1px 3px #000;}
+#tw-touch:not([data-mode="play"]) .tw-dock{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(49px,auto);max-width:calc(100% - var(--tw-left) - var(--tw-right));}
+#tw-touch:not([data-mode="play"]) .tw-action{max-width:115px;min-width:56px;}
+@media(orientation:portrait){#tw-touch{--tw-keyw:clamp(57px,16vw,80px);--tw-keyh:clamp(44px,11.5vw,54px);}
+#tw-touch .tw-stick{width:clamp(92px,27vw,128px);height:clamp(92px,27vw,128px);}
+#tw-touch .tw-tools{max-width:80vw;}}
+@media(max-height:345px) and (orientation:landscape){#tw-touch{--tw-keyh:38px;}#tw-touch .tw-tools{grid-template-columns:repeat(4,minmax(46px,auto));}#tw-touch .tw-tools button{min-height:36px;}}

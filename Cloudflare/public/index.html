@@ -19,6 +19,10 @@
   <meta name="twitter:image" content="/lift-04.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23080b0b'/%3E%3Crect x='10' y='12' width='44' height='7' rx='2' fill='%23e1c452'/%3E%3Crect x='10' y='24' width='44' height='7' rx='2' fill='%23222b2b'/%3E%3Crect x='10' y='36' width='44' height='7' rx='2' fill='%23222b2b'/%3E%3Ccircle cx='49' cy='51' r='4' fill='%23d94444'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="lobby.css">
+  <link rel="stylesheet" href="mobile-ui19.css">
+  <link rel="stylesheet" href="touch.css">
+  <script defer src="touch.js"></script>
+  <script defer src="mobile-ui19.js"></script>
   <script defer src="lobby.js"></script>
 </head>
 <body>
@@ -39,7 +43,7 @@
     </header>
     <section class="desk">
       <h1><img src="last-shutter.png" width="1210" height="465" alt="Last Shutter"><span>Twin Wings</span></h1>
-      <p class="premise" data-en="Food Court. B1 Plant. Get out together.">Medan Selera. Bilik Loji B1. Keluar bersama.</p>
+      <p class="premise" data-en="After Hours. Follow the clues. Find the B2 ramp.">Syif Lewat. Ikut petunjuk. Cari tanjakan B2.</p>
       <form id="profile-form" class="profile-card" novalidate>
         <div class="profile-head"><label for="username" data-en="Username">Nama pemain</label><span data-en="Staff check-in">Daftar masuk</span></div>
         <input id="username" name="username" type="text" maxlength="96" placeholder="Masukkan nama pemain" data-en-placeholder="Enter a username" autocomplete="nickname" autocapitalize="words" aria-describedby="username-hint">
@@ -57,7 +61,7 @@
         <ul class="ending-seats" aria-label="Rekod pengakhiran dua pemain" data-en-aria="Two-player ending records">
           <li class="ending-seat ending-seat-local">
             <span class="ending-seat-title" data-en="You">Anda</span>
-            <span class="ending-tally"><span data-en="Endings">Pengakhiran</span> <strong id="local-endings" aria-live="polite">0/3</strong></span>
+            <span class="ending-tally"><span data-en="Endings">Pengakhiran</span> <strong id="local-endings" aria-live="polite">0/4</strong></span>
           </li>
           <li class="ending-seat ending-seat-partner">
             <span class="ending-seat-title" data-en="Partner">Rakan</span>

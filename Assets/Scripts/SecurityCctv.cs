@@ -46,7 +46,7 @@ namespace LastShutter
         static readonly View[] Channels = {
             new View("01","Security","G", V(21.26f,2.34f,30.28f),V(22.11f,1.08f,27.69f),
                     V(21.17f,2.557f,30.52f),76,17),
-            new View("02","Machines","G", V(35.48f,2.45f,20.79f),V(33.46f,1.26f,21.94f),
+            new View("02","ManjaTek","G", V(35.48f,2.45f,20.79f),V(33.46f,1.26f,21.94f),
                     V(35.70f,2.61f,20.55f),73,16),
             new View("03","Fountain","G", V(0,2.68f,26.88f),V(0,1.15f,19.83f),
                     V(0,2.88f,27.17f),67,29),
@@ -454,7 +454,7 @@ namespace LastShutter
                     Print(list+176,a,28,54,row.Floor,13,selected ? Dark : Grey);
                 }
                 Rectangle(list,top+358,206,146,Tone(0x14272b));
-                Print(list+11,top+362,190,32,"MACHINES   /   G",14,Grey,true);
+                Print(list+11,top+362,190,32,"MANJATEK   /   G",14,Grey,true);
                 Color state=RadioOn ? Warning : lureAvailable ? Sea : Gold;
                 string caption=RadioOn ? L10n.T("Radio playing", "Radio berbunyi") : lureAvailable ? L10n.T("Radio ready", "Radio sedia") :
                     lureCooldown>0 ? L10n.T("Wait ", "Tunggu ")+Mathf.CeilToInt(lureCooldown)+"s" : L10n.T("Radio offline", "Radio terputus");
@@ -893,7 +893,7 @@ namespace LastShutter
                 B(ink,x,2.02f,30.625f,1.679f,.476f,.083f);
                 B(jade,x,2.027f,30.575f,1.592f,.389f,.039f);
                 Letter("BILIK KAWALAN",V(x,2.097f,30.548f),X,.112f,1.39f,cream);
-                Letter("RADIO / MACHINES",V(x,1.916f,30.548f),X,.067f,1.382f,aqua);
+                Letter("RADIO / MANJATEK",V(x,1.916f,30.548f),X,.067f,1.382f,aqua);
                 Bake("03 / CRT switcher and tape deck");
 
                 const float w=.78f;

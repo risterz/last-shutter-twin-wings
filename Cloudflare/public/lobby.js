@@ -8,7 +8,7 @@
   const wsURL = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
   const receiver = "LastShutterNet";
   // The lobby and the Unity player are cached and updated independently.
-  const lobbyBuild = 15;
+  const lobbyBuild = 20;
   const reloadMessage = "Game versions don’t match. Reload both tabs and create a new shift.";
   const reloadButton = $("reload-build");
   reloadButton?.addEventListener("click", () => location.reload());
@@ -17,11 +17,11 @@
   let booted = false, configured = false, unlockTimer, pendingStart = false, progressValue = 0;
   const unity = (method, arg = "") => engine && engine.SendMessage(receiver, method, arg);
   const visible = (id, on) => { $(id).hidden = !on; };
-  // The two co-op escape routes and the separate unlockable ending are
+  // The three co-op escape routes and the separate unlockable ending are
   // recorded once per browser profile. Bits stay local and never leave this
   // page over the network. Codes below come from Unity, not room results.
   const endingsKey = "last-shutter.twin-wings.endings.v1";
-  const endingTotal = 3;
+  const endingTotal = 4;
   const allEndingBits = (1 << endingTotal) - 1;
   function validBits(value) {
     return Number.isInteger(value) && value >= 0 && value <= allEndingBits ? value : 0;
@@ -63,7 +63,7 @@
   // Exactly one route bit is always present, with an optional unlock bit.
   function recordEnding(award) {
     if (!inGame || !link?.admission ||
-        (award !== "1" && award !== "2" && award !== "5" && award !== "6")) return;
+        (award !== "1" && award !== "2" && award !== "5" && award !== "6" && award !== "8" && award !== "12")) return;
     mergeEndings(Number(award));
   }
   // Another tab using the same browser profile may finish a shift. A tab with
@@ -216,6 +216,7 @@
       : "Changing language reloads the game.");
   }
   function paintLanguage() {
+    window.TW19Touch?.setLanguage(language); window.TW19MobileUI?.refresh();
     if (document.documentElement) document.documentElement.lang = language === "ms" ? "ms-MY" : "en";
     document.title = "Last Shutter: Twin Wings · " + (language === "ms" ? "Karya" : "Made by") + " Risterz";
     if (picker) picker.value = language;
@@ -259,8 +260,19 @@
     // A tab with an older HTML shell may not have the button. Keep the text.
     if (reloadButton) reloadButton.hidden = message !== reloadMessage;
   };
+  let phonePairOrigin = null;
+  if(location.hostname==="127.0.0.1" && location.port==="41278" && new URL(location.href).searchParams.get("wifi")==="1") {
+    fetch("/api/phone-session",{cache:"no-store",credentials:"same-origin",redirect:"error"}).then(async response=>{
+      if(!response.ok)return;const entry=await response.json(),url=new URL(entry.phoneOrigin);
+      const fields=url.hostname.split(".").map(Number);
+      if(url.protocol!=="http:"||url.origin!==entry.phoneOrigin||url.port!=="41278"||url.username||url.password||
+         fields.length!==4 || fields.some(x=>!Number.isInteger(x)||x<0||x>255) ||
+         !(fields[0]===10||(fields[0]===172&&fields[1]>=16&&fields[1]<=31)||(fields[0]===192&&fields[1]===168)))return;
+      phonePairOrigin=url.origin;if(currentCode) $("invite").value=inviteURL();
+    }).catch(()=>{/* Desktop localhost still works; host console also displays the phone address. */});
+  }
   const inviteURL = () => {
-    const url = new URL(location.pathname, location.origin);
+    const url = new URL(location.pathname, phonePairOrigin || location.origin);
     url.searchParams.set("room", currentCode);
     return url.href;
   };
@@ -393,6 +405,7 @@
     canvas.tabIndex = on ? 0 : -1;
     canvas.setAttribute("aria-hidden", on ? "false" : "true");
     inGame = on;
+    window.TW19Touch?.setPlaying(on && !link?.until);
     if (on) {
       canvas.focus({ preventScroll: true });
       showFocusPrompt();
@@ -406,13 +419,13 @@
 
   function showFocusPrompt() {
     clearTimeout(unlockTimer);
-    if (!inGame || !wantsPointer || document.pointerLockElement === canvas) {
+    if (window.TW19Touch?.active() || !inGame || !wantsPointer || document.pointerLockElement === canvas) {
       visible("focus", false);
       return;
     }
     // Unity also asks for lock during a player gesture. Let its change event arrive first.
     unlockTimer = setTimeout(() => {
-      if (!inGame || !wantsPointer || document.pointerLockElement === canvas) return;
+      if (window.TW19Touch?.active() || !inGame || !wantsPointer || document.pointerLockElement === canvas) return;
       $("resume").textContent = tr(entered ? "Click to Resume" : "Click to Enter Mall");
       visible("focus", true);
     }, 160);
@@ -432,6 +445,7 @@
   }
   if (typeof nativePointerLock === "function") {
     canvas.requestPointerLock = function (...args) {
+      if(window.TW19Touch?.active()) return;
       if (document.pointerLockElement === canvas) return;
       if (capturePending) return capturePending;
       if (canvas.isConnected === false || document.hidden || (typeof document.hasFocus === "function" && !document.hasFocus())) {
@@ -455,6 +469,7 @@
   });
 
   function requestFocus() {
+    if (window.TW19Touch?.active()) { visible("focus",false); return; }
     if ((!inGame && !pendingStart) || document.pointerLockElement === canvas) return;
     canvas.focus({ preventScroll: true });
     if (typeof canvas.requestPointerLock !== "function") {
@@ -557,6 +572,7 @@
     clearTimeout(c.dialTimeout);
     c.until = c.generation = c.tries = 0;
     visible("link-hold", false);
+    window.TW19Touch?.setPlaying(inGame);
   }
 
   function closeSocket() {
@@ -579,6 +595,7 @@
     c.until = until;
     c.received(JSON.stringify({ type: "SHIFT_HOLD", seed: c.admission.seed }));
     visible("link-hold", true);
+    window.TW19Touch?.setPlaying(false);
     const update = () => {
       if (link !== c || !c.until) return;
       const left = Math.ceil((c.until - Date.now()) / 1000);
@@ -845,6 +862,7 @@
 
 
   async function startEngine() {
+    window.TW19MobileUI?.lock();
     await new Promise((resolve, reject) => {
       const tag = document.createElement("script");
       tag.src = "Build/WebGL.loader.js";
@@ -865,7 +883,7 @@
       // those responses into UnityCache as well.
       cacheControl: () => "no-store",
       autoSyncPersistentDataPath: true,
-      devicePixelRatio: Math.min(1.5, window.devicePixelRatio || 1),
+      devicePixelRatio: window.TW19MobileUI?.dpr() ?? Math.min(1.5, window.devicePixelRatio || 1),
       showBanner: (message, type) => {
         if (type === "error") status("Could not start the mall. Reload to try again.", true);
         console[type === "error" ? "error" : "warn"](message);

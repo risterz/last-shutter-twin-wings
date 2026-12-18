@@ -37,7 +37,7 @@ namespace LastShutter
             new Vector3(1.5f, 4f, 41f), new Vector3(0f, 4f, 35f)
         };
         Vector3[] groundBeat = GroundCircuit, upperBeat = UpperCircuit, dockBeat = DockCircuit;
-        Vector3[] PatrolPoints => InBasement ? dockBeat :
+        Vector3[] PatrolPoints => IsPark18 ? ParkBeat18 : InBasement ? dockBeat :
             DeckAt(transform.position) == UpperDeck ? upperBeat : groundBeat;
 
         // Both loops meet in the concourse. Insert the extra detours only in
@@ -85,8 +85,8 @@ namespace LastShutter
                           FlightOf(TargetFeet) == 0;
         internal bool CaptureSurface => SameFloor || (player && RideContact(TargetFeet));
 
-        static int DeckAt(Vector3 p) => p.y < -3f ? DockDeck : p.y >= 3.6f ? UpperDeck : GroundDeck;
-        static float DeckHeight(int deck) => deck == UpperDeck ? 4f : deck == DockDeck ? -6f : 0f;
+        static int DeckAt(Vector3 p) => p.y < -8.5f ? ParkDeck18 : p.y < -3f ? DockDeck : p.y >= 3.6f ? UpperDeck : GroundDeck;
+        static float DeckHeight(int deck) => deck == ParkDeck18 ? -11f : deck == UpperDeck ? 4f : deck == DockDeck ? -6f : 0f;
         static Vector3 AtDeck(Vector3 p, int deck) => new Vector3(p.x, DeckHeight(deck), p.z);
         static int FlightOf(Vector3 p) => Escalator.Current && Escalator.InLane(p) ? (p.x < 0f ? -1 : 1) : 0;
         static Vector3 Mouth(int side, int deck) =>
@@ -98,7 +98,7 @@ namespace LastShutter
         // shoulder rays then have to clear the real rail, slab and walls.
         static bool ThroughMouth(int side, Vector3 onTrack, Vector3 standing, int deck)
         {
-            if (side == 0 || deck == DockDeck) return false;
+            if (side == 0 || deck < GroundDeck) return false;
             float z = deck == UpperDeck ? Escalator.TopZ : Escalator.BottomZ;
             if (deck == UpperDeck ? standing.z < z - .035f : standing.z > z + .10f)
                 return false;
@@ -222,6 +222,9 @@ namespace LastShutter
             var owner = UnityEngine.Object.FindAnyObjectByType<GhostPursuit>();
             points.Clear();
             if (!owner || owner.grid == null) return false;
+            bool park18 = start.y < -8.5f;
+            if(park18!=(target.y < -8.5f))return false;
+            if(park18){if(owner.parkGrid18==null)owner.RefreshPark18();return owner.parkGrid18.MapRoute(start,target,points);}
             bool upper = start.y >= 3.6f;
             if (upper != (target.y >= 3.6f)) return false;
             bool basement = start.y < -3f;
@@ -274,7 +277,7 @@ namespace LastShutter
             if (OnFlight) return;
             int deck = DeckAt(transform.position);
             if (deck == UpperDeck && upperDirectory == null) upperDirectory = new PursuitGrid(true);
-            var current = deck == UpperDeck ? upperDirectory : deck == DockDeck ? dock : ground;
+            var current = deck == ParkDeck18 ? parkGrid18 : deck == UpperDeck ? upperDirectory : deck == DockDeck ? dock : ground;
             if (current == null || current == grid) return;
             grid = current;
             grid.Invalidate();
@@ -290,7 +293,7 @@ namespace LastShutter
         public void RefreshBasement()
         {
             dock = new PursuitGrid(false, true);
-            if (InBasement) grid = dock;
+            if (InBasement && !IsPark18) grid = dock;
         }
 
         // There is just one shopper. She can reach the dock via the service
@@ -380,6 +383,9 @@ namespace LastShutter
             if (coopAI && kind == Evidence.Radio && attention.Familiar)
                 duration = Mathf.Min(duration, attention.ListenFor);
             Investigate(cue, duration, kind);
+#if TWINS_QA
+            if (kind == Evidence.Alarm) ++Film17HeardSerial;
+#endif
         }
 
         void Investigate(Vector3 cue, float seconds, Evidence kind = Evidence.Alarm)
@@ -508,7 +514,7 @@ namespace LastShutter
             landingCooldown = Mathf.Max(0f, landingCooldown - dt);
 
             if (coopAI && bayCalled && (!GuardInBay || PriorityEvidence)) bayCalled = false;
-            if (bayCalled && (coopAI ? GuardInBay : DeckAt(TargetFeet) == DockDeck) && !InBasement)
+            if (bayCalled && (coopAI ? GuardInBay : DeckAt(TargetFeet) < GroundDeck) && !InBasement)
             {
                 CanSeePlayer = SeesRider = false;
                 tracking = false;
@@ -697,13 +703,14 @@ namespace LastShutter
                     if ((transform.position - lastSeen).sqrMagnitude < .38f * .38f)
                         BeginSearch();
                 }
-                else if (!InBasement && DeckAt(lastSeen) != DockDeck)
+                else if (!InBasement && DeckAt(lastSeen) >= GroundDeck)
                     ApproachLink(ChooseLink(before, DeckAt(lastSeen), lastSeen), 3.2f, dt);
                 else BeginSearch();
                 if (!OnFlight && mood == Mood.Investigate && memory <= 0f)
                     BeginSearch();
             }
             else if (searchTime > 0f) SearchStep(dt);
+            else if (Ah18ApproachFirstBeat(dt)) { }
             else
             {
                 mood = Mood.Patrol;
@@ -865,7 +872,7 @@ namespace LastShutter
         {
             if (OnFlight) return flight == side;
             int deck = DeckAt(transform.position);
-            if (deck == DockDeck || side == 0 || !Escalator.Current) return false;
+            if (deck < GroundDeck || side == 0 || !Escalator.Current) return false;
             var foot = Mouth(side, deck);
             if ((transform.position - foot).sqrMagnitude > .008f * .008f)
             {

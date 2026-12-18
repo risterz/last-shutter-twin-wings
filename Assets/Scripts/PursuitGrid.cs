@@ -30,10 +30,10 @@ namespace LastShutter
 
         internal PursuitGrid(bool upper = false) : this(upper, false) { }
 
-        internal PursuitGrid(bool upper, bool basement)
+        internal PursuitGrid(bool upper, bool basement, bool carPark18 = false)
         {
             originZ = upper ? -68 : 33;
-            elevation = basement ? -6f : upper ? 4f : 0f;
+            elevation = carPark18 ? -11f : basement ? -6f : upper ? 4f : 0f;
             Physics.SyncTransforms();
             if (upper)
             {
@@ -53,7 +53,11 @@ namespace LastShutter
                 Vector3 p = Point(i);
                 // Do not let nearest-cell recovery route around the ends of the
                 // outside walls. Skip physics calls for the unused corners.
-                if (basement)
+                if (carPark18)
+                {
+                    if(p.x < -33.65f || p.x > -10.35f || p.z < 13.35f || p.z > 37.65f)continue;
+                }
+                else if (basement)
                 {
                     if ((p.z < 12f || p.z > 37f || Mathf.Abs(p.x) > 9f) &&
                         !(CoopStores.Expanded && CoopWingLayout.Plant(p))) continue;

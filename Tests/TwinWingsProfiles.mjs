@@ -9,6 +9,7 @@ import { test } from 'node:test';
 import vm from 'node:vm';
 
 import {createServer} from '../Cloudflare/server/server.js';
+import {ROOM_BUILD} from '../Cloudflare/server/relay.js';
 const raw = name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const html = raw('Cloudflare/public/index.html');
 const lobby = raw('Cloudflare/public/lobby.js');
@@ -43,7 +44,7 @@ function client(origin, query = '', data = new Map()) {
   const methods = {
     OnNetOpen() {
       const host = session.role==='host';
-      send({type:host?'CREATE_ROOM':'JOIN_ROOM',code:host?'':session.room,profile:session.profile,build:15});
+      send({type:host?'CREATE_ROOM':'JOIN_ROOM',code:host?'':session.room,profile:session.profile,build:ROOM_BUILD});
     },
     OnNetMessage(raw) {
       const msg = JSON.parse(raw);
@@ -173,15 +174,15 @@ test('Actual lobby/plugin: two local profiles, persistence, live edits, and read
 });
 
 test('Production pointer-lock guard and Unity startup settings retained',()=>{
-  // SHA-256 of the 2,858-byte Emscripten focus guard in the b29b desktop release.
+  // SHA-256 of the 2,975-byte Emscripten focus guard (with v19 touch check) in the shipping release.
   // Pin this block directly so the test also runs away from the build machine.
   const from=lobby.indexOf('  // Emscripten also requests');
   const to=lobby.indexOf('  function lobby(');
   assert.ok(from>=0 && to>from,'Missing or reordered focus-guard markers');
   const focus=lobby.slice(from,to);
-  assert.equal(Buffer.byteLength(focus,'utf8'),2858);
+  assert.equal(Buffer.byteLength(focus,'utf8'),2975);
   assert.equal(createHash('sha256').update(focus,'utf8').digest('hex'),
-    '57295074d3e3e5dee1eefd3de696da2ee72524c7430f1513f873069c6b7dd74e');
+    '4a3a7a2184bbd61eb1b918a6598d7f1b0c095f86e54912b1a72968adfe89b8fb');
   assert.match(lobby,/autoSyncPersistentDataPath: true/);
   assert.match(lobby,/cacheControl: \(\) => "no-store"/);
   assert.equal(new Set(ids).size,ids.length);

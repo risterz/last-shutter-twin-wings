@@ -183,18 +183,18 @@ namespace LastShutter
                 Turn(p,24,k, .089f,0, .094f,.006f, .138f,.022f, .138f,.027f, .094f,.013f, 0,.013f);
                 Turn(p,24,accent, .135f,.0264f, .1382f,.0274f);
             }
-            void Furniture(int brand, int body, int trim, int[] cards)
+            void Furniture(int brand, int body, int trim, int fluting, int topcoat, int[] cards)
             {
                 Box(P(0,.127f,0),2.98f,.11f,.59f,0);
                 Box(P(0,.50f,0),3.02f,.65f,.63f,body);
                 for (int i=-16;i<=16;i++)
-                    Box(P(i*.09f,.497f,.321f),.052f,.603f,.012f,brand==6?1:brand==0?3:47);
+                    Box(P(i*.09f,.497f,.321f),.052f,.603f,.012f,fluting);
                 Box(P(0,.20f,.328f),3.02f,.012f,.012f,trim);
                 Box(P(0,.74f,.329f),3.02f,.013f,.012f,trim);
                 Box(P(0,.465f,.338f),.682f,.344f,.018f,trim);
                 Card(P(0,.465f,.348f),.658f,.323f,brand);
                 Box(P(0,.8305f,0),3.08f,.061f,.70f,1);
-                Box(P(0,.868f,0),3.09f,.014f,.71f,brand==0?20:brand==6?5:3);
+                Box(P(0,.868f,0),3.09f,.014f,.71f,topcoat);
                 Box(P(0,.989f,Back),2.98f,.228f,.286f,body);
                 Box(P(0,1.114f,Back),3.02f,.022f,.31f,trim);
                 for (int i=0;i<5;i++)
@@ -259,7 +259,7 @@ namespace LastShutter
             }
             public void Sushi()
             {
-                Furniture(0,17,18,new[]{1,2,3,4,5});
+                Furniture(0,25,20,2,4,new[]{1,2,3,4,5});
                 foreach (int type in new[]{0,1,2})
                 {
                     var p=P(1.12f-.56f*type,Top,Front);
@@ -357,7 +357,7 @@ namespace LastShutter
             }
             public void Cinema()
             {
-                Furniture(6,0,26,new[]{7,8,9,10,11});
+                Furniture(6,7,53,1,5,new[]{7,8,9,10,11});
                 Popcorn(P(.998f,Top,Front)); Popcorn(P(1.241f,Top,Front-.018f));
                 Popcorn(P(1.12f,Rail,Back));
                 Emit("Product - Caramel popcorn tubs");
@@ -480,7 +480,7 @@ namespace LastShutter
             }
             public void Grill()
             {
-                Furniture(12,51,32,new[]{16,17,13,18,19});
+                Furniture(12,34,29,47,4,new[]{16,17,13,18,19});
                 var entree=P(1.12f,Top,Front);
                 Plate(entree,4,51);
                 Chicken(entree+P(0,.013f,0));

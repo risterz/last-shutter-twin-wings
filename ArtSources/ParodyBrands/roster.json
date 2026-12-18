@@ -1,0 +1,194 @@
+[
+  {
+    "background": "#182A42",
+    "board": "Assets/Resources/StorefrontBrands/Popular.png",
+    "display": "Plot Twist",
+    "key": "Popular",
+    "svg": "ArtSources/ParodyBrands/daily/vector/Popular.svg",
+    "trim": "#B89252"
+  },
+  {
+    "background": "#493040",
+    "board": "Assets/Resources/StorefrontBrands/Watsons.png",
+    "display": "Dr. Aduh",
+    "key": "Watsons",
+    "svg": "ArtSources/ParodyBrands/daily/vector/Watsons.svg",
+    "trim": "#E79A7D"
+  },
+  {
+    "background": "#193948",
+    "board": "Assets/Resources/StorefrontBrands/MrDiy.png",
+    "display": "Skru Longgar",
+    "key": "MrDiy",
+    "svg": "ArtSources/ParodyBrands/daily/vector/MrDiy.svg",
+    "trim": "#A2B9AB"
+  },
+  {
+    "background": "#8C422D",
+    "board": "Assets/Resources/StorefrontBrands/FamilyMart.png",
+    "display": "Sepupu Mart",
+    "key": "FamilyMart",
+    "svg": "ArtSources/ParodyBrands/daily/vector/FamilyMart.svg",
+    "trim": "#E8C385"
+  },
+  {
+    "background": "#CCDD68",
+    "board": "Assets/Resources/WingStores/JayaGrocer.png",
+    "display": "Sayurday",
+    "key": "JayaGrocer",
+    "svg": "ArtSources/ParodyBrands/daily/vector/JayaGrocer.svg",
+    "trim": "#433047"
+  },
+  {
+    "background": "#F2DBB2",
+    "board": "Assets/Resources/WingStores/Daiso.png",
+    "display": "Aiyo Ada",
+    "key": "Daiso",
+    "svg": "ArtSources/ParodyBrands/daily/vector/Daiso.svg",
+    "trim": "#46416A"
+  },
+  {
+    "background": "#EFDFC3",
+    "board": "Assets/Resources/StorefrontBrands/SecretRecipe.png",
+    "display": "Resipi Bocor",
+    "key": "SecretRecipe",
+    "svg": "ArtSources/ParodyBrands/food/vector/SecretRecipe.svg",
+    "trim": "#623328"
+  },
+  {
+    "background": "#24263B",
+    "board": "Assets/Resources/StorefrontBrands/ZusCoffee.png",
+    "display": "Kopi Zzz",
+    "key": "ZusCoffee",
+    "svg": "ArtSources/ParodyBrands/food/vector/ZusCoffee.svg",
+    "trim": "#92664B"
+  },
+  {
+    "background": "#CDDF52",
+    "board": "Assets/Resources/StorefrontBrands/Tealive.png",
+    "display": "Teh Lari",
+    "key": "Tealive",
+    "svg": "ArtSources/ParodyBrands/food/vector/Tealive.svg",
+    "trim": "#253930"
+  },
+  {
+    "background": "#183D37",
+    "board": "Assets/Resources/WingStores/Chagee.png",
+    "display": "Cha Lagi",
+    "key": "Chagee",
+    "svg": "ArtSources/ParodyBrands/food/vector/Chagee.svg",
+    "trim": "#AF8C50"
+  },
+  {
+    "background": "#E2D3ED",
+    "board": "Assets/Resources/WingStores/InsideScoop.png",
+    "display": "Cedok Senyap",
+    "key": "InsideScoop",
+    "svg": "ArtSources/ParodyBrands/food/vector/InsideScoop.svg",
+    "trim": "#925D86"
+  },
+  {
+    "background": "#342D28",
+    "board": "Assets/Resources/WingStores/GigiCoffee.png",
+    "display": "Kopi Geraham",
+    "key": "GigiCoffee",
+    "svg": "ArtSources/ParodyBrands/food/vector/GigiCoffee.svg",
+    "trim": "#997A50"
+  },
+  {
+    "background": "#F2CB64",
+    "board": "Assets/Resources/WingStores/ChickenRiceShop.png",
+    "display": "Nasi Ayam Lari",
+    "key": "ChickenRiceShop",
+    "svg": "ArtSources/ParodyBrands/food/vector/ChickenRiceShop.svg",
+    "trim": "#91473B"
+  },
+  {
+    "background": "#3C2341",
+    "board": "Assets/Resources/WingStores/SushiKing.png",
+    "display": "Sushi Queen",
+    "key": "SushiKing",
+    "svg": "ArtSources/ParodyBrands/food/vector/SushiKing.svg",
+    "trim": "#AE8665"
+  },
+  {
+    "background": "#182F3C",
+    "board": "Assets/Resources/WingStores/GSC.png",
+    "display": "CSG / Cinema Suka Gelap",
+    "key": "GSC",
+    "svg": "ArtSources/ParodyBrands/food/vector/GSC.svg",
+    "trim": "#81615B"
+  },
+  {
+    "background": "#81302C",
+    "board": "Assets/Resources/WingStores/Nandos.png",
+    "display": "Pedas Panik",
+    "key": "Nandos",
+    "svg": "ArtSources/ParodyBrands/food/vector/Nandos.svg",
+    "trim": "#B86F53"
+  },
+  {
+    "background": "#EFE6D1",
+    "board": "Assets/Resources/StorefrontBrands/Padini.png",
+    "display": "Lipat Lah",
+    "key": "Padini",
+    "svg": "ArtSources/ParodyBrands/style/vector/Padini.svg",
+    "trim": "#356155"
+  },
+  {
+    "background": "#EFAB8B",
+    "board": "Assets/Resources/WingStores/HM.png",
+    "display": "Habis Saiz",
+    "key": "HM",
+    "svg": "ArtSources/ParodyBrands/style/vector/HM.svg",
+    "trim": "#502C40"
+  },
+  {
+    "background": "#513335",
+    "board": "Assets/Resources/WingStores/AlIkhsan.png",
+    "display": "Kaki Bangku",
+    "key": "AlIkhsan",
+    "svg": "ArtSources/ParodyBrands/style/vector/AlIkhsan.svg",
+    "trim": "#FFAB65"
+  },
+  {
+    "background": "#D5E774",
+    "board": "Assets/Resources/WingStores/SportsDirect.png",
+    "display": "Pecut Sikit",
+    "key": "SportsDirect",
+    "svg": "ArtSources/ParodyBrands/style/vector/SportsDirect.svg",
+    "trim": "#21424A"
+  },
+  {
+    "background": "#194B4F",
+    "board": "Assets/Resources/WingStores/HarveyNorman.png",
+    "display": "Bayar Esok",
+    "key": "HarveyNorman",
+    "svg": "ArtSources/ParodyBrands/style/vector/HarveyNorman.svg",
+    "trim": "#E8AD63"
+  },
+  {
+    "background": "#CAE1CF",
+    "board": "Assets/Resources/WingStores/Machines.png",
+    "display": "ManjaTek",
+    "key": "Machines",
+    "svg": "ArtSources/ParodyBrands/style/vector/Machines.svg",
+    "trim": "#24505B"
+  },
+  {
+    "background": "#56324E",
+    "board": "Assets/Resources/WingStores/Xiaomi.png",
+    "display": "Fon Bawang",
+    "key": "Xiaomi",
+    "svg": "ArtSources/ParodyBrands/style/vector/Xiaomi.svg",
+    "trim": "#EDAECC"
+  },
+  {
+    "background": "#3D384E",
+    "board": "Assets/Resources/WingStores/Sephora.png",
+    "display": "Bedak Berani",
+    "key": "Sephora",
+    "svg": "ArtSources/ParodyBrands/style/vector/Sephora.svg",
+    "trim": "#DAA4A2"
+  }
+]

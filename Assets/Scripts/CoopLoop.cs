@@ -17,23 +17,23 @@ namespace LastShutter
             untilFrame-=Time.unscaledDeltaTime;
             untilGhost-=Time.unscaledDeltaTime;
             grip=false;
-            if (Input.GetKeyDown(KeyCode.V)) ToggleSoundPreference();
-            if (Input.GetKeyDown(KeyCode.H) && !EpilogueActive) ToggleMotionPreference();
-            if (Input.GetKeyDown(KeyCode.F3)) hud.Metrics=!hud.Metrics;
-            if (Input.GetKeyDown(KeyCode.F4)) hud.Clean=!hud.Clean;
+            if (MobileInput19.Down(KeyCode.V)) ToggleSoundPreference();
+            if (MobileInput19.Down(KeyCode.H) && !EpilogueActive) ToggleMotionPreference();
+            if (MobileInput19.Down(KeyCode.F3)) hud.Metrics=!hud.Metrics;
+            if (MobileInput19.Down(KeyCode.F4)) hud.Clean=!hud.Clean;
             if (duo.result!=0)
             {
                 if (EpilogueActive)
                 {
-                    EpilogueInput(Input.GetKeyDown(KeyCode.Return)||Input.GetMouseButtonDown(0));
+                    EpilogueInput(MobileInput19.Down(KeyCode.Return)||Input.GetMouseButtonDown(0));
                     AdvanceEpilogue(dt);
                 }
                 else
                 {
                     int button=Input.GetMouseButtonDown(0)?SliceDisplay.CoopButton(Input.mousePosition):-1;
-                    if (SecretEnding && Input.GetKeyDown(KeyCode.J)) BeginEpilogue();
-                    else if (IsHost && (button==0 || Input.GetKeyDown(KeyCode.R))) CoopNetClient.Rematch();
-                    else if (button==1 || Input.GetKeyDown(KeyCode.Escape)) CoopNetClient.Leave();
+                    if (SecretEnding && MobileInput19.Down(KeyCode.J)) BeginEpilogue();
+                    else if (IsHost && (button==0 || MobileInput19.Down(KeyCode.R))) CoopNetClient.Rematch();
+                    else if (button==1 || MobileInput19.Down(KeyCode.Escape)) CoopNetClient.Leave();
                 }
                 if (!reloading) CoopPublish();
                 return;
@@ -53,6 +53,7 @@ namespace LastShutter
             opening.Tick(dt,muted,false,hud.ReducedMotion);
             effects.Announcement=opening.Active;
             CoopInput(dt);
+            Optional17Tick(dt);
             if (reloading || !CoopNetClient.Active) return;
             CoopPublish();
             if (duo.movie!=0) return;
@@ -80,15 +81,15 @@ namespace LastShutter
 
         void CoopInput(float dt)
         {
-            bool esc=Input.GetKeyDown(KeyCode.Escape), pause=Input.GetKeyDown(KeyCode.P);
-            bool click=Input.GetMouseButtonDown(0), enter=Input.GetKeyDown(KeyCode.Return);
-            bool read=Input.GetKeyDown(KeyCode.J), map=Input.GetKeyDown(KeyCode.M);
-            bool use=Input.GetKeyDown(KeyCode.E);
+            bool esc=MobileInput19.Down(KeyCode.Escape), pause=MobileInput19.Down(KeyCode.P);
+            bool click=Input.GetMouseButtonDown(0), enter=MobileInput19.Down(KeyCode.Return);
+            bool read=MobileInput19.Down(KeyCode.J), map=MobileInput19.Down(KeyCode.M);
+            bool use=MobileInput19.Down(KeyCode.E);
             if (ReadingRecord) { RecordInput(esc,enter); return; }
             if (paused)
             {
                 int hit=click?SliceDisplay.CoopButton(Input.mousePosition):-1;
-                if (hit==1) { CoopNetClient.Leave(); return; }
+                if (hit==1 || MobileInput19.LeaveRoom) { CoopNetClient.Leave(); return; }
                 if (pause || esc || enter || click) CoopPause(false);
                 return;
             }
@@ -100,8 +101,8 @@ namespace LastShutter
                 if (map || esc || click) SetMap(false);
                 return;
             }
-            if (Input.GetKeyDown(KeyCode.X)) CallWarning(4);
-            else if (Input.GetKeyDown(KeyCode.B)) CallWarning(5);
+            if (MobileInput19.Down(KeyCode.X)) CallWarning(4);
+            else if (MobileInput19.Down(KeyCode.B)) CallWarning(5);
             if (cctv.Viewing)
             {
                 if (use || esc || !Reach(guard,CoopId.Cctv))
@@ -109,10 +110,10 @@ namespace LastShutter
                     cctv.Close(); CoopControls(); return;
                 }
                 float wheel=Input.mouseScrollDelta.y;
-                int direction=Input.GetKeyDown(KeyCode.LeftArrow)||wheel<0f?-1:
-                    Input.GetKeyDown(KeyCode.RightArrow)||Input.GetKeyDown(KeyCode.Q)||wheel>0f?1:0;
+                int direction=MobileInput19.Down(KeyCode.LeftArrow)||wheel<0f?-1:
+                    MobileInput19.Down(KeyCode.RightArrow)||MobileInput19.Down(KeyCode.Q)||wheel>0f?1:0;
                 if (direction!=0) cctv.Cycle(direction);
-                if (Input.GetKeyDown(KeyCode.R)) Request("radio",(int)CoopId.Cctv);
+                if (MobileInput19.Down(KeyCode.R)) Request("radio",(int)CoopId.Cctv);
                 cctv.Tick(dt);
                 if (cctv.CoopDigit>0 && observedChannel!=cctv.ChannelIndex)
                 {
@@ -128,17 +129,17 @@ namespace LastShutter
             if (map) { SetMap(true); return; }
             if (Trapped)
             {
-                if (Input.GetKeyDown(KeyCode.Space)) Request("rescue");
-                else if (Input.GetKeyDown(KeyCode.R)) Request("rescue",-1,1);
+                if (MobileInput19.Down(KeyCode.Space)) Request("rescue");
+                else if (MobileInput19.Down(KeyCode.R)) Request("rescue",-1,1);
                 return;
             }
             RescueRouteKey();
             ExitRouteKey();
             if (read && CanOpenJournal) { OpenJournal(); return; }
-            if (Input.GetKeyDown(KeyCode.F) && !player.Hidden) effects.Torch(flash.enabled);
-            if (Input.GetKeyDown(KeyCode.T)) CoopLure();
-            if (!player.Hidden && (Input.GetKeyDown(KeyCode.G)||Input.GetMouseButtonDown(2))) CoopPing();
-            grip=Input.GetKey(KeyCode.E);
+            if (MobileInput19.Down(KeyCode.F) && !player.Hidden) effects.Torch(flash.enabled);
+            if (MobileInput19.Down(KeyCode.T)) CoopLure();
+            if (!player.Hidden && (MobileInput19.Down(KeyCode.G)||Input.GetMouseButtonDown(2))) CoopPing();
+            grip=MobileInput19.Held(KeyCode.E);
             CoopQaHold(ref grip);
             if (use)
             {
@@ -154,7 +155,7 @@ namespace LastShutter
             if (duo.FeedCut) PowerCallout();
             if (duo.installed && !duo.Powered && Reach(guard,CoopId.Breaker))
                 for (int digit=1;digit<=4;++digit)
-                    if (Input.GetKeyDown(KeyCode.Alpha0+digit) || Input.GetKeyDown(KeyCode.Keypad0+digit))
+                    if (MobileInput19.Down(KeyCode.Alpha0+digit) || MobileInput19.Down(KeyCode.Keypad0+digit))
                     { CoopDigit(digit); break; }
         }
 

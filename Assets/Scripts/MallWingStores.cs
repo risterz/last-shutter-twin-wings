@@ -1,5 +1,5 @@
 // LAST SHUTTER | Cinema Walk and Style & Tech. SI units; no network fetches.
-// Flat crops of the tenant marks from the Malaysian storefronts are mounted
+// Original illustrated Galeri Seri tenant signs are mounted
 // without rescaling one axis. The three rows share one finished-room builder;
 // the wing and central shells still own all movement and sight-line colliders.
 using System;
@@ -17,8 +17,8 @@ namespace LastShutter
             "Daiso", "HarveyNorman", "Sephora", "AlIkhsan", "SportsDirect", "Machines", "HM", "Xiaomi"
         };
         static readonly string[] Labels = {
-            "CHAGEE", "Inside Scoop", "GIGI Coffee", "Jaya Grocer", "The Chicken Rice Shop", "Sushi King", "GSC", "Nando's",
-            "DAISO", "Harvey Norman", "SEPHORA", "Al-Ikhsan Sports", "Sports Direct", "Machines", "H&M", "Xiaomi"
+            "Cha Lagi", "Cedok Senyap", "Kopi Geraham", "Sayurday", "Nasi Ayam Lari", "Sushi Queen", "CSG", "Pedas Panik",
+            "Aiyo Ada", "Bayar Esok", "Bedak Berani", "Kaki Bangku", "Pecut Sikit", "ManjaTek", "Habis Saiz", "Fon Bawang"
         };
         public static string Label(int side, int index) => Labels[(side < 0 ? 0 : 8) + index];
 
@@ -253,14 +253,41 @@ namespace LastShutter
             {
                 foreach(var b in batches) b.Emit(root);
             }
+            Batch StoreFinish(string key)
+            {
+                int colour=key switch {
+                    "Popular" => 0xB89252,
+                    "Watsons" => 0xE79A7D,
+                    "MrDiy" => 0xA2B9AB,
+                    "FamilyMart" => 0xE8C385,
+                    "JayaGrocer" => 0x433047,
+                    "Daiso" => 0x46416A,
+                    "SecretRecipe" => 0x623328,
+                    "ZusCoffee" => 0x92664B,
+                    "Tealive" => 0x253930,
+                    "Chagee" => 0xAF8C50,
+                    "InsideScoop" => 0x925D86,
+                    "GigiCoffee" => 0x997A50,
+                    "ChickenRiceShop" => 0x91473B,
+                    "SushiKing" => 0xAE8665,
+                    "GSC" => 0x81615B,
+                    "Nandos" => 0xB86F53,
+                    "Padini" => 0x356155,
+                    "HM" => 0x502C40,
+                    "AlIkhsan" => 0xFFAB65,
+                    "SportsDirect" => 0x21424A,
+                    "HarveyNorman" => 0xE8AD63,
+                    "Machines" => 0x24505B,
+                    "Xiaomi" => 0xEDAECC,
+                    "Sephora" => 0xDAA4A2,
+                    _ => throw new InvalidOperationException("No fictional shop finish: "+key)
+                };
+                return Paint("Tenant enamel / "+key,colour,.08f,.43f,.10f);
+            }
             public void Central(string key,Vector3 wall,Vector3 inward)
             {
                 front=inward; right=Vector3.Cross(front,U); origin=wall;
-                Batch trim=key switch {
-                    "Popular"=>wine, "ZusCoffee"=>blue, "Watsons"=>jade,
-                    "SecretRecipe"=>wine, "Tealive"=>rose, "FamilyMart"=>jade,
-                    "Padini"=>ivory, _=>amber
-                };
+                Batch trim=StoreFinish(key);
                 bool cool=key=="Watsons" || key=="ZusCoffee" || key=="FamilyMart" || key=="MrDiy";
                 Room(key,6.10f,trim,cool?cold:warm,cool?steel:brass);
             }
@@ -274,10 +301,7 @@ namespace LastShutter
                 const float sw=4.03f, sh=sw*256f/1200f;
                 sign.Face(At(0,3.38f,.24f),right*sw,U*sh);
                 Batch rim=side<0?brass:steel;
-                Batch trim=id switch {
-                   0=>wood,1=>ivory,2=>blue,3=>jade,4=>wine,5=>blue,6=>brass,7=>wine,
-                   8=>rose,9=>wine,10=>ivory,11=>amber,12=>blue,13=>steel,14=>wine,_=>amber
-                };
+                Batch trim=StoreFinish(key);
                 var light = side<0?warm:cold;
                 float edge=w*.5f-.085f;
                 Box(frame,0,3.415f,.09f,w,1.13f,.16f);

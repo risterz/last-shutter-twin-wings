@@ -103,8 +103,8 @@ test('Progress is unique, numeric, independent in each seat, and shares only a c
   const es = new Map([[key,'0'],[storageKeyLanguage,'en']]);
   const host=tab(address,ks), guest=tab(address,es);
   t.after(()=>{host.close();guest.close()});
-  assert.equal(host.value('local-endings'),'1/3');
-  assert.equal(guest.value('local-endings'),'0/3');
+  assert.equal(host.value('local-endings'),'1/4');
+  assert.equal(guest.value('local-endings'),'0/4');
   assert.equal(guest.value('guest-endings'),'—');
   host.state('ending-earned','1'); // no real round yet
   assert.equal(ks.get(key),'2');
@@ -116,7 +116,7 @@ test('Progress is unique, numeric, independent in each seat, and shares only a c
   let q=await host.acceptProfiles();
   assert.deepEqual(q.host,{...h,endingCount:1});
   assert.equal(q.guest,null);
-  assert.equal(host.value('host-endings'),'1/3');
+  assert.equal(host.value('host-endings'),'1/4');
   assert.equal(host.value('guest-endings'),'—');
   serial(guest,'JOIN_ROOM',g,room.code);
   const r=await host.receive('ROOM_READY');
@@ -132,8 +132,8 @@ test('Progress is unique, numeric, independent in each seat, and shares only a c
   assert.deepEqual(q.guest,{...g,endingCount:0});
   await guest.acceptProfiles();
   for(const a of [host,guest]){
-    assert.equal(a.value('host-endings'),'1/3');
-    assert.equal(a.value('guest-endings'),'0/3');
+    assert.equal(a.value('host-endings'),'1/4');
+    assert.equal(a.value('guest-endings'),'0/4');
     assert.equal(a.value('host-name'),'Nūr Aina');
     assert.equal(a.value('guest-name'),'Faiz');
   }
@@ -159,31 +159,31 @@ test('Progress is unique, numeric, independent in each seat, and shares only a c
     a.state('ending-earned','ending-two');
   }
   assert.equal(host.packets.length+guest.packets.length,packetCount,'completion does not broadcast a mask or identifier');
-  assert.equal(host.value('local-endings'),'3/3');
-  assert.equal(guest.value('local-endings'),'2/3');
+  assert.equal(host.value('local-endings'),'3/4');
+  assert.equal(guest.value('local-endings'),'2/4');
   assert.equal(ks.get(key),'7');
   assert.equal(es.get(key),'5');
   assert.deepEqual(JSON.parse(ks.get(storageKeyProfile)),h);
   assert.equal(ks.get(storageKeyLanguage),'ms');
   assert.equal(es.get(storageKeyLanguage),'en');
-  assert.equal(tab(address,ks).value('local-endings'),'3/3');
-  assert.equal(tab(address,es).value('local-endings'),'2/3');
+  assert.equal(tab(address,ks).value('local-endings'),'3/4');
+  assert.equal(tab(address,es).value('local-endings'),'2/4');
   host.state('left');
   assert.equal(host.value('guest-endings'),'—');
-  assert.equal(host.value('local-endings'),'3/3');
-  assert.equal(guest.value('local-endings'),'2/3');
+  assert.equal(host.value('local-endings'),'3/4');
+  assert.equal(guest.value('local-endings'),'2/4');
   assert.ok(host.packets.filter(x=>x.profile).every(x=>Object.keys(x.profile).sort().join(',')==='character,endingCount,name'));
   assert.ok(guest.packets.filter(x=>x.profile).every(x=>Object.keys(x.profile).sort().join(',')==='character,endingCount,name'));
 });
 
 test('Solo entry, malformed or unavailable browser storage, and arbitrary URL data cannot grant progress',()=>{
-  for (const input of [null,'not a number','3.1','8','-1','"2"','true','{"south":true}']) {
+  for (const input of [null,'not a number','3.1','16','-1','"2"','true','{"south":true}']) {
     const store=input===null?null:new Map([[key,input]]);
     const player=tab('http://127.0.0.1:41278/?endingCount=2&earned=3',store);
-    assert.equal(player.value('local-endings'),'0/3');
+    assert.equal(player.value('local-endings'),'0/4');
     player.state('solo');
     player.state('ending-earned','2');
-    assert.equal(player.value('local-endings'),'0/3');
+    assert.equal(player.value('local-endings'),'0/4');
   }
 });
 
@@ -199,7 +199,7 @@ test('Simultaneous writes from two views of one local profile converge without l
   // The previous write event may arrive out of order; don't lose either part.
   second.storageChange({key,newValue:'1'});
   assert.equal(shared.get(key),'7');
-  assert.equal(first.value('local-endings'),'3/3');
-  assert.equal(second.value('local-endings'),'3/3');
-  assert.equal(other.value('local-endings'),'0/3');
+  assert.equal(first.value('local-endings'),'3/4');
+  assert.equal(second.value('local-endings'),'3/4');
+  assert.equal(other.value('local-endings'),'0/4');
 });

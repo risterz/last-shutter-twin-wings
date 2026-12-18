@@ -1,0 +1,2714 @@
+[
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      1536,
+      256,
+      256,
+      256
+    ],
+    "sha256": "29fc0896baa7e294db08b7917ce894bcf077555b14c1812d00d62f491278f8a5",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralWest-14.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      1792,
+      256,
+      256,
+      256
+    ],
+    "sha256": "12ed6ace09b9f1e6d70bd81b71c4d3b975d597e1db4113c0fac5dc9b1541104a",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralWest-15.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      0,
+      512,
+      256,
+      256
+    ],
+    "sha256": "e2d9f511fb183d6f94803a8fbcd98b74eb4cc1a9158cea3a5f4d266197af3a79",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralWest-16.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      256,
+      512,
+      256,
+      256
+    ],
+    "sha256": "3c9d4d9bc90abe1c532064ed08a86fac5623d3ad24916ee9c02da61017bf8c8e",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralWest-17.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      512,
+      512,
+      256,
+      256
+    ],
+    "sha256": "f4f68eb177d739a56c95586ecb1845522fbf78cd556159985404db6e72e3076d",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralWest-18.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      768,
+      512,
+      256,
+      256
+    ],
+    "sha256": "1ac6a784465a48abd9aa40b98f1c327955b9e3e54e17468d8ee041aee9a9b482",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralWest-19.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      1024,
+      512,
+      256,
+      256
+    ],
+    "sha256": "e54f4b28a743b24a3fc5bbbe9b99fe1fe4aba26f57288faaedcacb5225e06eac",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralWest-20.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "SecretRecipe",
+    "rect": [
+      0,
+      1024,
+      256,
+      256
+    ],
+    "sha256": "a39aa27004056d9f68dd86ce0d628e230012333c33612fcd4d628659ea6eac25",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralWest-32.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "SecretRecipe",
+    "rect": [
+      256,
+      1024,
+      256,
+      256
+    ],
+    "sha256": "35c0e380e2c9902db81e8e4a7501ca483fb4d67aaf06c7b63b8444898d863c6a",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralWest-33.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      512,
+      640,
+      256,
+      64
+    ],
+    "sha256": "b43a873901efce4c618a2123cdf7bc0e0b16343b94fef1589d361255fd6295bd",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-26.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      768,
+      640,
+      256,
+      64
+    ],
+    "sha256": "69a1076fc87e5b3bace6a5991a68b69da5643964a15b90f96a0ee278a0f15698",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-27.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      0,
+      704,
+      256,
+      64
+    ],
+    "sha256": "c78c5ad36dfb28de6e377c8c40c21624184d44ca437fbbe5566dd01cb6993515",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-28.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      256,
+      704,
+      256,
+      64
+    ],
+    "sha256": "6064e24fce0809bc65c44d70b26802828c14588a833e7dc9fbcc09191b129c75",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-29.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      512,
+      704,
+      256,
+      64
+    ],
+    "sha256": "6d689ee608deec5b6191c056f4f3cb50354b3959bb7dfca3448a06423266a786",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-30.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      768,
+      704,
+      256,
+      64
+    ],
+    "sha256": "27862759bae25b64fff0d75477d6831aad6df758686f5e8d8fa999a35ae27583",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-31.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      0,
+      768,
+      256,
+      64
+    ],
+    "sha256": "81b456ea073e0d725036bbb59bbd90ace593d7acb3c0532cd726098d1a060610",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-32.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      256,
+      768,
+      256,
+      64
+    ],
+    "sha256": "feaefc07e62cd097e009f70c0d42a544b152cc7f6725ac9151d688a311ce0cc6",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-33.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      512,
+      768,
+      256,
+      64
+    ],
+    "sha256": "138c4bae465111fbb787ea78e1c1d8cd1a05764520ceceabcf8a955219aab663",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-34.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      768,
+      768,
+      256,
+      64
+    ],
+    "sha256": "0dcdb5599b772108c5805d856380e5a2257e54d0bee553c078350a65daf85a8d",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-35.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      0,
+      832,
+      256,
+      64
+    ],
+    "sha256": "c9b91e51c8f84e5954947f6d0867b20d48af7593f80e331abf381b83edfa970f",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-36.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      256,
+      832,
+      256,
+      64
+    ],
+    "sha256": "f3ae4e4654f9d1c481978fd9d053566fcd07bcd13cdd8aa1dae51e3473214e9f",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-37.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      512,
+      832,
+      256,
+      64
+    ],
+    "sha256": "4e6a0e7c5b280be05f0ebd4cbd976368dc613ce2f98a83257ce7612d1bbd6364",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-38.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      768,
+      832,
+      256,
+      64
+    ],
+    "sha256": "08c8f6ed750ef3763c615b95f493af500778d89146eaadf87fb3e7895fb64401",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-39.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      0,
+      896,
+      256,
+      64
+    ],
+    "sha256": "e2a6120c2497197ce629d125ba5d7e01fc3c59690d5ea7c273d355b3692b7803",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-40.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      256,
+      896,
+      256,
+      64
+    ],
+    "sha256": "916a0af084a0517fa09856787465f24365cfeac79b59d1dae00fe0a7c18ed160",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-41.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      512,
+      896,
+      256,
+      64
+    ],
+    "sha256": "ea1cea41d754948d0c5525a069932e9794af61b007a2e7f06dfe4841264ef9e8",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-42.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      768,
+      896,
+      256,
+      64
+    ],
+    "sha256": "ce73cbde2a044dd119e68ede331e6fc7e7e709c804ca74f98db06894e997fcb1",
+    "tile": "ArtSources/ParodyBrands/food/tiles/CentralEast-43.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "Chagee",
+    "rect": [
+      0,
+      256,
+      256,
+      192
+    ],
+    "sha256": "236049d1f3be4074c4bc03221576fb3ca804d35035594f0d79da1c094e5050d9",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-00.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "Chagee",
+    "rect": [
+      256,
+      256,
+      256,
+      192
+    ],
+    "sha256": "d2d50c11aab29915804c5aa718b134ae3a7fd4a168c9542ce979a79ff5fa43c4",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-01.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "Chagee",
+    "rect": [
+      512,
+      256,
+      256,
+      192
+    ],
+    "sha256": "be9fc0c8bac72380930ce187edcfd97b6f0f65136768bba820e1f779e151cd65",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-02.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "InsideScoop",
+    "rect": [
+      768,
+      256,
+      256,
+      192
+    ],
+    "sha256": "0455e562fa6fed0a079c4ee887150e99a6c67edcb93b0539d1e328a71b1f250e",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-03.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "InsideScoop",
+    "rect": [
+      1024,
+      256,
+      256,
+      192
+    ],
+    "sha256": "a37d795ab1a8ff1b93cce37bc3edd501e4d1de5369123bfe8a95b3016fa8d158",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-04.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "InsideScoop",
+    "rect": [
+      1280,
+      256,
+      256,
+      192
+    ],
+    "sha256": "7e7e429a6af9a9d27d4ffa03b154d6b7e1b1fd93d5d77e0f601bf7ef693ef876",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-05.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      1536,
+      256,
+      256,
+      192
+    ],
+    "sha256": "f5642ed1bd3b621dbbae4863ee1686efc55225ebf3018a84b8d43b6d41845b47",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-06.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      1792,
+      256,
+      256,
+      192
+    ],
+    "sha256": "e06fdb27cea58dee14e28a811436c5c06a33c462ebdc5a5bff1ff59ba71a37e5",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-07.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      0,
+      448,
+      256,
+      192
+    ],
+    "sha256": "a1705735f5c11a6bd0dfa01c873edab1ff80636481ecb32b3ff5d6826254f391",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-08.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      256,
+      448,
+      256,
+      192
+    ],
+    "sha256": "803e61133c006212b69bbc47ad9c845678d427caa17a8f21a1dfc6237fbc7ef7",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-09.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "ChickenRiceShop",
+    "rect": [
+      256,
+      640,
+      256,
+      192
+    ],
+    "sha256": "451911f205501c19f2f67211a37f626f5ef806710d6edb502b07361c67420dfe",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-17.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "ChickenRiceShop",
+    "rect": [
+      512,
+      640,
+      256,
+      192
+    ],
+    "sha256": "c7159ddf31bdbe6ada6d73de784daa0ef4c088b2bd2b44bd1c9c3882d513e2f8",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-18.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "ChickenRiceShop",
+    "rect": [
+      768,
+      640,
+      256,
+      192
+    ],
+    "sha256": "032559dae9f91e16dc942231358c1d892b23faf5b57f26ba5c1d07af3d734c6a",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestNorth-19.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "SushiKing",
+    "rect": [
+      0,
+      256,
+      256,
+      128
+    ],
+    "sha256": "93e0fdb64bc30eba81660f95d0ccb5a02946263511e47a57ccea066a8734d5c3",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-00.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "SushiKing",
+    "rect": [
+      256,
+      256,
+      256,
+      128
+    ],
+    "sha256": "beedaada4fbea7e313ae8ce227e1c489cd20da09b9a85eefea2e8646ee75e293",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-01.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "SushiKing",
+    "rect": [
+      512,
+      256,
+      256,
+      128
+    ],
+    "sha256": "2fbd09446aa283ba63af971398594c5f8aa476030357224545675eb61085e303",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-02.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "SushiKing",
+    "rect": [
+      768,
+      256,
+      256,
+      128
+    ],
+    "sha256": "c2b99616180bd21cfc1688506f9cc5d3e6ab2107022bfbd3d791ffcce27a2a35",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-03.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "SushiKing",
+    "rect": [
+      0,
+      384,
+      256,
+      128
+    ],
+    "sha256": "ec6b68a37ed45c58d2d32301093d02711a0892b8677105a01e17877d424b26eb",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-04.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "SushiKing",
+    "rect": [
+      256,
+      384,
+      256,
+      128
+    ],
+    "sha256": "21c9c4e35bebfdde6a5a6cde48332d2b361ad008d9eb08ca5590b77dfd58140b",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-05.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "GSC",
+    "rect": [
+      512,
+      384,
+      256,
+      128
+    ],
+    "sha256": "5956cdcf78cbd24db0b3ce60546c1360a6030bb1c20ae1d8fe59dd846caa13ca",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-06.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "GSC",
+    "rect": [
+      768,
+      384,
+      256,
+      128
+    ],
+    "sha256": "144ed56780de314496cc6fb3b59b913be7b25aee62b1b36312dec51f56892a2c",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-07.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "GSC",
+    "rect": [
+      0,
+      512,
+      256,
+      128
+    ],
+    "sha256": "2e9f282da3bf513f0be2666af9b844abe70522e8f26da755b9841892b7c9a7fd",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-08.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "GSC",
+    "rect": [
+      256,
+      512,
+      256,
+      128
+    ],
+    "sha256": "679a464c14703fe8de7a5017120d2822d772c596eb6469a1f95e2d1e43a0f84e",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-09.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "GSC",
+    "rect": [
+      512,
+      512,
+      256,
+      128
+    ],
+    "sha256": "f7a3bbf3e3ed4728248b67cb9a00b040242c8aee0596c31e673e8fd38ea9cbb4",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-10.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "GSC",
+    "rect": [
+      768,
+      512,
+      256,
+      128
+    ],
+    "sha256": "b015a56fd7ef5142e26b4de7990f2843b85d9bcbf9ad505f05a58fd63e468dda",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-11.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "Nandos",
+    "rect": [
+      0,
+      640,
+      256,
+      128
+    ],
+    "sha256": "117ab7ccd181a7895c5f55e2dda47b30c84c8d38f24e696e8d3c12e5bf76eeac",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-12.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "Nandos",
+    "rect": [
+      256,
+      640,
+      256,
+      128
+    ],
+    "sha256": "f65660d090a8182e8bc19552b26676026b2dca5adaa3d5c33980286af2e57f03",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-13.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "Nandos",
+    "rect": [
+      512,
+      640,
+      256,
+      128
+    ],
+    "sha256": "5d2b8914e00bfaf4031db95fd006094a1f5a3cfe74e9f24469fc39930b063a3a",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-14.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "Nandos",
+    "rect": [
+      768,
+      640,
+      256,
+      128
+    ],
+    "sha256": "cf41536f96a2fa5c154a1e6f6904e50efaac85145bdfc645dc3bc50b3a06a823",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-15.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "Nandos",
+    "rect": [
+      0,
+      768,
+      256,
+      128
+    ],
+    "sha256": "8a6c6286343a04657953a2a6a28291d7da46568da8f16ccc2c69508f06d1a9a5",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-16.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "Nandos",
+    "rect": [
+      256,
+      768,
+      256,
+      128
+    ],
+    "sha256": "d9a2c49d3de91a2600c3dd2190a11bd403ccf2a704af499e6ce7eb62f7f927e0",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-17.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "Nandos",
+    "rect": [
+      512,
+      768,
+      256,
+      128
+    ],
+    "sha256": "2ac1b7a8285bd7199a00077a82f780b8b0de966898d8bc17fb6ef7bdc7902e90",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-18.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "Nandos",
+    "rect": [
+      768,
+      768,
+      256,
+      128
+    ],
+    "sha256": "06b9d561b346348e4b227fa24b6eddea1244710f2d582482dd6cab420c48f4d9",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-19.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "SushiKing",
+    "rect": [
+      0,
+      896,
+      256,
+      128
+    ],
+    "sha256": "09789ad8f3f6ab54f5d8f65d1af2cf39f92f2d394bf10460e6dd846bca74b942",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-20.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "SushiKing",
+    "rect": [
+      256,
+      896,
+      256,
+      128
+    ],
+    "sha256": "a8b88707b3ef66860758077322655b2ff0eae9d6ba6643111860e9fd2f09c3fb",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-21.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "GSC",
+    "rect": [
+      512,
+      896,
+      256,
+      128
+    ],
+    "sha256": "78ed1803c4f93277726c38c64ea9438e74cf800f5c2e25b322ec12e10668737e",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-22.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestOuter/FoodPrint.png",
+    "key": "Nandos",
+    "rect": [
+      768,
+      896,
+      256,
+      128
+    ],
+    "sha256": "6773cc250be7ef8d4a2626052f91aa406b6ff4efb6bb04c74c29eb4475ef5901",
+    "tile": "ArtSources/ParodyBrands/food/tiles/WestOuter-23.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      1024,
+      1984,
+      64,
+      64
+    ],
+    "sha256": "b878b90420939a3484005ea42991e614604901920733a19e54721733ae8e55bd",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralWest-16.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      1088,
+      1984,
+      64,
+      64
+    ],
+    "sha256": "5da1a6d3e2d3bf7671871ebec0029ce9cb632300fbadd154efc79fde9d52b985",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralWest-17.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "ZusCoffee",
+    "rect": [
+      1152,
+      1984,
+      64,
+      64
+    ],
+    "sha256": "47768f1253e3e598d52ce0c4359de33da3ec6d70673d1bad1f238b7ea47f901d",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralWest-18.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "SecretRecipe",
+    "rect": [
+      320,
+      1920,
+      64,
+      64
+    ],
+    "sha256": "98532cdc9e685d892b1982900fade302e3c7f9c7fc166b3c533bd084d8cc34a2",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralWest-37.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "SecretRecipe",
+    "rect": [
+      384,
+      1920,
+      64,
+      64
+    ],
+    "sha256": "81c37f8d10ccb7ee57edd0862d0db37e9a8fc0914892e21a74a7c1e2f5eaa78c",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralWest-38.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      320,
+      128,
+      64,
+      32
+    ],
+    "sha256": "920470abd8439965695887d646e12723f4a62e99e2ed4c4afd794aebcea78bfa",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-69.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      384,
+      128,
+      64,
+      32
+    ],
+    "sha256": "eca01cc5720e48f3898a32fe2f788a50e6959b2d8fe4b6408c3bcc24ace35fb7",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-70.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      448,
+      128,
+      64,
+      32
+    ],
+    "sha256": "aa74be4ae2f58f97fd124c91cd4feab9185ba9f70a959f7e38bbecf6d074df15",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-71.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      512,
+      128,
+      64,
+      32
+    ],
+    "sha256": "e28c81e0ac1d68562203991fcd8dbf32a31f265560d4d03484888ce9eb80d0cf",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-72.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      576,
+      128,
+      64,
+      32
+    ],
+    "sha256": "95f2724823e3778d5206e8441eb97b824f0617203c14b493ba7787dc3f630004",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-73.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      0,
+      160,
+      64,
+      32
+    ],
+    "sha256": "64c8d8a16e26986151168a7d1795b02e6c5832894133264624e743c62448b90a",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-80.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      0,
+      192,
+      64,
+      32
+    ],
+    "sha256": "02800462e2484b811922f1a85b08b95906eb3ba947771dabfaa559e1254a615d",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-96.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      64,
+      192,
+      64,
+      32
+    ],
+    "sha256": "6959215cca6fe51a43af8ad2dfa9f6261c649cc9af3c53cbfb38eec40fa3d94f",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-97.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      256,
+      192,
+      64,
+      32
+    ],
+    "sha256": "075d1c1e7690e8de3ddb4e2b8459da0e38edeb6f2f42ba3c98130fdb0bf32c73",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-100.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      320,
+      192,
+      64,
+      32
+    ],
+    "sha256": "61dd55a88106484eec56e4c8a33338ce200f5749a36dcc5f0d5848e9c533c52d",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-101.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      448,
+      192,
+      64,
+      32
+    ],
+    "sha256": "3760b68df5780271aa4c60708fa15a0ce3b9b0e0a03e8fef2d7e6a9cecaa7047",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-103.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      512,
+      192,
+      64,
+      32
+    ],
+    "sha256": "f20add59c3227d5908a47a88bf388ac84b82f0e63ee5a2efdb560093fd1b9e5c",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-104.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      576,
+      192,
+      64,
+      32
+    ],
+    "sha256": "44be2414aed556c33569b68de14d27725e1ab66498236df320a084663681331a",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-105.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Tealive",
+    "rect": [
+      640,
+      192,
+      64,
+      32
+    ],
+    "sha256": "67fd834617f9d5f026d04c3bca3258e52c39ffd79283dafb48fee5e62a4772b8",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/CentralEast-106.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "Chagee",
+    "rect": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "sha256": "f276aa17604f49bb05f92c4d6d24aa773c1f26dac29d7254eabe77fe43c771b2",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-0.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "Chagee",
+    "rect": [
+      128,
+      0,
+      64,
+      64
+    ],
+    "sha256": "67419b5883f1e0d768d3750a24ec5246486c8c208464e2c615bb7352015d3431",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-2.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "Chagee",
+    "rect": [
+      384,
+      0,
+      64,
+      64
+    ],
+    "sha256": "e7bb310ba12c6912db39469b441112dfc8b375fa59352d9243bcd4f8b1eb736c",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-6.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "Chagee",
+    "rect": [
+      448,
+      0,
+      64,
+      64
+    ],
+    "sha256": "ce6fdffb1fba51ee702b9ecc4cbf9c55cf10408812d33e2654da7e19f0b91dd2",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-7.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "Chagee",
+    "rect": [
+      1600,
+      0,
+      64,
+      64
+    ],
+    "sha256": "401c7030eeed2e91b9afa018a6fc78acba5c241ed32e961bd0abde9c0be0b180",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-25.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "Chagee",
+    "rect": [
+      896,
+      0,
+      64,
+      64
+    ],
+    "sha256": "558af3c0a6944197e5c2590c4a28f75b71eb3648a4570b3b76f49e97dc0d4ff2",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-14.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "InsideScoop",
+    "rect": [
+      1664,
+      0,
+      64,
+      64
+    ],
+    "sha256": "07dd6cc39d1afed02f8b00787d9c4055b39136345933d5c45904abed9f3348c9",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-26.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "InsideScoop",
+    "rect": [
+      1792,
+      0,
+      64,
+      64
+    ],
+    "sha256": "a5354eb3687f2f2399afc6eb3519cd4714a69acf0c8589a7142ad52debfe2bc1",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-28.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "InsideScoop",
+    "rect": [
+      1728,
+      0,
+      64,
+      64
+    ],
+    "sha256": "d848730cafab5880ab277c76d31aca360e9fdc385113c597353d38ebac8ad1ff",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-27.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      1280,
+      64,
+      64,
+      64
+    ],
+    "sha256": "db7714e33dfd7197319832ad35567b14ffcd5be424e132c61ffcffa15d4f8ed6",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-52.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      1408,
+      64,
+      64,
+      64
+    ],
+    "sha256": "74606eb77aa4311a1b3e471ed47cc471488e12ebbed50039e14d18967d42e958",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-54.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      1344,
+      64,
+      64,
+      64
+    ],
+    "sha256": "0b1e3e01a4f189f93cc96b5004f6eeeccac249e517717fa364c684f16f0bb696",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-53.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      1600,
+      64,
+      64,
+      64
+    ],
+    "sha256": "595fb0c6054abe4c497f794e950736412aba8072dcde3e85c29ec3e260c186d7",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-57.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      1984,
+      64,
+      64,
+      64
+    ],
+    "sha256": "b517ab3802853cdbb2789aa12d770ff0bb78b9ea99b92cef008ae98472eb9f89",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-63.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "GigiCoffee",
+    "rect": [
+      128,
+      128,
+      64,
+      64
+    ],
+    "sha256": "0a12e1e9fd89ba881b3cb457dd72c7a14163f01781a3fe2bae572bdf2edfc6e4",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-66.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "ChickenRiceShop",
+    "rect": [
+      1984,
+      128,
+      64,
+      64
+    ],
+    "sha256": "4a00e7313b3069ab017a3d1d3ecdfc0363dddec4a8aa5617de0af85375b833ef",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-95.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "ChickenRiceShop",
+    "rect": [
+      64,
+      192,
+      64,
+      64
+    ],
+    "sha256": "5ca4d7e6728c68a502fc2d146e39e7ad5e960297e56228c63f187b32add4ecda",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-97.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "ChickenRiceShop",
+    "rect": [
+      0,
+      192,
+      64,
+      64
+    ],
+    "sha256": "f396312f9b822e491e0b14f2641007b2dbacb4b04825568e8c5387b80361f0a7",
+    "tile": "ArtSources/ParodyBrands/food/tiles/pigments/WestNorth-96.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Padini",
+    "rect": [
+      512,
+      448,
+      256,
+      64
+    ],
+    "sha256": "c4e4910a30ede6eda2def354c49e3e124b5b5031ad4900859b99fe29b3206b80",
+    "tile": "ArtSources/ParodyBrands/style/tiles/CentralEast-14.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Padini",
+    "rect": [
+      768,
+      448,
+      256,
+      64
+    ],
+    "sha256": "4135657090756105a61a9282af09d1462ae2388f7ff7482d01be1bc61afd36bd",
+    "tile": "ArtSources/ParodyBrands/style/tiles/CentralEast-15.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "Padini",
+    "rect": [
+      0,
+      512,
+      256,
+      64
+    ],
+    "sha256": "b0990356dfca5b2e33c105a79ba794658b0f8bcaa539a2874ecc0bd54316c8a6",
+    "tile": "ArtSources/ParodyBrands/style/tiles/CentralEast-16.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "HarveyNorman",
+    "rect": [
+      0,
+      320,
+      256,
+      64
+    ],
+    "sha256": "b4b58f53438b32d405f25429b07743bb7a0f9d23ab1f30f6e71d97fd120b5ee7",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-04.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "HarveyNorman",
+    "rect": [
+      0,
+      384,
+      256,
+      64
+    ],
+    "sha256": "f71b957bc51a54cf882f27ee1cf9a08d3deafa3d8d2205bef1996e542f1d2b97",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-08.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      256,
+      384,
+      256,
+      64
+    ],
+    "sha256": "010e9fc4b385ef80a4c4469151e03ae69a68f154ad69dc1b997ba09827bd0bd0",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-09.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      512,
+      384,
+      256,
+      64
+    ],
+    "sha256": "74efc4098f83f621bd02efd5bec39c6966d1b5f1b3aaadb6222715fbeab70a5f",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-10.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      768,
+      384,
+      256,
+      64
+    ],
+    "sha256": "459a235e040a91432b46a48d66295f1c3abd2e3e388c1f888d27b438d1b7cae3",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-11.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      0,
+      448,
+      256,
+      64
+    ],
+    "sha256": "38c1c5bacedbee163f7fe5dd9f6ae0ba0b95850d832275b1a8f0300e9b27648b",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-12.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      256,
+      448,
+      256,
+      64
+    ],
+    "sha256": "92bde27989a74900edc419e024b388379b09e780011f6dbb45f3b95ca4622e93",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-13.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      512,
+      448,
+      256,
+      64
+    ],
+    "sha256": "a5e9f862203c302aa736477aba18b64f38c23f6e3892fc6bc5150dc05e7e12ca",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-14.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      768,
+      448,
+      256,
+      64
+    ],
+    "sha256": "9332640e86b27417aa91f19c9e8836943038793634b24bd0e126dcc632a55cbc",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-15.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      0,
+      512,
+      256,
+      64
+    ],
+    "sha256": "2accca32537231685f0fc23382218dda09233dc9aef41f23933bf8164876e70a",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-16.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      256,
+      512,
+      256,
+      64
+    ],
+    "sha256": "7fcb5c0d1ea4916a18959db0f07bcdb941eaf842d22c29c9c6ea045fe9b5f9fc",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-17.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      512,
+      512,
+      256,
+      64
+    ],
+    "sha256": "ed332c452198b4211d433488bde2a4f67a2024dd6ac33b28d5bba40791abffda",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-18.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      768,
+      512,
+      256,
+      64
+    ],
+    "sha256": "48463dba480025bd04844ccbeb7d051f6b321373a57ff2d7875fa2ebaedb4739",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-19.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      0,
+      576,
+      256,
+      64
+    ],
+    "sha256": "5432034acdf04c592e42d83c15034eeebac129057320cb642f6595817b0b8bcd",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-20.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      256,
+      576,
+      256,
+      64
+    ],
+    "sha256": "0e3b495207b71cecfcdee1181dafd58538afd915d7bc33a645230897baeed7ec",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-21.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      512,
+      576,
+      256,
+      64
+    ],
+    "sha256": "c4de38a80e4dcdf5c3576bcb66ac7a78b34f349a7b4aa7b608464aebcf33b5cc",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-22.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      768,
+      576,
+      256,
+      64
+    ],
+    "sha256": "c190127a13da1d628895032cdfe08f6923faf0468966bf304b2bf3774f95bd5a",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-23.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      0,
+      640,
+      256,
+      64
+    ],
+    "sha256": "a8da150f8fa454cdd4a4c41bd10a6c8654983c59795aa85067f2e2db68e3f338",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-24.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      256,
+      640,
+      256,
+      64
+    ],
+    "sha256": "f2b7aad56662295acb907d2e05749b5d8f51845f577766a416372bdd6168615e",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-25.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      512,
+      640,
+      256,
+      64
+    ],
+    "sha256": "f2b7aad56662295acb907d2e05749b5d8f51845f577766a416372bdd6168615e",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-26.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      768,
+      640,
+      256,
+      64
+    ],
+    "sha256": "f2b7aad56662295acb907d2e05749b5d8f51845f577766a416372bdd6168615e",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-27.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      0,
+      704,
+      256,
+      64
+    ],
+    "sha256": "90368456d3b6fb0ce171db23677842d3bd477bc7c4167dedb6ae01673beccc97",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-28.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      256,
+      704,
+      256,
+      64
+    ],
+    "sha256": "952bd53ecaab69e999c77f2d4d2a176c4bf9c7563360bc84e886f63a7c228d90",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-29.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      512,
+      704,
+      256,
+      64
+    ],
+    "sha256": "af83bc51df27655bdaa0ce2086c20ad2b89c13275b358952897c2d2f7c0d6d1c",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-30.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      768,
+      704,
+      256,
+      64
+    ],
+    "sha256": "aa10ffc97fddef59974f464b65fe68a3e2ac13541a9fd3c4e926a742eedc3c93",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-31.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      0,
+      768,
+      256,
+      64
+    ],
+    "sha256": "015347c52db9d8b2646a7b1d99e7401f2f339e461ca63c238550736420f81e9c",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-32.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      256,
+      768,
+      256,
+      64
+    ],
+    "sha256": "76e58209ff22809b2a8c468b1697323ccca7661ffe9253c745e55da9415a4cc8",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-33.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      512,
+      768,
+      256,
+      64
+    ],
+    "sha256": "679b7b7fcc1379291e8eb84fbdb66837979a000610c0af8597888f54c0c7c9d2",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-34.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      768,
+      768,
+      256,
+      64
+    ],
+    "sha256": "784ed77773b8a6278264bab43e80de74a1c2d8cc808343c144d61947bab3982f",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-35.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      0,
+      832,
+      256,
+      64
+    ],
+    "sha256": "b3f97dc83ceb410211613da516ca8466fe051ddc8fcfbd3d6e1ef1186a87a3a1",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-36.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "HarveyNorman",
+    "rect": [
+      640,
+      192,
+      64,
+      32
+    ],
+    "sha256": "f65105cce2fd09c8911c9a365f1d66ba00f90686f35ef3549c5598a167957ff9",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-106.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "HarveyNorman",
+    "rect": [
+      704,
+      192,
+      64,
+      32
+    ],
+    "sha256": "49209cc8dc8e6b50e369f18691d103534dfcccd449ae9f822fbd31fca50c19da",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-107.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "HarveyNorman",
+    "rect": [
+      768,
+      192,
+      64,
+      32
+    ],
+    "sha256": "cb62a8db847d2c0217b032736550908610a6504acd0ef7340079c2506e40da85",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-108.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "HarveyNorman",
+    "rect": [
+      832,
+      192,
+      64,
+      32
+    ],
+    "sha256": "d4d8b2c0a82886319db2e51e4d680b73414715172050ae52e137386870af2aec",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-109.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      896,
+      192,
+      64,
+      32
+    ],
+    "sha256": "ba4693c4e15f82942dd03020601a8e09239e173f9b93938e87b8ec4bef3d1528",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-110.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      960,
+      192,
+      64,
+      32
+    ],
+    "sha256": "8aeee16ecaa79670c670f9eafd06573091d2f6294de99b3b1ea44e8a17f09d43",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-111.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      0,
+      224,
+      64,
+      32
+    ],
+    "sha256": "8c8f6787c9999c5746379d31e53fcc524ae08f1036fef9823e7d4c584d0093fd",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-112.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Sephora",
+    "rect": [
+      64,
+      224,
+      64,
+      32
+    ],
+    "sha256": "426a838d599dc58caaa70fa67e6ed98244dc095a5b328845385f60e92068c91b",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-113.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      128,
+      224,
+      64,
+      32
+    ],
+    "sha256": "809ccb441b6dc8fa6602be8e22677d93c4ece944aceb1ef3afb81eec6d420079",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-114.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      192,
+      224,
+      64,
+      32
+    ],
+    "sha256": "660350f0f74bf9f086bd441e4b47fb270cb66e5098f7f7e646dfeb28cf191410",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-115.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      256,
+      224,
+      64,
+      32
+    ],
+    "sha256": "9dae5414023b79afe283912c656b0aeec4d83d44614c7d2f6f343f88fb49a7b8",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-116.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "AlIkhsan",
+    "rect": [
+      320,
+      224,
+      64,
+      32
+    ],
+    "sha256": "d8055fd509e5fc516e4889f487a6e392133a60303e767da510d98c8fe592eced",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-117.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      384,
+      224,
+      64,
+      32
+    ],
+    "sha256": "b8fd6e940ae9b36b43146217c988a8ea74d88b5ca2ce68faff2309a6d8895206",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-118.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      448,
+      224,
+      64,
+      32
+    ],
+    "sha256": "6728dd86233c0649662339a3c9800105a5bcb02b6d3ac48d01e68b1099e60a5e",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-119.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      512,
+      224,
+      64,
+      32
+    ],
+    "sha256": "6a21dae0baf5b07517d17e68f2232fee5b4e67508c11ca0bb4dc95cace12a2ba",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-120.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "SportsDirect",
+    "rect": [
+      576,
+      224,
+      64,
+      32
+    ],
+    "sha256": "92955aaca1a2428dc8b93b35f994742f712c70d2a990acf64b65436ef554c6c2",
+    "tile": "ArtSources/ParodyBrands/style/tiles/EastNorth-Swatch-121.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      1280,
+      512,
+      256,
+      256
+    ],
+    "sha256": "85c33f9552d8008ea595e284c313a965681c3951a8605a3e3abc79f10d4eecde",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-21.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      1536,
+      512,
+      256,
+      256
+    ],
+    "sha256": "73e693856ccaa83c879d2a8c1728713bf30779298d81a1a0e4b609eac87d2487",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-22.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      1792,
+      512,
+      256,
+      256
+    ],
+    "sha256": "32a0d6f9f8a2da5438982bbc40128c4ee35ed83b1e420ca3cf6c58d0e6467716",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-23.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      0,
+      768,
+      256,
+      256
+    ],
+    "sha256": "fff5b73992a18a5524259d65b0af9c00aece6400e0854f64e82325802a47d239",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-24.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      256,
+      768,
+      256,
+      256
+    ],
+    "sha256": "b2b098a73f8ecab4ca3565eab664655df5833b25de3c8b85f841e11540dd7fa6",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-25.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      512,
+      768,
+      256,
+      256
+    ],
+    "sha256": "202cc5f251feb34e360a548683125e032ce74b87a8342d6c6c6081b88e4e44fe",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-26.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      768,
+      768,
+      256,
+      256
+    ],
+    "sha256": "30432ea0d4aa0dcbe68eb5ef41d8bb0114fa9162366955646953bcee76ae049c",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-27.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      1024,
+      768,
+      256,
+      256
+    ],
+    "sha256": "8f8f27f28a03b4cbd664f288c7975ea1756156b7d5739fd1384468534d5479fb",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-28.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      1280,
+      768,
+      256,
+      256
+    ],
+    "sha256": "56019176fdcbd00ea17a1fecfc7146bbd77dd9ab7feb95f8e7a704ea0c7a416c",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-29.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      1536,
+      768,
+      256,
+      256
+    ],
+    "sha256": "1556ad9c3f23762e70f219dc14bf9ac1d44ccf307c631a130b8a7b8636c6c114",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-30.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "sha256": "764d0183ea2e2fabbe01d552001a37e56f8c53b916ce2e2464501f4aa17ab1ff",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-00.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      256,
+      0,
+      256,
+      256
+    ],
+    "sha256": "c9689e489258724b04737e106dbe273276f788f0defe7ca0a193fa660a27a6a8",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-01.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      512,
+      0,
+      256,
+      256
+    ],
+    "sha256": "1c66f0d47ff0516ac0982989bfceb597bd9b112fa0f0dcb7432f41d385b3959e",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-02.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      768,
+      0,
+      256,
+      256
+    ],
+    "sha256": "8ca53d45466b2427dc27eba126ec78eb6bc58ef0ec17b92090f4c1dfe0c6c33d",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-03.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      1024,
+      0,
+      256,
+      256
+    ],
+    "sha256": "7a934f583da993ed8c9026a49449e8ce4e74af95db5db3249023fbe4201c0e95",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-04.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      1280,
+      0,
+      256,
+      256
+    ],
+    "sha256": "fba8a5a3147fe255e8322ab7e8b7509dc8fc7e64153920c36cde09642a61b78e",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-05.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      1536,
+      0,
+      256,
+      256
+    ],
+    "sha256": "1fba35c3cd4a951099113cce4d7b39c8888daec256aa58aa76f57a304ed34ed3",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-06.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      1792,
+      0,
+      256,
+      256
+    ],
+    "sha256": "6ae578d7354dce8f525db6ad38cf10b4ff1a6d4bb1a97035ad688c696c63184c",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-07.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      0,
+      256,
+      256,
+      256
+    ],
+    "sha256": "bffe7cb4e5f1748310b3d6794bef2e0bba753772cfd48f15cf04f5b9a62571c9",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-08.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      256,
+      256,
+      256,
+      256
+    ],
+    "sha256": "97fb20d86db7bcfb5cb08f58c6e6213b7628961cfb00210c5460893911ca5021",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-09.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      512,
+      256,
+      256,
+      256
+    ],
+    "sha256": "d9fc69abd24672ff82c7e5767100f33c675f330c29fc7c235d3e4f8df08a36aa",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-10.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      768,
+      256,
+      256,
+      256
+    ],
+    "sha256": "b9b571a09563689fb14aa3aa7c7e708273000978394d794412b80afb976d2dd5",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-11.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      1024,
+      256,
+      256,
+      256
+    ],
+    "sha256": "decdf6631bd4f32055001ddc85146a733acd1e3b028ac145d92b99f68a0b2e95",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-12.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      1280,
+      256,
+      256,
+      256
+    ],
+    "sha256": "88a493f086e2368ed0fcec7ab5f67d267cd27543cceccc43c5e1f26724609f30",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-13.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      0,
+      256,
+      256,
+      64
+    ],
+    "sha256": "d31d53d8a090f552f8fcd59b533ee32a1356ad43aee88cfafad819e03558d78b",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-00.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      256,
+      256,
+      256,
+      64
+    ],
+    "sha256": "287cf2a96406e047b174ce1b322a869360bfd279e31315b49d847eed4d67ce8e",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-01.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      512,
+      256,
+      256,
+      64
+    ],
+    "sha256": "e21af95018d8488e6d4a13662d1bc45553d311d0aa9cd4ae0fe833bb5f537535",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-02.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      768,
+      256,
+      256,
+      64
+    ],
+    "sha256": "3a0c91f0212cad3cbdeb2b95ff563cf872abaa3f306e7562d949a858f38fb04e",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-03.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      0,
+      320,
+      256,
+      64
+    ],
+    "sha256": "60e80c410470233f902c5f05a39c005029cbc6bec2adc468a3a3086d21b011d1",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-04.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      256,
+      320,
+      256,
+      64
+    ],
+    "sha256": "6ba8dac7385e3dc74bde0451567ae94a865fc35b6ec76b8f716088c6c0908a4e",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-05.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      512,
+      320,
+      256,
+      64
+    ],
+    "sha256": "f81c16c22a794330821b33d1dc5c17cf07f01aea29977457250f70ace146631b",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-06.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      768,
+      320,
+      256,
+      64
+    ],
+    "sha256": "4c6a5a8b688330874c37a7bfc0479974802ffd12b5daef4c7e3a4227c1db24fe",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-07.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      0,
+      384,
+      256,
+      64
+    ],
+    "sha256": "3a0c91f0212cad3cbdeb2b95ff563cf872abaa3f306e7562d949a858f38fb04e",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-08.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      256,
+      384,
+      256,
+      64
+    ],
+    "sha256": "edd68ee12483ab238794bb5d833f4b57dc5782a95496ff9d51eca9f059937f83",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-09.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      512,
+      384,
+      256,
+      64
+    ],
+    "sha256": "9ab9729cbf0b1aee9c100a561e3d39e118da76062b5d7db54bfc653dac7b789f",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-10.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      768,
+      384,
+      256,
+      64
+    ],
+    "sha256": "93b1da491d9d7706524a48894458afe8ed37b95fcfc5168d2d8634a5a3319da9",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-11.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      0,
+      448,
+      256,
+      64
+    ],
+    "sha256": "06a16388a8c298a322881af0e95cec4555c1479df615aa1cf2b9ad3c36de29a9",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-12.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      256,
+      448,
+      256,
+      64
+    ],
+    "sha256": "e441aa9f44423fc4a65b478588b7a3feade48aaed7a841572ac3a8221e0a71a0",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-13.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      256,
+      512,
+      256,
+      64
+    ],
+    "sha256": "f7cad72f886994841de622107588e48a0073a40e70ceee79e46e4dc7b190dd29",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-17.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      512,
+      512,
+      256,
+      64
+    ],
+    "sha256": "d2d1b308d759799cd222577f928caefba5a9b5a15a240cdb2b47c3cb0aa8a23f",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-18.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      768,
+      512,
+      256,
+      64
+    ],
+    "sha256": "bb4aec9ce87db3b0f5384aaf9d8e842050a3daeb951c24d6a6db9736a390244f",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-19.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      0,
+      576,
+      256,
+      64
+    ],
+    "sha256": "55bb2c848f87e5a4f6f2ce247c6140155ec798d65b71ee24e662b77460dda2aa",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-20.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      256,
+      576,
+      256,
+      64
+    ],
+    "sha256": "e17abd7b077ff49e0b9da0d7a6a2b19404daa80c1dc13c358feec3d34f8f731a",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-21.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      512,
+      576,
+      256,
+      64
+    ],
+    "sha256": "f7cad72f886994841de622107588e48a0073a40e70ceee79e46e4dc7b190dd29",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-22.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      768,
+      576,
+      256,
+      64
+    ],
+    "sha256": "2b556c172306d26614c4406ef1c7ab45535f494019e4456ad648ee0686a4f7a0",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-23.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      0,
+      640,
+      256,
+      64
+    ],
+    "sha256": "122ae8703d82300bd737cddae44afb385d70ea569c1fb3bb7616a765ab2e9088",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-24.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      256,
+      640,
+      256,
+      64
+    ],
+    "sha256": "246ef6fd1da6526b312c8652fddf4da26511e31fd592690af06a43b896e7f08e",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-25.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Daiso",
+    "rect": [
+      0,
+      256,
+      256,
+      64
+    ],
+    "sha256": "c415ed539d0827409acf339050762cb6c8a85a40eeb35c504b430404c3f950a9",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/EastNorth-00.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Daiso",
+    "rect": [
+      256,
+      256,
+      256,
+      64
+    ],
+    "sha256": "2eeefaa37729182b25ce918bb49e402d4ae5f35f92eb5fe62e59aeb28c7e5b47",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/EastNorth-01.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Daiso",
+    "rect": [
+      512,
+      256,
+      256,
+      64
+    ],
+    "sha256": "b9a4461ec638e2b8e1ef9eb014ccfe23bb53d7bdf08ef6b864de36cd4fdcd78c",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/EastNorth-02.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Daiso",
+    "rect": [
+      768,
+      256,
+      256,
+      64
+    ],
+    "sha256": "a0671a62df826a0310172a32ec2811e7988298b34afe5d85f1809690beb2a5cd",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/EastNorth-03.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "JayaGrocer",
+    "rect": [
+      512,
+      448,
+      256,
+      192
+    ],
+    "sha256": "28c5ff0b2d7fd6b297d1ecbf1363a3bb4ecca10235ae41eea721c2ba762bdce7",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/WestNorth-10.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "JayaGrocer",
+    "rect": [
+      768,
+      448,
+      256,
+      192
+    ],
+    "sha256": "5af63e635f4ebe298f8a84393df1bcdf795ecbb07ef970a3c006a43ed80d01a5",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/WestNorth-11.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "JayaGrocer",
+    "rect": [
+      1024,
+      448,
+      256,
+      192
+    ],
+    "sha256": "af04d9ad81e819b9ff7bbe0ebf2fb99c0b54082c3f466b8a8c55b454e2a34035",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/WestNorth-12.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "JayaGrocer",
+    "rect": [
+      1280,
+      448,
+      256,
+      192
+    ],
+    "sha256": "6801cdcf980904b0db52d4b9d0e367fbf4c4b0289fefd317170bd0e7b53c5355",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/WestNorth-13.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "JayaGrocer",
+    "rect": [
+      1536,
+      448,
+      256,
+      192
+    ],
+    "sha256": "c976dfc7894f2691255824365bf06bb8583927928215be94c6d618218c90a4a4",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/WestNorth-14.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "JayaGrocer",
+    "rect": [
+      1792,
+      448,
+      256,
+      192
+    ],
+    "sha256": "e25cfdfa8c396617f3872c8e9fae6b1f10338f7bc5d020caa8a9dd5bec1bb057",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/WestNorth-15.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "JayaGrocer",
+    "rect": [
+      0,
+      640,
+      256,
+      192
+    ],
+    "sha256": "a6f9f9a673da6d142a2f40e52c0ce4469729dfb6558a8d48b6e19c5d2fd6d1cd",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/WestNorth-16.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      64,
+      1984,
+      64,
+      64
+    ],
+    "sha256": "0e0eac68fd4063a20c2192415bee94cd378ece895b473d9957c5836cdd8f4557",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-ink-001.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      128,
+      1984,
+      64,
+      64
+    ],
+    "sha256": "44d569908352e397bbf259fcd76ae0d2ededce262f14d30f3c4644da80852897",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-ink-002.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Watsons",
+    "rect": [
+      320,
+      1984,
+      64,
+      64
+    ],
+    "sha256": "ddaec1763f7330a8cebd04647624ca665f846497a4f1fcb0bb9e1ae6b703d13d",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-ink-005.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      1792,
+      1984,
+      64,
+      64
+    ],
+    "sha256": "ebdfa05f67eeb57b99233e69837934eec69b103e412a22fc0c2e0db9f6b9f5d2",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-ink-028.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralWest/Prints.png",
+    "key": "Popular",
+    "rect": [
+      1664,
+      1920,
+      64,
+      64
+    ],
+    "sha256": "209f073b8c45fabb3d4808c141d8aa256b23355ceb95d0a5bdaa13d99578c57c",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralWest-ink-058.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      64,
+      0,
+      64,
+      32
+    ],
+    "sha256": "5a65439e950f1e9dafc34efb8983256cb37299e34bcd5771b0ed01406ff68ab0",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-ink-001.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      128,
+      0,
+      64,
+      32
+    ],
+    "sha256": "0c8267d1615f2699b71543640ced39e582c4eabe786075346cd8c437732ce580",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-ink-002.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      256,
+      0,
+      64,
+      32
+    ],
+    "sha256": "a5656dec45c78438800566f68de639db39a1e4d65576c78ebbbc9ed3a7dfd719",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-ink-004.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "FamilyMart",
+    "rect": [
+      320,
+      32,
+      64,
+      32
+    ],
+    "sha256": "531ac7dce82bafe15e370489cd695db56fe490e3c610b8f070dfdfd81d940bd2",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-ink-021.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      768,
+      96,
+      64,
+      32
+    ],
+    "sha256": "9a0c21e00b0e61a83bbe35b5808a5151c2d76def482b73be0bf17afda6b8941c",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-ink-060.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      832,
+      96,
+      64,
+      32
+    ],
+    "sha256": "51caaaea8df8aff655f71bdcad9d4923109a7442b735dd401ad725c368277e29",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-ink-061.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      896,
+      96,
+      64,
+      32
+    ],
+    "sha256": "e7c0afc14f0ef56b7762dd2c5c677d048dc33958a3b15a62ae04111adadbc2ab",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-ink-062.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      960,
+      96,
+      64,
+      32
+    ],
+    "sha256": "1abcba4d87296325b8a300a44bd2ea23733f7d92331651a6beea1b487260fda8",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-ink-063.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/CentralEast/Finish.png",
+    "key": "MrDiy",
+    "rect": [
+      256,
+      128,
+      64,
+      32
+    ],
+    "sha256": "a71551b84337e97cb1f623c3cbe2b186eca6d4f8e81f585d125071a23b8cbc1b",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/CentralEast-ink-068.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "JayaGrocer",
+    "rect": [
+      448,
+      128,
+      64,
+      64
+    ],
+    "sha256": "60648261d037b70048b001d779e8a6765673526aee4ab25a454f6585c5f36df2",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/WestNorth-ink-071.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/WestNorth/CounterAtlas.png",
+    "key": "JayaGrocer",
+    "rect": [
+      512,
+      128,
+      64,
+      64
+    ],
+    "sha256": "c12489007f94993167d160df6c2aaf5ea3f4de312b58149b1e7b5f3064ff5e7c",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/WestNorth-ink-072.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Daiso",
+    "rect": [
+      0,
+      0,
+      64,
+      32
+    ],
+    "sha256": "995a0a05a5da6fb7e206dbab32803d9fa3a761a95f218ece149ec151a29e26a0",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/EastNorth-ink-000.png"
+  },
+  {
+    "asset": "Assets/Resources/ShopStock/EastNorth/Palette.png",
+    "key": "Daiso",
+    "rect": [
+      64,
+      0,
+      64,
+      32
+    ],
+    "sha256": "f4d42e58c638ca37bba09bc5c25e9a8bb88f228dcf71db9ff426d6b5ee90ff5b",
+    "tile": "ArtSources/ParodyBrands/daily/tiles/EastNorth-ink-001.png"
+  }
+]

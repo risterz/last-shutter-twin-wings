@@ -144,7 +144,7 @@ namespace LastShutter
             // gets a current pose and the guest gets the full world snapshot
             // over the ordered socket before the relay releases either clock.
             grip=!player.Hidden && !paused && !mapOpen && !ReadingRecord &&
-                !cctv.Viewing && !Trapped && duo.movie==0 && duo.result==0 && Input.GetKey(KeyCode.E);
+                !cctv.Viewing && !Trapped && duo.movie==0 && duo.result==0 && MobileInput19.Held(KeyCode.E);
             CoopQaHold(ref grip);
             CoopPublish();
             if (!IsHost) return;
@@ -215,6 +215,11 @@ namespace LastShutter
         void Resolve(int i,string command,int id,int extra)
         {
             if (!OnDuty || !IsHost || (uint)i>1u) return;
+            if(command=="use" && id>=70 && id<=139)
+            {
+                if(Optional17Apply(i,id,extra)) FlushChange();
+                return;
+            }
             if (command=="watch")
             {
                 AcceptScareWatch(i,id,extra);

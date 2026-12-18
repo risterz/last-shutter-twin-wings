@@ -201,6 +201,7 @@ namespace LastShutter
 
         static void CursorMode(bool capture)
         {
+            if (MobileInput19.Active) capture=false;
             CoopNetClient.WantsPointer(capture);
             Cursor.lockState = capture ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !capture;
@@ -440,25 +441,26 @@ namespace LastShutter
 
         void Update()
         {
+            Touch19Context();
             if (reloading || stage == Stage.Fault) return;
 #if UNITY_WEBGL && !UNITY_EDITOR
             TwinWebQuality.Resize();
 #endif
             if (duo != null) { CoopUpdate(); PaintWinchGrip(); return; }
             if (!CoopNetClient.AllowGameplay) return;
-            bool enter = Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter);
+            bool enter = MobileInput19.Down(KeyCode.Return) || MobileInput19.Down(KeyCode.KeypadEnter);
             bool click = Input.GetMouseButtonDown(0);
             bool confirm = enter || click;
-            if (Input.GetKeyDown(KeyCode.V)) ToggleSoundPreference();
-            if (Input.GetKeyDown(KeyCode.H) && (stage == Stage.Title || Playing)) ToggleMotionPreference();
-            if (Input.GetKeyDown(KeyCode.F3)) hud.Metrics = !hud.Metrics;
-            if (Input.GetKeyDown(KeyCode.F4)) hud.Clean = !hud.Clean;
+            if (MobileInput19.Down(KeyCode.V)) ToggleSoundPreference();
+            if (MobileInput19.Down(KeyCode.H) && (stage == Stage.Title || Playing)) ToggleMotionPreference();
+            if (MobileInput19.Down(KeyCode.F3)) hud.Metrics = !hud.Metrics;
+            if (MobileInput19.Down(KeyCode.F4)) hud.Clean = !hud.Clean;
 
             if (stage == Stage.Title)
             {
                 var mouse=Input.mousePosition;
                 title?.Update(Screen.width, Screen.height, mouse, muted, hud.ReducedMotion);
-                if (enter || !Input.GetKeyDown(KeyCode.N) ||
+                if (enter || !MobileInput19.Down(KeyCode.N) ||
                     !NightInput(true, false, mouse, Screen.width, Screen.height))
                     TitleInput(enter, click, mouse, Screen.width, Screen.height);
                 return;
@@ -466,27 +468,27 @@ namespace LastShutter
             if (SecretEnding && EpilogueInput(confirm)) return;
             if (stage == Stage.Caught || stage == Stage.Escaped)
             {
-                if (CanRetryDispatch && (Input.GetKeyDown(KeyCode.C) ||
+                if (CanRetryDispatch && (MobileInput19.Down(KeyCode.C) ||
                     (Input.GetMouseButtonDown(0) && SliceDisplay.OnSecondaryRow(Input.mousePosition))))
                     RetryDispatch();
-                else if (Input.GetKeyDown(KeyCode.R) || confirm) Restart();
+                else if (MobileInput19.Down(KeyCode.R) || confirm) Restart();
                 return;
             }
             if (!Playing) return;
-            bool escape = Input.GetKeyDown(KeyCode.Escape);
+            bool escape = MobileInput19.Down(KeyCode.Escape);
             if (ReadingRecord) { RecordInput(escape, confirm); return; }
-            bool directory = Input.GetKeyDown(KeyCode.M);
+            bool directory = MobileInput19.Down(KeyCode.M);
             if (mapOpen)
             {
                 if (escape || directory) SetMap(false);
-                else if (Input.GetKeyDown(KeyCode.P)) Pause(true);
+                else if (MobileInput19.Down(KeyCode.P)) Pause(true);
                 return;
             }
-            if (PauseShortcut(escape, Input.GetKeyDown(KeyCode.P))) return;
+            if (PauseShortcut(escape, MobileInput19.Down(KeyCode.P))) return;
             if (paused)
             {
                 var pointer=Input.mousePosition;
-                PauseInput(enter,click,Input.GetKeyDown(KeyCode.R),pointer,Screen.width,Screen.height);
+                PauseInput(enter,click,MobileInput19.Down(KeyCode.R),pointer,Screen.width,Screen.height);
                 UpdatePauseView(Screen.width,Screen.height,pointer);
                 return;
             }
@@ -494,8 +496,8 @@ namespace LastShutter
             // cranking, radio repeats and all objectives resume together.
             if (Filming) return;
             if (directory && !cctv.Viewing) { SetMap(true); return; }
-            if (Input.GetKeyDown(KeyCode.J) && CanOpenJournal) { OpenJournal(); return; }
-            if (!cctv.Viewing && !player.Hidden && Input.GetKeyDown(KeyCode.F)) effects.Torch(flash.enabled);
+            if (MobileInput19.Down(KeyCode.J) && CanOpenJournal) { OpenJournal(); return; }
+            if (!cctv.Viewing && !player.Hidden && MobileInput19.Down(KeyCode.F)) effects.Torch(flash.enabled);
 
             float dt = Mathf.Min(.0667f, Time.deltaTime);
             elapsed += dt;
@@ -505,27 +507,28 @@ namespace LastShutter
             lockerMotion = Mathf.Max(0f, lockerMotion - dt);
             noticeTime = Mathf.Max(0f, noticeTime - dt);
             TickExtras(dt);
+            Optional17Tick(dt);
             if (cctv.Viewing)
             {
                 // The viewer owns these keys while the world keeps moving.
                 float wheel = Input.mouseScrollDelta.y;
-                int step = Input.GetKeyDown(KeyCode.LeftArrow) || wheel < 0f ? -1 :
-                    Input.GetKeyDown(KeyCode.Q) || Input.GetKeyDown(KeyCode.RightArrow) || wheel > 0f ? 1 : 0;
-                MonitorInput(step, Input.GetKeyDown(KeyCode.R), escape || Input.GetKeyDown(KeyCode.E));
+                int step = MobileInput19.Down(KeyCode.LeftArrow) || wheel < 0f ? -1 :
+                    MobileInput19.Down(KeyCode.Q) || MobileInput19.Down(KeyCode.RightArrow) || wheel > 0f ? 1 : 0;
+                MonitorInput(step, MobileInput19.Down(KeyCode.R), escape || MobileInput19.Down(KeyCode.E));
                 if (cctv.Viewing) cctv.Tick(dt);
                 return;
             }
             available = Nearby();
             if (InBasement)
             {
-                TickCrank(dt, Input.GetKey(KeyCode.E));
+                TickCrank(dt, MobileInput19.Held(KeyCode.E));
                 if (available == ActionPoint.Crank)
                 {
                     if (bay.Open) available = Nearby();
                     return;
                 }
             }
-            if (Input.GetKeyDown(KeyCode.E))
+            if (MobileInput19.Down(KeyCode.E))
             {
                 if (available == ActionPoint.None) LockedHint();
                 else Interact(available);
@@ -533,9 +536,9 @@ namespace LastShutter
             }
             else if (available == ActionPoint.Relay)
             {
-                if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1)) EnterRelay(1);
-                else if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2)) EnterRelay(2);
-                else if (Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3)) EnterRelay(3);
+                if (MobileInput19.Down(KeyCode.Alpha1) || MobileInput19.Down(KeyCode.Keypad1)) EnterRelay(1);
+                else if (MobileInput19.Down(KeyCode.Alpha2) || MobileInput19.Down(KeyCode.Keypad2)) EnterRelay(2);
+                else if (MobileInput19.Down(KeyCode.Alpha3) || MobileInput19.Down(KeyCode.Keypad3)) EnterRelay(3);
                 if (stage != Stage.Sequence) available = Nearby();
             }
         }
@@ -887,17 +890,7 @@ namespace LastShutter
                     ghost.InvestigateNoise(SliceProps.Keycard + Vector3.back * .95f, 32f);
                     break;
                 case ActionPoint.Gate:
-                    // Shared by the actual south shutter and loading-bay interactions.
-                    // No title, retry, capture, animation start or debug stage skip earns access.
-                    fullEscape = !Practice && !NightShift && stage == Stage.Exit &&
-                                 passTaken && RevealSeen && relayStep == Circuit.Length;
-                    checkpoint.Clear();
-                    stage = Stage.Escaping;
-                    transition = 0f;
-                    player.Paused = ghost.Paused = true;
-                    StopRadio();
-                    if (bayEscaped) effects.DockEscape(bay.EscapePoint);
-                    else effects.Escaped();
+                    BeginSoloEscape18();
                     break;
                 case ActionPoint.Locker:
                     activeLocker = nearbyLocker;
@@ -1065,7 +1058,7 @@ namespace LastShutter
             // Never skip the frame which entered the shot. An E or Space
             // already down on the triggering frame belongs to gameplay.
             if (Time.frameCount == filmStartFrame) return;
-            if (Input.GetKeyDown(KeyCode.Space)) { SkipFilm(); return; }
+            if (MobileInput19.Down(KeyCode.Space)) { SkipFilm(); return; }
             float dt = Mathf.Clamp(Time.unscaledDeltaTime, 0f, .10f);
             bool chase = film.Chase;
             try
@@ -1138,7 +1131,7 @@ namespace LastShutter
             if (stage == Stage.Escaping)
             {
                 transition += dt;
-                props.Tick(dt, 0, !bayEscaped);
+                props.Tick(dt, 0, !bayEscaped && !soloB2Escaped18);
                 // Both doors share the same ending matte. The epilogue and
                 // route card receive the unchanged pre-blackout lighting.
                 if (transition >= .78f) EndBlackout();
@@ -1233,7 +1226,7 @@ namespace LastShutter
             }
         }
 
-        void OnGUI()
+        void DrawOriginalHUD17()
         {
             if (duo != null) { CoopDraw(); return; }
             if (Event.current.type != EventType.Repaint || (paused && Playing)) return;
@@ -1259,7 +1252,7 @@ namespace LastShutter
                 hud.Dock = InBasement;
                 hud.DockProgress = bay.Progress;
                 hud.DockOpen = bay.Open;
-                hud.DockEscaped = bayEscaped;
+                hud.DockEscaped = bayEscaped; hud.ParkEscape18=soloB2Escaped18; hud.CaseReport18=Bag18Debrief();
                 hud.DockAlarm = bayAlarm;
                 hud.DockPursuit = ghost.InBasement;
                 hud.RadioOn = cctv.RadioOn;
@@ -1569,8 +1562,8 @@ namespace LastShutter
 
         void RecordInput(bool escape, bool confirm)
         {
-            if (Input.GetKeyDown(KeyCode.P)) { Pause(true); return; }
-            if (Input.GetKeyDown(KeyCode.M)) { PutAwayRecord(); return; }
+            if (MobileInput19.Down(KeyCode.P)) { Pause(true); return; }
+            if (MobileInput19.Down(KeyCode.M)) { PutAwayRecord(); return; }
             if (Input.GetMouseButtonDown(0))
             {
                 int tab = recordPanel.PointedRecord(Input.mousePosition);
@@ -1581,14 +1574,14 @@ namespace LastShutter
                     return;
                 }
             }
-            if (escape || Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.E) || confirm)
+            if (escape || MobileInput19.Down(KeyCode.J) || MobileInput19.Down(KeyCode.E) || confirm)
             {
                 CloseRecord();
                 return;
             }
             float wheel = Input.mouseScrollDelta.y;
-            if (Input.GetKeyDown(KeyCode.RightArrow) || wheel < 0f) PageRecord(1);
-            else if (Input.GetKeyDown(KeyCode.LeftArrow) || wheel > 0f) PageRecord(-1);
+            if (MobileInput19.Down(KeyCode.RightArrow) || wheel < 0f) PageRecord(1);
+            else if (MobileInput19.Down(KeyCode.LeftArrow) || wheel > 0f) PageRecord(-1);
             else recordPanel.Show(records);
         }
 
@@ -1660,14 +1653,14 @@ namespace LastShutter
             if (!EpilogueActive)
             {
                 bool replay = Input.GetMouseButtonDown(0) && SliceDisplay.OnRecordReplay(Input.mousePosition);
-                if (!Input.GetKeyDown(KeyCode.J) && !replay) return false;
+                if (!MobileInput19.Down(KeyCode.J) && !replay) return false;
                 BeginEpilogue();
                 return true;
             }
-            if (Input.GetKeyDown(KeyCode.R)) { SkipEpilogue(); return false; }
-            if (Input.GetKeyDown(KeyCode.H)) ToggleMotionPreference();
-            if (Input.GetKeyDown(KeyCode.Space)) { SkipEpilogue(); return true; }
-            bool toggle = Input.GetKeyDown(KeyCode.P) || Input.GetKeyDown(KeyCode.Escape);
+            if (MobileInput19.Down(KeyCode.R)) { SkipEpilogue(); return false; }
+            if (MobileInput19.Down(KeyCode.H)) ToggleMotionPreference();
+            if (MobileInput19.Down(KeyCode.Space)) { SkipEpilogue(); return true; }
+            bool toggle = MobileInput19.Down(KeyCode.P) || MobileInput19.Down(KeyCode.Escape);
             if (heldEnding && (toggle || confirm))
             {
                 heldEnding = false;

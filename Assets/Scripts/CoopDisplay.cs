@@ -15,14 +15,14 @@ namespace LastShutter
         string CoopObjective()
         {
             if (Trapped) return L10n.T("Signal your partner from ", "Beri isyarat kepada rakan: ")+TrapLabel;
-            if (duo.down!=0) return ShowStaff ? L10n.T("Watsons staff release  /  Q: direct", "Suis staf Watsons  /  Q: terus") : TrapLabel+L10n.T("  /  Q: staff route", "  /  Q: laluan staf");
+            if (duo.down!=0) return ShowStaff ? L10n.T("Dr. Aduh staff release  /  Q: direct", "Suis staf Dr. Aduh  /  Q: terus") : TrapLabel+L10n.T("  /  Q: staff route", "  /  Q: laluan staf");
             if (!duo.Ready)
             {
                 if (!duo.pass && guard==0) return L10n.T("Take the pass at L2 Dispatch", "Ambil pas di Dispatch, Aras 2");
-                if ((duo.memos&1)==0) return L10n.T("Read the memo inside POPULAR", "Baca memo di POPULAR");
-                if (!duo.watsons) return L10n.T("Open the Watsons staff shortcut", "Buka jalan pintas staf Watsons");
-                if ((duo.memos&2)==0) return L10n.T("Find the memo in GSC / Cinema Walk", "Cari memo di GSC / Cinema Walk");
-                if ((duo.memos&4)==0) return L10n.T("Find the memo inside MR.DIY", "Cari memo di MR.DIY");
+                if ((duo.memos&1)==0) return L10n.T("Read the memo inside Plot Twist", "Baca memo di Plot Twist");
+                if (!duo.watsons) return L10n.T("Open the Dr. Aduh staff shortcut", "Buka jalan pintas staf Dr. Aduh");
+                if ((duo.memos&2)==0) return L10n.T("Find the memo in CSG / Cinema Walk", "Cari memo di CSG / Cinema Walk");
+                if ((duo.memos&4)==0) return L10n.T("Find the memo inside Skru Longgar", "Cari memo di Skru Longgar");
                 return L10n.T("Take the pass at L2 Dispatch", "Ambil pas di Dispatch, Aras 2");
             }
             if (duo.fuses!=7) return L10n.T("Collect a fuse at ", "Ambil fius: ")+FuseLabel((int)NextStop()-7);
@@ -73,11 +73,11 @@ namespace LastShutter
             CoopId next=NextStop();
             Vector3 goal=CoopPoint((int)next);
             label=next==CoopId.Bypass?L10n.T("BYPASS", "PINTAS"):next==CoopId.Cctv?"CCTV":next==CoopId.Gate?"KELUAR":
-                next==CoopId.MemoL?"POPULAR":next==CoopId.MemoG?"GSC":
-                next==CoopId.MemoB?"MR.DIY":next==CoopId.Pass?L10n.T("DISPATCH", "PAS"):
+                next==CoopId.MemoL?"PLOT TWIST":next==CoopId.MemoG?"CSG":
+                next==CoopId.MemoB?"SKRU":next==CoopId.Pass?L10n.T("DISPATCH", "PAS"):
                 next==CoopId.Crank?L10n.T("B1 CRANK", "ENGKOL B1"):next==CoopId.Override?L10n.T("OVERRIDE", "SUIS KECEMASAN"):
                 next==CoopId.Card?L10n.T("KEYCARD", "KAD AKSES"):next==CoopId.Breaker?L10n.T("RELAY", "GEGANTI"):
-                next==CoopId.Watsons?"WATSONS":next==CoopId.Rescue?L10n.T("RESCUE", "SELAMATKAN"):L10n.T("FUSE", "FIUS");
+                next==CoopId.Watsons?"DR. ADUH":next==CoopId.Rescue?L10n.T("RESCUE", "SELAMATKAN"):L10n.T("FUSE", "FIUS");
             if (next==CoopId.StaffRelease) label=L10n.T("STAFF", "STAF");
             if (next==CoopId.Brace) label=L10n.T("BRACE", "TAHAN");
             if (next==CoopId.Return) label=L10n.T("LIFT / G", "LIF / G");
@@ -135,8 +135,8 @@ namespace LastShutter
             switch ((CoopId)id)
             {
                 case CoopId.Pass:return L10n.T("Collect Dispatch pass", "Ambil pas Dispatch");
-                case CoopId.Watsons:return L10n.T("Release Watsons shortcut", "Buka jalan pintas Watsons");
-                case CoopId.Torch:return L10n.T("Fit Machines super-torch", "Pasang lampu suluh berkuasa tinggi");
+                case CoopId.Watsons:return L10n.T("Release Dr. Aduh shortcut", "Buka jalan pintas Dr. Aduh");
+                case CoopId.Torch:return L10n.T("Fit ManjaTek super-torch", "Pasang lampu suluh ManjaTek");
                 case CoopId.Fob:return L10n.T("Take remote lure fob", "Ambil alat kawalan radio");
                 case CoopId.MemoL:
                 case CoopId.MemoG:
@@ -209,7 +209,7 @@ namespace LastShutter
             {
                 if (duo.result!=0 || paused)
                 {
-                    hud.CoopCard(duo,paused,IsHost,muted);
+                    hud.CaseReport18=Bag18Debrief();hud.CoopCard(duo,paused,IsHost,muted);
                     return;
                 }
                 string order=CoopObjective();
@@ -242,6 +242,7 @@ namespace LastShutter
         static string Duration(float t) => ((int)t/60).ToString("00")+":"+((int)t%60).ToString("00");
         internal static string CoopZone(Vector3 p)
         {
+            if(p.y< -8.5f)return L10n.T("B2 / CAR PARK","B2 / PARKIR");
             if (p.y< -3f && p.x>9f) return L10n.T("B1 / PLANT ROOM", "B1 / BILIK LOJI");
             if (p.x>=12f && p.z<12.5f && p.y>=-2f && p.y<2f) return L10n.T("G / FOOD COURT", "G / MEDAN SELERA");
             if (p.y< -3f) return p.z>31.8f?L10n.T("B1 / SHUTTER", "B1 / PINTU GULUNG"):L10n.T("B1 / LOADING BAY", "B1 / DOK PEMUNGGAHAN");
@@ -279,7 +280,7 @@ namespace LastShutter
 
         internal void CoopCard(CoopSessionState d,bool stopped,bool host,bool mute)
         {
-            bool survived=d.result==1||d.result==2;
+            bool survived=d.result==1||d.result==2||d.result==5;
             Color accent=stopped?Gold:survived?Tide:Danger;
             float x=w*.5f-260f, y=h*.5f-166f;
             Fade(.73f); Fill(x,y,520,332,Night); Fill(x,y,520,3,accent);
@@ -287,6 +288,7 @@ namespace LastShutter
             Text(x+26,y+48,476,52,stopped?L10n.T("Partner still on duty", "Rakan masih bertugas"):survived?L10n.T("Both guards escaped", "Kedua-duanya selamat"):L10n.T("Shift lost", "Syif gagal"),34,Paper,true);
             Text(x+27,y+108,468,26,stopped?L10n.T("Your controls are paused. The mall is still live.", "Kawalan dijeda. Permainan masih berjalan."):
                 d.result==1?L10n.T("South arcade   /   KELUAR", "Arked selatan   /   KELUAR"):d.result==2?L10n.T("B1   /   Loading bay", "B1   /   Dok pemunggahan"):
+                d.result==5?L10n.T("B2   /   Car park ramp","B2   /   Tanjakan parkir"):
                 d.result==3?L10n.T("Both guards were trapped.", "Kedua-dua pengawal terperangkap."):L10n.T("The rescue window closed.", "Masa untuk menyelamatkan rakan tamat."),17,accent,true);
             Fill(x+27,y+146,466,1,Rim);
             if (stopped)
@@ -304,6 +306,7 @@ namespace LastShutter
                     (survived && d.notes==7?L10n.T("     J   Replay ending", "     J   Ulang penamat"):""),15,Gold,true);
                 Fit(x+27,y+217,466,21,L10n.T("STAMPS  ", "COP  ")+d.stamps+L10n.T("/3     GAUGES  ", "/3     TOLOK  ")+Mathf.Max(0,d.inspected)+
                     "/3     /     Made by Risterz",13,Grey);
+                if(survived && !string.IsNullOrEmpty(CaseReport18))Fit(x+27,y+236,466,18,CaseReport18,12,Tide);
             }
             Fill(x+27,y+256,286,44,host||stopped?accent:Dim);
             Text(x+27,y+256,286,44,stopped?L10n.T("Resume    /    P", "Sambung    /    P"):host?L10n.T("New shift    /    R", "Syif baharu    /    R"):L10n.T("Waiting for host", "Menunggu hos"),16,
@@ -316,6 +319,7 @@ namespace LastShutter
             Vector3 goal,string marker,string order,string prompt,int id,float stamina,float threat,bool mute,
             string caption,bool warn,string signal,Vector3 ping,string pingLabel,bool hidden)
         {
+            if(MobileViewport19.Active){MobilePairHUD19(d,who,p,buddy,live,camera,goal,marker,order,prompt,id,stamina,threat,mute,caption,warn,signal,ping,pingLabel,hidden);return;}
             bool locked=(d.down&(1<<who))!=0;
             int act=d.ExitReady?5:d.stamps==3?4:d.card?3:d.Ready?2:1;
             float right=w-342f, mid=w*.5f;

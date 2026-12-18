@@ -106,3 +106,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   process.once('SIGINT', shutdown);
   process.once('SIGTERM', shutdown);
 }
+
+// The opt-in trusted Wi-Fi launcher reuses this exact static/packed asset policy.
+export { serve as serveGameAssets };

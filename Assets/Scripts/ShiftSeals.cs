@@ -124,7 +124,7 @@ namespace LastShutter
 
         void ExitRouteKey()
         {
-            if (!CanChangeExit || !Input.GetKeyDown(KeyCode.Q)) return;
+            if (!CanChangeExit || !MobileInput19.Down(KeyCode.Q)) return;
             exitGuide=GuideDock ? 0 : 1;
             Notify(GuideDock ? L10n.T("B1 selected. One at the winch, one on the stair brace.", "B1 dipilih. Seorang putar engkol, seorang tahan pintu tangga.") :
                 InBasement ? L10n.T("South selected. Both guards take Lift 04 back to G.", "Selatan dipilih. Naik Lif 04 bersama untuk kembali ke G.") :

@@ -7,6 +7,7 @@
     <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <DefineConstants>$(DefineConstants);TWIN_WINGS_PROOF</DefineConstants>
+    <StartupObject Condition="'$(StartupObject)' == ''">Tests</StartupObject>
     <!-- These state fields normally receive Unity's live world values. -->
     <NoWarn>$(NoWarn);0649</NoWarn>
   </PropertyGroup>
@@ -16,5 +17,10 @@
     <Compile Include="../../Assets/Scripts/EmergencyPowerState.cs" Link="EmergencyPowerState.cs" />
     <Compile Include="../../Assets/Scripts/CoopRescueRules.cs" Link="CoopRescueRules.cs" />
     <Compile Include="../../Assets/Scripts/ThreeScares.cs" Link="ThreeScares.cs" />
+    <Compile Include="../../Assets/Scripts/GuardCase17.cs" Link="GuardCase17.cs" />
+    <Compile Include="../../Assets/Scripts/Screening17State.cs" Link="Screening17State.cs" />
+    <Compile Include="../../Assets/Scripts/Bag18State.cs" Link="Bag18State.cs" />
+    <Compile Include="../../Assets/Scripts/AfterHoursOrder18.cs" Link="AfterHoursOrder18.cs" />
+    <Compile Include="../../Assets/Scripts/CarParkState18.cs" Link="CarParkState18.cs" />
   </ItemGroup>
 </Project>

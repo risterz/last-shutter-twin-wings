@@ -1,0 +1,40 @@
+/* Phone policy is class-scoped. The historic desktop shell is unchanged. */
+.tw19-brief,.tw19-rotate{display:none}
+.tw19-can-touch .tw19-brief:not([hidden]){display:grid;gap:5px;background:#0d1413f2;border:var(--rule);padding:9px 11px;margin:-3px 0 12px}
+.tw19-setup-row{display:flex;gap:8px;justify-content:space-between;align-items:center}
+#tw19-control-mode{font:600 16px/1.2 Arial,sans-serif;color:var(--linen);background:#131918;border:1px solid var(--line);padding:6px 8px;max-width:74%;min-height:44px}
+#tw19-control-mode:focus-visible,.tw19-guide summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.tw19-mode-detail{font:12px/1.4 Arial,sans-serif;color:var(--muted)}
+.tw19-guide{display:none}
+.tw19-mobile .tw19-guide{display:block;color:var(--linen);font:14px/1.4 Arial,sans-serif}
+.tw19-guide summary{cursor:pointer;min-height:40px;padding-top:10px;font-weight:bold;color:#e5c3a2}
+.tw19-guide p{margin:2px 0 7px;max-width:52ch}
+.tw19-mobile #lobby{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(19px,env(safe-area-inset-bottom))}
+.tw19-mobile #lobby #language,.tw19-mobile #username,.tw19-mobile #code,.tw19-mobile .character-pick span,.tw19-mobile #lobby button{min-height:44px}
+.tw19-mobile #lobby #language,.tw19-mobile #username{font-size:16px}
+.tw19-mobile .character-pick span{display:flex;align-items:center;justify-content:center}
+.tw19-mobile body.playing{height:var(--tw19-h,100dvh);overflow:hidden;overscroll-behavior:none}
+.tw19-mobile body.playing #unity-canvas{top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);right:auto;bottom:auto;width:calc(var(--tw19-w,100vw) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:calc(var(--tw19-h,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));touch-action:none}
+.tw19-mobile #link-hold,.tw19-mobile #focus{z-index:30;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.tw19-mobile #focus .primary,.tw19-mobile #focus .quiet{min-height:44px;justify-content:center}
+@media(orientation:portrait){
+.tw19-mobile body.playing #unity-canvas{top:calc(env(safe-area-inset-top,0px) + (var(--tw19-h,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .12);height:min(72vh,calc(var(--tw19-w,100vw) * .77))}
+/* Keep Dismiss above the look surface and reserve the right edge for Tools. */
+.tw19-mobile .tw19-rotate:not([hidden]){position:fixed;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;left:max(8px,env(safe-area-inset-left,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 83px);top:max(8px,env(safe-area-inset-top,0px));z-index:13;padding:3px 5px;color:#e7e7d5;background:#121a18f5;border:1px solid #6b6455;border-left:3px solid #d2a578;font:12px/1.25 Arial,sans-serif}
+.tw19-mobile body:has(#tw-tools:not([hidden])) .tw19-rotate{visibility:hidden}
+.tw19-rotate>div{display:flex;align-items:center;gap:4px;min-width:0}
+.tw19-orientation-icon{font-size:19px;color:#d2a578}
+.tw19-rotate button{font:700 12px/1 Arial,sans-serif;min-width:44px;min-height:44px;padding:0 7px}
+}
+@media(orientation:landscape) and (max-height:600px){
+.tw19-mobile #lobby .desk{width:min(96%,790px);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:7px 18px;align-content:start;align-items:start;margin:5px auto;padding:5px 0}
+.tw19-mobile #lobby h1,.tw19-mobile #lobby:has(#private:not([hidden])) h1{grid-column:1;grid-row:1;display:flex;flex-direction:row;align-items:center;max-width:100%;width:100%;gap:6px}
+.tw19-mobile #lobby h1 img,.tw19-mobile #lobby:has(#private:not([hidden])) h1 img{width:clamp(74px,22vh,126px)}
+.tw19-mobile #lobby h1 span{font-size:11px;letter-spacing:.12em;flex:1}
+.tw19-mobile .desk .premise{display:none}.tw19-mobile #profile-form{grid-column:1;grid-row:2/5;margin:0}.tw19-mobile #tw19-device{grid-column:1;grid-row:5/span 3;margin:0}
+.tw19-mobile #choose,.tw19-mobile #private,.tw19-mobile #loading{grid-column:2;grid-row:1/span 4}
+.tw19-mobile #status,.tw19-mobile #leave,.tw19-mobile #reload-build,.tw19-mobile .tip{grid-column:2;margin:0}
+.tw19-mobile #lobby:has(#private:not([hidden])) .profile-card{margin:0}
+.tw19-mobile #lobby footer{margin-top:5px}.tw19-mobile .desk .ending-seat{min-width:0}
+}
+@media(max-width:330px){.tw19-mobile #join-form{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.1fr);padding-left:4px}}

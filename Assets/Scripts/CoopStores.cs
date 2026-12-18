@@ -77,7 +77,9 @@ namespace LastShutter
             }
         }
         internal static int Index(string key) => Array.IndexOf(Keys, key);
-        internal static string Name(int id) => Labels[id];
+        // Display names are separate from the existing door and collider hierarchy IDs.
+        static readonly string[] ShopNames = { "Skru Longgar", "Sepupu Mart", "CSG", "Plot Twist" };
+        internal static string Name(int id) => ShopNames[id];
         internal static Vector3 Normal(int id) => id < 2 ? Vector3.left : Vector3.right;
         static Vector3 Across(int id) => id < 2 ? Vector3.back : Vector3.forward;
         internal static Vector3 Point(int id) => Bays[id] - Normal(id) * (Depth - .22f);

@@ -18,8 +18,8 @@ namespace LastShutter
                                           "Cinema Walk / West", "Style & Tech / East", "South shutter" };
         static readonly string[] AreaMs = { "Dispatch / Aras 2", "Stor / Aras 2", "Stor / Aras 2", "Cinema Walk / Barat",
                                           "Cinema Walk / Barat", "Style & Tech / Timur", "Pintu gulung selatan" };
-        static readonly string[] CoreWest = { "POPULAR", "ZUS Coffee", "Watsons", "Secret Recipe" };
-        static readonly string[] CoreEast = { "Tealive", "FamilyMart", "Padini Concept Store", "MR.D.I.Y." };
+        static readonly string[] CoreWest = { "Plot Twist", "Kopi Zzz", "Dr. Aduh", "Resipi Bocor" };
+        static readonly string[] CoreEast = { "Teh Lari", "Sepupu Mart", "Lipat Lah", "Skru Longgar" };
         static readonly string[] Numbers = { "01", "02", "03", "04", "05", "06", "07", "08" };
         static readonly Vector3[] Hides = { new Vector3(5,0,-3.5f), new Vector3(-27,0,25), new Vector3(27,0,25) };
         static readonly float[] OuterShops = { 23.30f, 29f, 34.7f };
@@ -51,9 +51,9 @@ namespace LastShutter
         static string Zone(Vector3 p)
         {
             if (p.y < -3f) return L10n.T("Loading bay", "Dok pemunggahan");
-            if (p.x > 33f) return L10n.T("Machines / Electronics", "Machines / Elektronik");
+            if (p.x > 33f) return L10n.T("ManjaTek / Electronics", "ManjaTek / Elektronik");
             if (p.z < 12.5f && p.x < -9.45f) return L10n.T("Service passage", "Laluan servis");
-            if (p.z < 12.5f && p.x < -6f) return L10n.T("Watsons / Pharmacy", "Watsons / Farmasi");
+            if (p.z < 12.5f && p.x < -6f) return L10n.T("Dr. Aduh / Pharmacy", "Dr. Aduh / Farmasi");
             if (p.z > 27.2f && p.z < 30.8f && p.x > 20.8f && p.x < 24.9f) return L10n.T("Security room", "Bilik Kawalan");
             if (BetweenFloors(p)) return p.x < 0f ? L10n.T("West escalator", "Eskalator barat") : L10n.T("East escalator", "Eskalator timur");
             if (p.y >= 2f)
@@ -151,6 +151,7 @@ namespace LastShutter
         // to a minimum 1024 x 640 canvas. North is always +Z; labels never rotate.
         public void Map(Vector3 player, Vector3 goal, int leg, float heading = float.NaN, string savedOrder = "")
         {
+            if(player.y< -8.5f){ParkMap18(player,Vector3.zero,false);return;}
             leg = Mathf.Clamp(leg, 0, Steps.Length - 1);
             upperPlan = player.y >= 2f;
             goal = ObjectivePin(player, goal, leg);
@@ -301,10 +302,10 @@ namespace LastShutter
             }
             Fill(sx, y + 462, 310, 1, Rim);
             Fit(sx, y + 468, 312, 18, L10n.T("CCTV    /    Security room: R to lure her east", "CCTV / Bilik Kawalan: R umpan ke timur"), 13, Gold);
-            Fit(sx, y + 486, 312, 18, Boosted ? L10n.T("06    /    Machines: spare cell fitted", "06 / Machines: bateri ganti dipasang") :
-                L10n.T("06    /    Machines: radio and spare torch cell", "06 / Machines: radio dan bateri ganti"), 13, East);
-            Fit(sx, y + 504, 312, 18, Shortcut ? L10n.T("Watsons    /    West shortcut open", "Watsons / Jalan pintas barat dibuka") :
-                L10n.T("Watsons    /    Open the west shortcut inside", "Watsons / Buka jalan pintas barat di dalam"), 13, Tide);
+            Fit(sx, y + 486, 312, 18, Boosted ? L10n.T("06    /    ManjaTek: spare cell fitted", "06 / ManjaTek: bateri ganti dipasang") :
+                L10n.T("06    /    ManjaTek: radio and spare torch cell", "06 / ManjaTek: radio dan bateri ganti"), 13, East);
+            Fit(sx, y + 504, 312, 18, Shortcut ? L10n.T("Dr. Aduh    /    West shortcut open", "Dr. Aduh / Jalan pintas barat dibuka") :
+                L10n.T("Dr. Aduh    /    Open the west shortcut inside", "Dr. Aduh / Buka jalan pintas barat di dalam"), 13, Tide);
             Fit(sx, y + 522, 312, 18, L10n.T("B1    /    East lift: keycard needed", "B1 / Lif timur: perlu kad akses"), 13, Gold);
         }
 
@@ -463,7 +464,7 @@ namespace LastShutter
                         float width=side<0?40f:76f;
                         float px=pin.x-side*(side<0?27f:37f), py=pin.y-side*14f;
                         Fill(px-width*.5f,py-8,width,16,tint);
-                        Text(px-width*.5f,py-8,width,16,side<0?"GSC":"MACHINES",11,Wall,true,true);
+                        Text(px-width*.5f,py-8,width,16,side<0?"CSG":"MANJATEK",11,Wall,true,true);
                         continue;
                     }
                     if (i < 5) pin.y -= 15f; else pin.x += side * 16f;
@@ -482,7 +483,7 @@ namespace LastShutter
                     // and the new court, clear of the desks and their pins.
                     if(side>0 && CoopStores.Expanded)
                     {
-                        string tag=i==1?"F.MART":i==2?"PADINI":CoreEast[i];
+                        string tag=i==0?"T. LARI":i==1?"SEPUPU":i==2?"LIPAT":"SKRU";
                         Fill(shop.x+2,shop.y-8,47,16,Night);
                         Text(shop.x+2,shop.y-8,47,16,tag,10,accessible?Tide:Paper,true,true);
                         continue;

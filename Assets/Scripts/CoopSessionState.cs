@@ -62,7 +62,7 @@ namespace LastShutter
         public int torch = -1, fob = -1, drink = -1, owner = -1;
         public int locker0 = -1, locker1 = -1, down, trap = -1, rescues, spots;
         public float clock, deadline, rescue, immune0, immune1, arm, crank, gateAt;
-        public int result; // 1: both south, 2: both B1, 3: double capture, 4: timeout.
+        public int result; // 1: both south, 2: both B1, 3: double capture, 4: timeout, 5: Car Park B2.
         public float radioEnd, radioReady, alarm, reveal = -1f, firstSight = -1f;
         public float flashAt, nextEcho, echoX, echoY, echoZ, pingX, pingY, pingZ, pingUntil;
         public int echo, knock, pingKind, pingBy, who, change, eventId = -1;
@@ -74,9 +74,9 @@ namespace LastShutter
         // 20 minutes); the host sums frame deltas in double to avoid drift.
         [NonSerialized] double hostClock;
         internal CoopSessionState Copy() => (CoopSessionState)MemberwiseClone();
-        internal bool Valid() => ScareFrameValid() && RescueValid && seed>0 && (uint)down<=3 && trap>=-1 && trap<=3 &&
+        internal bool Valid() => Ah18Valid() && B218Valid() && Bag18Valid() && Guard17Valid() && Screening17Valid() && ScareFrameValid() && RescueValid && seed>0 && (uint)down<=3 && trap>=-1 && trap<=3 &&
             (uint)fuses<=7 && (uint)memos<=7 && (uint)notes<=7 && (uint)channels<=15 &&
-            (uint)step<=4 && (uint)result<=4 && (uint)movie<=2 &&
+            (uint)step<=4 && (uint)result<=5 && (uint)movie<=2 &&
             locker0>=-1 && locker0<=2 && locker1>=-1 && locker1<=2 &&
             (uint)doorMask<=15 && forceDoor>=-1 && forceDoor<=2 && (uint)pingKind<=5 &&
             (uint)pingBy<=1 && (uint)who<=1 && torch>=-1 && torch<=1 &&

@@ -33,9 +33,9 @@ namespace LastShutter
             if (!TwinTestUrl("scaresolo") || duo!=null || !Playing || reloading ||
                 string.IsNullOrEmpty(json) || json.Length>200) return;
             var c=JsonUtility.FromJson<ScareFixtureInput>(json);
-            if (c==null || c.seq<=qaScareAck || !(Math.Abs(c.x)<43f && Math.Abs(c.y)<4f && Math.Abs(c.z)<57f))
+            if (c==null || c.seq<=qaScareAck || !(Math.Abs(c.x)<43f && Math.Abs(c.y)<6.1f && Math.Abs(c.z)<57f))
                 return;
-            if (c.op=="at" && Math.Abs(c.y)<.3f) TwinAt(c.x,c.y,c.z);
+            if (c.op=="at" && (Math.Abs(c.y)<.3f || Math.Abs(c.y-4f)<.05f)) TwinAt(c.x,c.y,c.z);
             else if (c.op=="face") TwinFace(new Vector3(c.x,c.y,c.z));
             else return;
             // This fixture only moves and points the controller. No objective,

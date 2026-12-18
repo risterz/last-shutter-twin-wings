@@ -34,6 +34,33 @@ namespace LastShutter
         }
         static bool software;
         static int lastW, lastH;
+        static MobileFramePolicy20 phoneFrames;
+        static float applied=-1f; static bool gameActive;
+        static UniversalRenderPipelineAsset phonePipeline;
+        internal static int PhoneTarget20 => phoneFrames!=null ? phoneFrames.Target : 30;
+        internal static void Gameplay20(bool value){if(gameActive!=value){gameActive=value;Focus20();}}
+        internal static void Focus20(){if(phoneFrames!=null)phoneFrames.ResetWindow();}
+        static float PhoneScale20(int w,int h,bool cpu){
+            // Only scale the 3D scene; IMGUI and the DOM controls stay at v19 dimensions.
+            float baseScale=cpu ? Budget(w,h) : .60f;
+            return Mathf.Clamp(baseScale*phoneFrames.Multiplier,.1f,.60f);
+        }
+        static void ResizePhone20(){
+            int w=Screen.width,h=Screen.height;
+            if(w<1||h<1)return;
+            if(!phonePipeline)phonePipeline=UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+            if(!phonePipeline)return;
+            if(w!=lastW||h!=lastH){lastW=w;lastH=h;phoneFrames.ResetWindow();}
+            bool changed=gameActive && Application.isFocused && Time.timeScale>0f && phoneFrames.Frame(Time.unscaledDeltaTime);
+            if(changed) {
+                if(Application.targetFrameRate!=phoneFrames.Target)Application.targetFrameRate=phoneFrames.Target;
+            }
+            float scale=PhoneScale20(w,h,software);
+            bool scaled=Mathf.Abs(applied-scale)>.0001f;
+            if(scaled)phonePipeline.renderScale=applied=scale;
+            if(scaled||changed){
+                Debug.Log("TW20_RENDER tier="+phoneFrames.Tier+" target="+phoneFrames.Target+" scale="+scale.ToString("F3",System.Globalization.CultureInfo.InvariantCulture));}
+        }
 
         // A larger window must not multiply the CPU raster cost. Only the
         // scene is scaled; native-font HUD and menu dimensions never change.
@@ -44,6 +71,7 @@ namespace LastShutter
         }
         internal static void Resize()
         {
+            if(MobileViewport19.Active && phoneFrames!=null){ResizePhone20();return;}
             if (!software) return;
             int w=Screen.width, h=Screen.height;
             if ((w==lastW && h==lastH) || w<1 || h<1) return;
@@ -54,8 +82,10 @@ namespace LastShutter
         }
         internal static void Select()
         {
-            Low=SelectLow(Application.absoluteURL,SystemInfo.graphicsDeviceName);
+            MobileViewport19.Select();
+            Low=MobileViewport19.Active || SelectLow(Application.absoluteURL,SystemInfo.graphicsDeviceName);
             software=Low && SelectLow(null,SystemInfo.graphicsDeviceName);
+            phoneFrames=MobileViewport19.Active?new MobileFramePolicy20(software):null; applied=-1;lastW=lastH=0;phonePipeline=null;gameActive=false;
             Debug.Log("TWINS_VIDEO "+(Low?"low":"high"));
         }
         internal static void MainCamera(Camera camera)
@@ -80,6 +110,7 @@ namespace LastShutter
                     AntialiasingMode.FastApproximateAntialiasing;
                 return;
             }
+            if(MobileViewport19.Active)MobileVisibility20.Attach(camera);
             camera.allowHDR=false;
             camera.allowMSAA=false;
             var urp=camera.GetUniversalAdditionalCameraData();
@@ -126,7 +157,8 @@ namespace LastShutter
         {
             TwinWebQuality.Select();
             Application.runInBackground = true;
-            Application.targetFrameRate = -1;
+            Application.targetFrameRate = MobileViewport19.Active ? (TwinWebQuality.PhoneTarget20) : -1;
+            if(MobileViewport19.Active) Debug.Log("TW20_PHONE low=1 target="+Application.targetFrameRate);
             WebGLInput.captureAllKeyboardInput = false;
             WebGLInput.stickyCursorLock = false;
             var pipeline = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as

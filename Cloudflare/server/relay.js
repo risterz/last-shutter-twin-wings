@@ -8,7 +8,7 @@ export const HEARTBEAT_MS = 15_000;
 export const REJOIN_MS = 30_000;
 // Wire compatibility, not identity or authorization. Neither an old tab nor a
 // partially updated site may enter a room with a different simulation schema.
-export const ROOM_BUILD = 15;
+export const ROOM_BUILD = 20;
 const buildMismatch = client => error(client, 'BUILD_MISMATCH',
   'Game versions don’t match. Reload both tabs and create a new shift.');
 const compatible = msg => msg.build === ROOM_BUILD && msg.lobbyBuild === ROOM_BUILD;
@@ -30,7 +30,7 @@ const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const shape = (o, keys) => Object.keys(o).length === keys.length && keys.every(k => Object.hasOwn(o, k));
 // A self-reported browser-local progress badge, not room authority.
 // Never transmit which exits were earned or store these badges beyond the roster.
-const MAX_ENDINGS = 3;
+const MAX_ENDINGS = 4;
 const endingCount = value => integer(value, 0, MAX_ENDINGS) ? value : 0;
 const DEFAULT_HOST = Object.freeze({ name: 'Guard 1', character: 'male', endingCount: 0 });
 const DEFAULT_GUEST = Object.freeze({ name: 'Guard 2', character: 'female', endingCount: 0 });
@@ -80,7 +80,7 @@ function validState(v, depth = 0) {
 
 function isEvent(p) {
   if (!shape(p, ['type', 'rev', 'data']) || !integer(p.rev, 1, MAX_INT) ||
-      typeof p.data !== 'string' || p.data.length > 2560) return false;
+      typeof p.data !== 'string' || p.data.length > 3840) return false;
   let data;
   try { data = JSON.parse(p.data); } catch { return false; }
   return record(data) && validState(data);

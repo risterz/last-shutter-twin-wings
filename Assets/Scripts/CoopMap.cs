@@ -10,7 +10,7 @@ namespace LastShutter
         int pairMask=-1;
         bool pairUpper;
 
-        bool MapDeck(Vector3 p) => Dock ? p.y< -3f : upperPlan ? p.y>=2f : p.y>=-3f && p.y<2f;
+        bool MapDeck(Vector3 p) => Dock ? p.y< -3f && p.y> -8.5f : upperPlan ? p.y>=2f : p.y>=-3f && p.y<2f;
 
         // Labels offset into the wall or onto the back of the appliance.
         // The approach, partner positions and route remain on the walkable side.
@@ -55,6 +55,7 @@ namespace LastShutter
             Vector3 pin,Vector3 approach,string marker,string order,string signal,Vector3 ping,
             string top,string ground,string lower,Vector3 rescueAt)
         {
+            if(p.y< -8.5f){ParkMap18(p,buddy,live);return;}
             upperPlan=p.y>=2f;
             int open=CoopStores.OpenMask;
             bool changed=!floorBuilt || Dock!=surveyedDock || DockOpen!=surveyedDoor ||
@@ -136,14 +137,14 @@ namespace LastShutter
                 {
                     bool ready=(d.memos&(1<<k))!=0, done=(d.fuses&(1<<k))!=0;
                     string clue=k==0?top:k==1?ground:lower;
-                    string source=k==0?L10n.T("POPULAR / South arcade", "POPULAR / Arked selatan"):k==1?"GSC / Cinema Walk":L10n.T("MR.DIY / Arcade", "MR.DIY / Arked");
+                    string source=k==0?L10n.T("Plot Twist / South arcade", "Plot Twist / Arked selatan"):k==1?"CSG / Cinema Walk":L10n.T("Skru Longgar / Arcade", "Skru Longgar / Arked");
                     Fit(sx,y+262+k*26,313,24,(done?(d.installed?L10n.T("FITTED  ", "DIPASANG  "):L10n.T("TAKEN   ", "DIAMBIL   ")):ready?L10n.T("FUSE   ", "FIUS   "):"MEMO   ")+(ready?clue:source),
                         15,done?Tide:ready?Paper:Grey);
                 }
                 Fill(sx,y+349,313,1,Rim);
                 Fit(sx,y+359,313,24,d.pass?L10n.T("Dispatch pass shared   /   Lift 04 open", "Pas dikongsi   /   Lif 04 dibuka"):L10n.T("L2 Dispatch   /   Pass + remote fob", "Dispatch Aras 2   /   Pas + alat kawalan"),15,d.pass?Tide:Paper);
-                Fit(sx,y+384,313,24,d.watsons?L10n.T("Watsons   /   West shortcut open", "Watsons   /   Jalan pintas barat dibuka"):L10n.T("Watsons   /   Staff release inside", "Watsons   /   Suis pelepas staf di dalam"),15,d.watsons?Tide:Paper);
-                Fit(sx,y+409,313,24,d.torch<0?L10n.T("Machines   /   Super-torch", "Machines   /   Lampu berkuasa tinggi"):L10n.T("Super-torch   /   Guard 0", "Lampu berkuasa tinggi   /   Pengawal 0")+(d.torch+1),14,Grey);
+                Fit(sx,y+384,313,24,d.watsons?L10n.T("Dr. Aduh   /   West shortcut open", "Dr. Aduh   /   Jalan pintas barat dibuka"):L10n.T("Dr. Aduh   /   Staff release inside", "Dr. Aduh   /   Suis pelepas staf di dalam"),15,d.watsons?Tide:Paper);
+                Fit(sx,y+409,313,24,d.torch<0?L10n.T("ManjaTek   /   Super-torch", "ManjaTek   /   Lampu berkuasa tinggi"):L10n.T("Super-torch   /   Guard 0", "Lampu berkuasa tinggi   /   Pengawal 0")+(d.torch+1),14,Grey);
                 Fit(sx,y+434,313,24,d.fob<0?L10n.T("Dispatch   /   Remote radio fob", "Dispatch   /   Alat kawalan radio"):L10n.T("Radio fob   /   Guard 0", "Kawalan radio   /   Pengawal 0")+(d.fob+1),14,Grey);
                 Fit(sx,y+459,313,24,L10n.T("Swap together at L2 Dispatch.", "Bertukar alat di Dispatch, Aras 2."),14,Grey);
             }
@@ -151,7 +152,7 @@ namespace LastShutter
             if (d.down!=0)
             {
                 Fit(sx,y+498,313,22,L10n.T("DIRECT   Force the latch / 2.5s, loud", "TERUS   Umpil selak / 2.5s, bising"),14,Danger);
-                Fit(sx,y+522,313,22,L10n.T("STAFF   Behind Watsons / 5s, silent", "STAF   Belakang Watsons / 5s, senyap"),14,Tide);
+                Fit(sx,y+522,313,22,L10n.T("STAFF   Behind Dr. Aduh / 5s, silent", "STAF   Belakang Dr. Aduh / 5s, senyap"),14,Tide);
                 Fit(sx,y+553,313,23,L10n.T("Free guard: Q changes rescue route.", "Pengawal bebas: Q tukar laluan bantuan."),14,Paper);
             }
             else
@@ -159,7 +160,7 @@ namespace LastShutter
                 Fit(sx,y+498,313,22,L10n.T("SOUTH   Security alarm 6s / KELUAR", "SELATAN   Penggera 6s / KELUAR"),14,Gold);
                 Fit(sx,y+522,313,22,L10n.T("B1   Crank 20s / brace stairs up to 8s", "B1   Putar 20s / sekat tangga hingga 8s"),14,Tide);
                 Fit(sx,y+553,313,23,d.ExitReady && d.crank<20f && !d.gate
-                    ? L10n.T("Q swaps route. Both must cross together.", "Q tukar laluan. Keluar bersama.") : L10n.T("Both guards must cross the same exit.", "Keluar berdua melalui pintu yang sama."),14,Paper);
+                    ? L10n.T("Q: South/B1. B2: freight panel beside B1 lift.", "Q: selatan/B1. B2: panel barang di sisi lif B1.") : L10n.T("Both guards must cross the same exit.", "Keluar berdua melalui pintu yang sama."),14,Paper);
             }
         }
     }

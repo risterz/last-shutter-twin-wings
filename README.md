@@ -9,10 +9,10 @@
 Made by **Risterz** · Galeri Seri, Kuala Lumpur
 
 [![Unity 6000.7.0f1](https://img.shields.io/badge/Unity-6000.7.0f1%20URP-11181c?style=for-the-badge&logo=unity&logoColor=white)](ProjectSettings/ProjectVersion.txt)
-[![WebGL 2](https://img.shields.io/badge/Target-Desktop%20WebGL%202-1b3a4b?style=for-the-badge&logo=webgl&logoColor=white)](Cloudflare/START-HERE.md)
+[![WebGL 2](https://img.shields.io/badge/Target-WebGL%202%20(Desktop%20%2B%20Mobile)-1b3a4b?style=for-the-badge&logo=webgl&logoColor=white)](Cloudflare/START-HERE.md)
 [![Cloudflare Workers](https://img.shields.io/badge/Relay-Cloudflare%20Workers%20%2B%20DO-f38020?style=for-the-badge&logo=cloudflare&logoColor=white)](Cloudflare/wrangler.jsonc)
 [![Languages](https://img.shields.io/badge/UI-Bahasa%20Malaysia%20%C2%B7%20English-c9a227?style=for-the-badge)](Cloudflare/public/index.html)
-[![Build v15](https://img.shields.io/badge/Room%20Build-v15-7cdde4?style=for-the-badge)](Verification/Twin-Wings-v15.md)
+[![Build v20](https://img.shields.io/badge/Room%20Build-v20-7cdde4?style=for-the-badge)](Verification/Twin-Wings-v20.md)
 
 [Play Locally](#play-locally) · [Screenshots](#inside-galeri-seri) · [How the Shift Works](#how-the-shift-works) · [Controls](#controls) · [Architecture](#architecture) · [Deploy Live](#deploy-to-cloudflare-workers) · [Tests](#verification)
 
@@ -20,9 +20,9 @@ Made by **Risterz** · Galeri Seri, Kuala Lumpur
 
 ---
 
-Closing time hits **Galeri Seri**, a three-deck Malaysian shopping mall spanning **L2 Stores**, **Ground Arcade**, and the **B1 Loading Bay**. The south shutter drops, the lights cut out, and the Shopper steps out of **Service Lift 04**.
+Closing time hits **Galeri Seri**, a Malaysian shopping mall spanning **L2 Stores**, **Ground Arcade**, **B1 Loading Bay & Plant**, and **Car Park B2**. The south shutter drops, the lights cut out, and the Shopper steps out of **Service Lift 04**.
 
-**Last Shutter: Twin Wings** runs straight in a desktop browser with no install and no accounts. Play solo, or open a private 4-character room code for 2-player online co-op over voice call or in-game quick pings. Player 1's browser hosts the Unity WebGL 2 physics, Shopper pursuit AI, and quest truth; a Cloudflare Workers Durable Object pairs both seats, relays packets over `wss://`, and holds interrupted shifts for up to 30 seconds.
+**Last Shutter: Twin Wings** runs straight in a desktop or mobile browser with no install and no accounts. Play solo, or open a private 4-character room code for 2-player online co-op over voice call or in-game quick pings. Player 1's browser hosts the Unity WebGL 2 physics, Shopper pursuit AI, and quest truth; a Cloudflare Workers Durable Object pairs both seats, relays packets over `wss://`, and holds interrupted shifts for up to 30 seconds.
 
 ---
 
@@ -55,7 +55,7 @@ Closing time hits **Galeri Seri**, a three-deck Malaysian shopping mall spanning
 
 ## Pick Your Guard
 
-Before the host starts the shift, both players pick a display name (up to 24 characters), select **Male** or **Female** independently (both can pick the same model), and set **Bahasa Malaysia** or **English** per browser tab. Each browser remembers its own choices and tracks unlocked co-op endings from `0/3` to `3/3` (two escape routes plus the all-records secret ending).
+Before the host starts the shift, both players pick a display name (up to 24 characters), select **Male** or **Female** independently (both can pick the same model), and set **Bahasa Malaysia** or **English** per browser tab. Each browser remembers its own choices and tracks unlocked co-op endings from `0/4` to `4/4` (South exit, B1 Loading Bay, Car Park B2, plus the all-records epilogue).
 
 <table>
   <tr>
@@ -80,16 +80,17 @@ Editable Blender source kits and provenance live in [ArtSources/Security/README.
 
 Every co-op match rolls a fresh seed for fuse cabinets, contact order, gauge sequence, and patrol route.
 
-1. **Sweep and Split Gear:** Grab the L2 Dispatch pass, release the Watsons staff passage, read three shift memos, and split the **Machines Super-Torch** and **Remote Lure Fob** (`T`).
+1. **Sweep and Split Gear:** Grab the L2 Dispatch pass, release the **Dr. Aduh** staff passage, read three shift memos across the mall's 24 fictional Malaysian parody stores, and split the **ManjaTek Super-Torch** and **Remote Lure Fob** (`T`).
 2. **Three Fuses and Blackout:** Recover one fuse on L2, one in an opened ground-floor shop, and one via Service Lift 04 in B1. Pulling the first fuse wakes the Shopper; pulling the third drops the mall into emergency blackout.
 3. **CCTV Contacts and Manual Bypass:** Install the fuses at Cinema Walk. One guard scans **CCTV 01 to 04** in Security and sends readings (`Space`) while the other closes the first two contacts. When the camera feed cuts, both regroup at Cinema Walk: one holds the left bypass charged while the partner closes contacts 3 and 4.
 4. **Food Court and B1 Plant:** Collect the Security keycard, coordinate stall shutters and stamps across Nasi Lemak, Mi Kari, and Kopi Tarik (swapping CCTV operator midway), then head to the **B1 Plant** for the seeded 3-gauge sequence and a 5-second simultaneous hold on Panels A and B.
-5. **45-Second Rescue Loop:** Capture does not end the match instantly. A trapped guard can knock loudly (`Space`) or send a silent all-clear (`R`). The free partner forces the latch in 2.5 seconds (`E`) or uses the quieter 5-second staff release behind Watsons (`Q` for route). Both down or a zero timer ends the shift.
-6. **Two Dual-Guard Exits:** Both living guards must leave through the same exit.
+5. **45-Second Rescue Loop:** Capture does not end the match instantly. A trapped guard can knock loudly (`Space`) or send a silent all-clear (`R`). The free partner forces the latch in 2.5 seconds (`E`) or uses the quieter 5-second staff release behind **Dr. Aduh** (`Q` for route). Both down or a zero timer ends the shift.
+6. **Three Dual-Guard Exits:** Both living guards must leave together.
    - **South `KELUAR`:** Hold the Security override for 6 seconds while your partner raises the south shutter.
    - **B1 Loading Bay:** Wind the crank for 20 cumulative seconds while your partner braces the B1 stairwell for up to 8 seconds (`E`).
+   - **Car Park B2 (v18):** Take the freight panel beside the B1 return lift after clearing the main shift. One guard dispatches the lane sequence over CCTV while the partner confirms at the B2 call posts before crossing the open ramp together.
 
-> **v15 Ambient Scares:** Service Lift 04 steel reflection, CCTV-only Shopper premonitions with a delayed teammate scrape, and side-bay locker rattles fire once per shift without stealing camera control or altering objectives. Sound (`V`) and reduced motion (`H`) toggle independently.
+> **Optional Side Mysteries & v15 Ambient Scares:** Press `I` to open the field notebook or investigate optional cases: **Missing Guard** (Security archive), **Last Screening** (CSG's dented film reel), **After Hours** (south entrance brass shift roster remix), and the **Unclaimed Bag** mystery. Service Lift 04 steel reflections, CCTV-only Shopper premonitions, and side-bay locker rattles fire once per shift without stealing camera control. Sound (`V`) and reduced motion (`H`) toggle independently.
 
 ---
 
@@ -108,7 +109,11 @@ Opening Map (`M`), Records (`J`), or Pause (`P`) in co-op locks only your own mo
 | `R` · `T` | Security radio lure / silent rescue ping (`R`), Remote Lure Fob (`T`) |
 | `Space` | Send CCTV reading, knock while trapped, or skip intro |
 | `M` · `J` · `P` | Mall map, record book, local pause menu |
+| `I` · `Tab` | Open field notebook / investigate clues (`I`), turn pages (`Tab`) |
+| `[` · `]` | Cycle claim-register descriptions (Unclaimed Bag mystery) |
 | `V` · `H` | Mute audio (`V`), toggle reduced motion and flash comfort (`H`) |
+
+**Mobile touch play (v19/v20):** Landscape recommended. Use the left thumb stick to walk, right-side swipe to look, **Light / Suluh** for the flashlight, **Use / Guna** (hold) for machinery, and **Tools / Alat** for map, casebook, and CCTV. Mobile defaults to Low graphics with dynamic 3D render scaling.
 
 Running on integrated graphics or two windows on one PC? Append `?quality=low` to the lobby URL (or `&quality=low` to an invite link) before loading.
 
@@ -118,9 +123,10 @@ Running on integrated graphics or two windows on one PC? Append `?quality=low` t
 
 Requires **Node.js 22.19+** and a desktop browser with **WebGL 2** (Chrome or Edge recommended). Do not open `index.html` directly from the file explorer.
 
-### Windows (Quick Launch)
+### Windows (Desktop or Home Wi-Fi)
 
-Double-click **[Cloudflare/Play Twin Wings.cmd](Cloudflare/Play%20Twin%20Wings.cmd)** and keep its terminal window open (`http://127.0.0.1:41278/`). Press `Ctrl+C` when finished.
+- **Desktop:** Double-click **[Cloudflare/Play Twin Wings.cmd](Cloudflare/Play%20Twin%20Wings.cmd)** and keep its terminal window open (`http://127.0.0.1:41278/`).
+- **Phone on the same trusted Private home Wi-Fi:** Double-click **[Cloudflare/Play Twin Wings on Wi-Fi.cmd](Cloudflare/Play%20Twin%20Wings%20on%20Wi-Fi.cmd)**, pick your Private wireless adapter, open the printed Phone URL on your phone, and enter the 8-digit pairing code (see [Cloudflare/PHONE-WIFI.md](Cloudflare/PHONE-WIFI.md)). Press `Ctrl+C` when finished.
 
 ### macOS / Linux / PowerShell
 
@@ -142,7 +148,7 @@ Loopback links work only on the same computer. To play across two networks, depl
 
 ## Architecture
 
-Unity WebGL exports (`WebGL.data.gz` is 52.34 MB) exceed Cloudflare Workers' 25 MiB per-asset limit. `Cloudflare/server/pack.js` slices precompressed Unity payloads into verified `<= 8 MiB` chunks under `public/__packs/` with a SHA-256 manifest (`server/packs.json`), and `server/worker.js` streams them back at Unity's original URLs with `encodeBody: 'manual'` and `ETag` `304` revalidation.
+Unity WebGL exports (`WebGL.data.gz` is 61.73 MB) exceed Cloudflare Workers' 25 MiB per-asset limit. `Cloudflare/server/pack.js` slices precompressed Unity payloads into verified `<= 8 MiB` chunks under `public/__packs/` with a SHA-256 manifest (`server/packs.json`), and `server/worker.js` streams them back at Unity's original URLs with `encodeBody: 'manual'` and `ETag` `304` revalidation.
 
 ```mermaid
 flowchart LR
@@ -150,7 +156,7 @@ flowchart LR
     G["Guest Browser · Guard 02 (Unity WebGL 2, Actions)"]
     W["Cloudflare Worker (server/worker.js + Static Assets)"]
     P["public/__packs/*.bin (8 MiB chunks + packs.json)"]
-    DO["GuardPosts Durable Object (server/relay.js · Build 15)"]
+    DO["GuardPosts Durable Object (server/relay.js · Build 20)"]
 
     H -- "HTTPS GET /Build/WebGL.*.gz" --> W
     G -- "HTTPS GET /Build/WebGL.*.gz" --> W
@@ -161,7 +167,7 @@ flowchart LR
 
 - **Host-Authoritative Simulation:** Guard 01 runs `PursuitGrid` A*, line-of-sight checks, Shopper state (`G`), and authoritative quest snapshots (`E`). Guard 02 sends pose (`P`) and bounded action requests (`A`).
 - **Local CCTV Rendering:** No video or audio streams cross the relay. Both browsers render local 512x288 CCTV RenderTextures from replicated guard and Shopper transforms.
-- **Strict Wire Guard (`ROOM_BUILD = 15`):** `CoopNetClient.cs`, `public/lobby.js`, and `server/relay.js` reject mismatched cached tabs with `BUILD_MISMATCH` before assigning a seat.
+- **Strict Wire Guard (`ROOM_BUILD = 20`):** `CoopNetClient.cs`, `public/lobby.js`, and `server/relay.js` reject mismatched cached tabs with `BUILD_MISMATCH` before assigning a seat.
 - **30-Second Reconnect Hold:** Each running shift issues private 128-bit in-memory seat tickets (never logged or placed in URLs). Short network drops pause the shift and rescue timer and resync both tabs before unfreezing.
 - **Private Playtest Scope:** One Durable Object holds up to 12 rooms (24 concurrent players) in memory with no database. Redeploys clear active rooms.
 
@@ -208,7 +214,7 @@ Last Shutter Multiplayer/
 │   ├── server/             # worker.js (Durable Object + chunk streamer), relay.js, server.js, pack.js, tests
 │   └── wrangler.jsonc      # Worker bindings (ASSETS + SQLite Durable Object GuardPosts)
 ├── Tests/                  # Browser adapter tests (*.mjs) and standalone .NET 8 reducer proof (TwinWings/)
-├── Verification/           # Release records, v7-v15 changelogs, and original SHA-256 inventory
+├── Verification/           # Release records, v7-v20 changelogs, and original SHA-256 inventory
 └── docs/media/             # Curated gameplay screenshots
 ```
 
@@ -238,8 +244,9 @@ npm run check:worker
 cd ..
 node --test Tests/TwinWingsClient.mjs Tests/TwinWingsPointer.mjs Tests/TwinWingsProfiles.mjs Tests/TwinWingsEndings.mjs Tests/TwinWingsLanguage.mjs
 
-# 5. Standalone .NET 8 cooperative state reducer proof (338,449 assertions across 1,500 seeded shifts)
+# 5. Standalone .NET 8 cooperative state reducer proof (338,449 assertions + 402,434 B2 assertions)
 dotnet run --project Tests/TwinWings/TwinWingsProof.csproj --configuration Release
+dotnet run --project Tests/TwinWings/TwinWingsProof.csproj --configuration Release --no-incremental -p:StartupObject=B2ReducerProof
 ```
 
 </details>
@@ -247,10 +254,13 @@ dotnet run --project Tests/TwinWings/TwinWingsProof.csproj --configuration Relea
 ### Further Reading
 
 - [Player guide, controls, and shift walkthrough (BM + EN)](Cloudflare/START-HERE.md)
+- [Phone play on trusted home Wi-Fi](Cloudflare/PHONE-WIFI.md)
 - [Cloudflare Worker, WebSocket protocol, and repacking guide](Cloudflare/ROOMS.md)
+- [v20 mobile smoothness release record](Verification/Twin-Wings-v20.md)
+- [v18 After Hours and Car Park B2 record](Verification/Twin-Wings-v18.md)
+- [v16 fictional tenant rebrand record](Verification/Twin-Wings-v16.md)
 - [Emergency Power build and test record](Verification/Emergency-Power.md)
 - [Guard profiles and custom character models](Verification/Guard-Profiles.md)
-- [v15 ambient scares release record](Verification/Twin-Wings-v15.md)
 - [Co-op reducer proof coverage](Tests/TwinWings/README.md)
 - [Original solo prototype notes](SOLO-README.md)
 
@@ -260,6 +270,6 @@ dotnet run --project Tests/TwinWings/TwinWingsProof.csproj --configuration Relea
 
 Before distributing a live public endpoint beyond private playtests, review **[Cloudflare/RELEASE-RIGHTS.md](Cloudflare/RELEASE-RIGHTS.md)**.
 
-- **Storefront Signage:** The mall environment includes 24 recognizable Malaysian retail storefront textures with no affiliation or endorsement implied. Review trademark permissions before public distribution.
+- **Fictional Storefront Identities:** In v16+, all 24 mall tenants use original Malaysian parody names and artwork with no affiliation or endorsement implied. Historical technical names in non-display Unity resource paths remain only for compatibility. Review shipped artwork and assets before public release.
 - **Audio & Guard Assets:** CC0 source attributions are bundled in [AUDIO-CREDITS.txt](Cloudflare/public/AUDIO-CREDITS.txt) and [GUARD-CREDITS.txt](Cloudflare/public/GUARD-CREDITS.txt).
 - **Engine Notices:** Unity package notices live in [UNITY-NOTICES.txt](Cloudflare/public/UNITY-NOTICES.txt).

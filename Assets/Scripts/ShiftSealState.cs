@@ -32,7 +32,7 @@ namespace LastShutter
             if (inspected!=3 && (panelA>=0 || panelB>=0 || balance!=0f)) return false;
             if (balance>0f && balance<BalanceSeconds && (panelA<0 || panelB<0)) return false;
             return ExitReady || (!gate && arm==0f && owner==-1 && crank==0f && !winding && !braced &&
-                braceUsed==0f && result!=1 && result!=2);
+                braceUsed==0f && result!=1 && result!=2 && result!=5);
         }
 
         bool SealAvailable(int i,CoopId id)

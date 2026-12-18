@@ -49,7 +49,7 @@ namespace LastShutter
         // holder can re-send the buffered reading while the handle is down.
         void PowerCallout()
         {
-            if (!Input.GetKeyDown(KeyCode.Space)) return;
+            if (!MobileInput19.Down(KeyCode.Space)) return;
             if (cctv.Viewing && duo.FeedLive && cctv.CoopDigit > 0)
                 Request("tool",(int)CoopId.Cctv,4+cctv.ChannelIndex);
             else if (duo.ManualReady && duo.bypass == guard && grip)

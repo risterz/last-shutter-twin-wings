@@ -59,10 +59,27 @@ def ticket(name,bitmap,rng):
   d.line(poly+poly[:1],fill=rgb(c),width=th,joint='curve')
  d=ImageDraw.Draw(bitmap)
  if name=='stripes':
-  bg('f2eadd')
-  for i in range(0,129,19):d.rectangle((0,i,128,i+8),fill=rgb('1e1d1c'))
-  d.rectangle((52,43,76,86),fill=rgb('262320'),outline=rgb(gold),width=2)
-  rose(64,65,11,6,gold,1)
+  # Ordinal 63 is kept for old meshes: Bedak Berani's finish is now a powder-compact
+  # inlay set into an aubergine surround, with low-contrast fan chasing.
+  bg('3d384e')
+  d.polygon([(9,11),(118,11),(111,64),(64,112),(17,64)],fill=rgb('413b53'))
+  d.polygon([(64,16),(114,27),(101,84),(64,105),(27,84),(14,27)],fill=rgb('473d55'))
+  d.line([(12,29),(12,12),(28,12)],fill=rgb('9b777f'),width=2)
+  d.line([(100,12),(116,12),(116,29)],fill=rgb('9b777f'),width=2)
+  d.line([(12,100),(12,116),(28,116)],fill=rgb('9b777f'),width=2)
+  d.line([(100,116),(116,116),(116,100)],fill=rgb('9b777f'),width=2)
+  for i in range(7):
+   q=(i-3)*.257
+   a=(round(64+math.sin(q)*10),round(107-math.cos(q)*11))
+   z=(round(64+math.sin(q)*48),round(106-math.cos(q)*42))
+   d.line((a,z),fill=rgb('5b485c'),width=2)
+  d.line([(38,59),(44,41),(61,31),(79,31),(89,46),(95,64),(38,64),(38,59)],
+         fill=rgb('d6a09e'),width=4,joint='curve')
+  d.polygon([(48,56),(54,45),(66,39),(75,39),(80,44),(73,56)],fill=rgb('eed3b1'))
+  d.line([(35,65),(37,73),(47,81),(82,86),(93,79),(97,68),(35,65)],fill=rgb('d6a09e'),width=4,joint='curve')
+  d.line([(43,73),(57,74),(75,76),(87,79)],fill=rgb('ad757a'),width=2)
+  for a,b in [(27,44),(102,43),(85,94),(43,97)]:
+   d.polygon([(a,b-4),(a+2,b),(a,b+4),(a-2,b)],fill=rgb('d6a09e'))
  elif name=='cosmetics':
   bg('f2e8d8');border(12,'917652')
   small(23,21,82,14,'S É R U M',b,serif=True)

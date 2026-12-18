@@ -60,7 +60,7 @@ namespace LastShutter
         public string SidePrompt;
 
         internal int NightSite = -1;
-        internal string NightResult;
+        internal string NightResult,CaseReport18; internal bool ParkEscape18;
         internal string NightRoom => NightSite == 0 ? L10n.T("West gallery", "Galeri barat") :
                                       NightSite == 1 ? L10n.T("Stores entrance", "Pintu stor") : L10n.T("Stores east aisle", "Lorong timur stor");
         static string[] NightCabinetTasks => L10n.BM ? NightCabinetTasksMs : NightCabinetTasksEn;
@@ -242,14 +242,16 @@ namespace LastShutter
             {
                 Text(x, y + 106, 422, 24, caught ? (Dock ? L10n.T("The crank holds. Let go and move if she gets close.", "Lepaskan engkol dan lari jika dia mendekat.") :
                      L10n.T("Get out of sight before hiding. She checks lockers.", "Elak pandangannya. Dia periksa loker.")) :
+                     ParkEscape18?L10n.T("The B2 ramp opens onto the wet street.","Tanjakan B2 menuju ke jalan yang basah.") :
                      DockEscaped ? L10n.T("The loading bay opens onto a quiet street.", "Di luar dok, jalan sunyi sepi.") :
                      L10n.T("Your card cleared the gate. You're outside.", "Kad anda membuka pintu. Anda selamat."), 16, Paper);
+                if(!caught && !string.IsNullOrEmpty(CaseReport18)) Fit(x,y+130,418,18,CaseReport18,13,Tide);
                 Fill(x, y + 151, 416, 1, Rim);
                 Text(x, y + 172, 195, 20, Practice ? L10n.T("PRACTICE", "LATIHAN") : L10n.T("SHIFT TIME", "TEMPOH SYIF"), 13, Grey, true);
                 if (Practice) Text(x, y + 193, 195, 46, L10n.T("Untimed", "Tanpa had masa"), 24, accent, true);
                 else Text(x, y + 193, 195, 46, $"{Mathf.FloorToInt(elapsed / 60):00}:{Mathf.FloorToInt(elapsed % 60):00}", 32, accent, true);
                 Text(x + 199, y + 172, 221, 20, Practice ? L10n.T("ATTEMPT", "CUBAAN") : NightSite >= 0 ? L10n.T("NIGHT SHIFT", "SYIF MALAM") : L10n.T("ROUTE", "LALUAN"), 13, Grey, true);
-                Text(x + 199, y + 193, 221, 46, caught ? L10n.T("Interrupted", "Terhenti") : DockEscaped ? L10n.T("Loading bay", "Dok pemunggahan") : L10n.T("South exit", "Pintu selatan"), 24, Paper, true);
+                Text(x + 199, y + 193, 221, 46, caught ? L10n.T("Interrupted", "Terhenti") : ParkEscape18?L10n.T("Car Park B2","Parkir B2") : DockEscaped ? L10n.T("Loading bay", "Dok pemunggahan") : L10n.T("South exit", "Pintu selatan"), 24, Paper, true);
             }
             else
             {
@@ -290,13 +292,14 @@ namespace LastShutter
                          Vector3 player, int relayStep, string notice, bool noticeIsWarning)
         {
             leg = Mathf.Clamp(leg, 0, Steps.Length - 1);
+            if(MobileViewport19.Active){MobileSoloHUD19(camera,leg,goal,prompt,hidden,stamina,danger,muted,player,relayStep,notice,noticeIsWarning);return;}
             Color accent = leg == Steps.Length - 1 ? Tide : Gold;
             bool riding = BetweenFloors(player);
             Fill(22, 21, 355, 60, Ink);
             Fill(22, 21, 3, 60, accent);
             Text(37, 28, 90, 16, Chapters[leg], 12, accent, true);
             for (int i = 0; i < Steps.Length; i++) Fill(101 + i * 23, 35, 19, 3, i < leg ? Tide : i == leg ? accent : Rim);
-            Text(280, 27, 84, 18, Dock ? "B1" : riding ? L10n.T("TRANSIT", "ESKALATOR") : player.y >= 2f ? L10n.T("LEVEL 2", "ARAS 2") : L10n.T("GROUND", "ARAS BAWAH"), 11, Tide, true, true);
+            Text(280, 27, 84, 18, player.y< -8.5f ? "B2" : Dock ? "B1" : riding ? L10n.T("TRANSIT", "ESKALATOR") : player.y >= 2f ? L10n.T("LEVEL 2", "ARAS 2") : L10n.T("GROUND", "ARAS BAWAH"), 11, Tide, true, true);
             Text(37, 45, 334, 29, CurrentTask(player, leg), 17, Paper, true);
             Key(23, 88, 22, "M", Tide);
             Text(50, 87, 130, 24, L10n.T("Floor plan", "Pelan aras"), 14, Paper, true);
@@ -325,7 +328,7 @@ namespace LastShutter
             else if (RadioOn || Boosted)
             {
                 Fill(22, 117, 234, 26, Ink);
-                Text(32, 118, 213, 24, RadioOn ? L10n.T("MACHINES    /    RADIO LIVE", "MACHINES    /    RADIO HIDUP") : L10n.T("TORCH    /    SPARE CELL", "LAMPU SULUH    /    BATERI GANTI"), 12, Tide, true);
+                Text(32, 118, 213, 24, RadioOn ? L10n.T("MANJATEK    /    RADIO LIVE", "MANJATEK    /    RADIO HIDUP") : L10n.T("TORCH    /    SPARE CELL", "LAMPU SULUH    /    BATERI GANTI"), 12, Tide, true);
             }
             if (!hidden)
             {
@@ -576,9 +579,21 @@ namespace LastShutter
             }
             x = Mathf.Clamp(x, 78, w - 78);
             y = Mathf.Clamp(y, 148f, h - 130f);
-            float halfWidth = L10n.BM ? 65f : 52f;
+            // Measure the bold, fully composed label (including either arrow).
+            // A 70-unit half width keeps at least 8 units inside either edge
+            // without moving the existing marker point.
+            const float maxHalfWidth = 70f, inset = 6f;
+            measureLabel.text = label;
+            style.fontStyle = FontStyle.Bold;
+            int size = 13;
+            style.fontSize = size;
+            while (size > 10 && style.CalcSize(measureLabel).x > 2f * (maxHalfWidth - inset))
+                style.fontSize = --size;
+            float halfWidth = Mathf.Clamp(Mathf.Ceil(style.CalcSize(measureLabel).x * .5f) + inset,
+                L10n.BM ? 65f : 52f, maxHalfWidth);
+            float textWidth = 2f * (halfWidth - inset);
             Fill(x - halfWidth, y - 30, halfWidth * 2, 25, Ink);
-            Text(x - halfWidth, y - 30, halfWidth * 2, 25, label, 13, accent, true, true);
+            Text(x - halfWidth + inset, y - 30, textWidth, 25, label, size, accent, true, true);
             Fill(x - 2, y - 4, 4, 8, accent);
         }
 

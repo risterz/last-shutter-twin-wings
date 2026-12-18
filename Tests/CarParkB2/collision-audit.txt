@@ -1,0 +1,2 @@
+0.20m flood-fill, radius .34m / total and reachable cells: [(False, (12539, 10082)), (True, (12678, 12678))]
+Controlled B2 traversal: booth, 3 posts, 3 spawn/return and emergency landing connected when closed; no escape behind fence until raised; apron reachable when open.

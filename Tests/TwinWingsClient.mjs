@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { once } from 'node:events';
 import { createServer } from '../Cloudflare/server/server.js';
+import { ROOM_BUILD } from '../Cloudflare/server/relay.js';
 
 const read = rel => fs.readFileSync(new URL(rel, import.meta.url), 'utf8');
 const html = read('../Cloudflare/public/index.html');
@@ -136,11 +137,11 @@ test('Two isolated plugins: real socket, four packets, late-ready barrier, remat
   const host = client(url), guest = client(url), other = client(url);
   t.after(() => { host.close(); guest.close(); other.close(); });
   await Promise.all([host.connect(),guest.connect(),other.connect()]);
-  host.send({type:'CREATE_ROOM',build:15});
+  host.send({type:'CREATE_ROOM',build:ROOM_BUILD});
   const {code, role} = await host.message('ROOM_CREATED');
   assert.match(code,/^[A-HJ-NP-Z2-9]{4}$/);
   assert.equal(role, 'host');
-  guest.send({type:'JOIN_ROOM', code,build:15});
+  guest.send({type:'JOIN_ROOM', code,build:ROOM_BUILD});
   let seed;
   for (let game=0; game<2; ++game) {
     if (game) host.send({type:'REMATCH'});
@@ -166,14 +167,14 @@ test('Two isolated plugins: real socket, four packets, late-ready barrier, remat
       from.send({type:'RELAY',payload});
       assert.deepEqual((await to.message('RELAY')).payload,payload);
     }
-    other.send({type:'JOIN_ROOM',code,build:15});
+    other.send({type:'JOIN_ROOM',code,build:ROOM_BUILD});
     assert.equal((await other.message('ERROR')).reason,'ROOM_FULL');
     guest.send({type:'RELAY',payload:{type:'E',rev:2,data}});
     assert.equal((await guest.message('ERROR')).reason,'HOST_ONLY');
   }
   guest.close();
   await host.message('PEER_DISCONNECTED');
-  host.send({type:'CREATE_ROOM',build:15});
+  host.send({type:'CREATE_ROOM',build:ROOM_BUILD});
   await host.message('ROOM_CREATED');
   host.close();
 });
@@ -183,9 +184,9 @@ test('Same-tab reconnect passes a fresh state barrier through the real wrapper a
   const host=client(url),guest=client(url);
   t.after(()=>{host.close();guest.close();});
   await Promise.all([host.connect(),guest.connect()]);
-  host.send({type:'CREATE_ROOM',build:15});
+  host.send({type:'CREATE_ROOM',build:ROOM_BUILD});
   const {code}=await host.message('ROOM_CREATED');
-  guest.send({type:'JOIN_ROOM',code,build:15});
+  guest.send({type:'JOIN_ROOM',code,build:ROOM_BUILD});
   const {seed}=await host.message('ROOM_READY');
   assert.equal((await guest.message('ROOM_READY')).seed,seed);
   host.send({type:'CLIENT_READY',seed});

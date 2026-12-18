@@ -25,9 +25,9 @@ namespace LastShutter
         // either panel still needs a visible, fresh, uninterrupted E hold.
         void RescueRouteKey()
         {
-            if (Trapped || duo.down==0 || !duo.watsons || !Input.GetKeyDown(KeyCode.Q)) return;
+            if (Trapped || duo.down==0 || !duo.watsons || !MobileInput19.Down(KeyCode.Q)) return;
             staffRoute=!staffRoute;
-            Notify(staffRoute ? L10n.T("Quiet release: Watsons staff passage. Hold E for 5s.", "Cara senyap: laluan staf Watsons. Tahan E selama 5s.") :
+            Notify(staffRoute ? L10n.T("Quiet release: Dr. Aduh staff passage. Hold E for 5s.", "Cara senyap: laluan staf Dr. Aduh. Tahan E selama 5s.") :
                 L10n.T("Direct release: hold E for 2.5s. She can hear the latch.", "Cara pantas: tahan E selama 2.5s. Dia boleh dengar bunyi selak."),3.2f);
         }
 

@@ -153,7 +153,7 @@ namespace LastShutter
             if (IsHost)
             {
                 duo.movieSec+=dt;
-                if (duo.movieSec>=film.Duration || Input.GetKeyDown(KeyCode.Space))
+                if (duo.movieSec>=film.Duration || MobileInput19.Down(KeyCode.Space))
                 {
                     CoopSkip(); return;
                 }
@@ -300,7 +300,8 @@ namespace LastShutter
             if (previousResult != 0 || !completed.ExitReady || completed.down != 0 ||
                 completed.locker0 >= 0 || completed.locker1 >= 0) return 0;
             int routeBit = completed.result == 1 && completed.gate ? 1 :
-                           completed.result == 2 && completed.crank >= 20f ? 2 : 0;
+                           completed.result == 2 && completed.crank >= 20f ? 2 :
+                           completed.result == 5 && completed.b2Finished18 ? 8 : 0;
             return routeBit != 0 && secretEnding && completed.notes == 7 ? routeBit | 4 : routeBit;
         }
 
@@ -311,7 +312,7 @@ namespace LastShutter
             opening.Finish();
             catchLight.enabled=false;
             blackoutLighting?.Restore();
-            if (duo.result<=2)
+            if (duo.result==1 || duo.result==2 || duo.result==5)
             {
                 stage=Stage.Escaped;
                 bool secretEnding=SecretEnding;
@@ -319,7 +320,7 @@ namespace LastShutter
                 // cinematic. Skipping or replaying it does not grant anything.
                 if (!reloading)
                     CoopNetClient.RecordEnding(CoopEndingUnlockMask(duo,seen.result,secretEnding));
-                if (duo.result==1) effects.Escaped(); else effects.DockEscape(bay.EscapePoint);
+                if (duo.result==1) effects.Escaped(); else effects.DockEscape(duo.result==5?new Vector3(-23,-11,36):bay.EscapePoint);
                 if (secretEnding) BeginEpilogue();
             }
             else { stage=Stage.Caught; effects.Caught(); }
@@ -333,8 +334,8 @@ namespace LastShutter
             switch(k)
             {
                 case 0: Notify(L10n.T("Pass shared. B1 lift and service panels unlocked.", "Pas dikongsi. Lif B1 dan panel servis kini boleh digunakan.")); break;
-                case 1: Notify(L10n.T("Watsons shortcut open. Follow the green strip west.", "Pintasan Watsons dibuka. Ikut jalur hijau ke barat.")); break;
-                case 2: Notify(prefix+L10n.T(" equipped the Machines super-torch.", " memasang lampu suluh berkuasa tinggi dari Machines.")); break;
+                case 1: Notify(L10n.T("Dr. Aduh shortcut open. Follow the green strip west.", "Pintasan Dr. Aduh dibuka. Ikut jalur hijau ke barat.")); break;
+                case 2: Notify(prefix+L10n.T(" equipped the ManjaTek super-torch.", " memasang lampu suluh berkuasa tinggi dari ManjaTek.")); break;
                 case 3: Notify(prefix+L10n.T(" took the radio fob. T calls the lure.", " mengambil alat kawalan radio. Tekan T untuk mengumpan.")); break;
                 case 4: case 5: case 6: Notify(L10n.T("SHIFT MEMO ", "MEMO SYIF ")+(k-3)+"   /   "+FuseLabel(k-4),5f); break;
                 case 7: case 8: case 9:
@@ -350,10 +351,10 @@ namespace LastShutter
                 case 56: case 57: case 58:
                     Notify(duo.inspected==3 ? L10n.T("Readings complete. Hold both plant panels for five seconds.", "Bacaan lengkap. Tahan kedua-dua panel loji serentak selama 5s.") :
                         L10n.T("Gauge 0", "Tolok 0")+(k-55)+L10n.T(" logged. Next: 0", " direkodkan. Seterusnya: 0")+(1+route.Gauges[duo.inspected])+".",3.2f); break;
-                case 61: Notify(L10n.T("Both exits live. Stay for B1 or press Q for South via Lift 04.", "Dua laluan keluar. Kekal di B1 atau tekan Q ke selatan melalui Lif 04."),5f); break;
+                case 61: Notify(L10n.T("Exits live: South, B1 or Car Park B2. Find the B2 freight panel beside the B1 lift.", "Pilih selatan, B1 atau parkir B2. Panel lif barang ke B2 di sisi lif B1."),5f); break;
                 case 62: Notify(L10n.T("Wrong gauge. Alarm sounded. Logged readings are safe.", "Salah tolok. Penggera berbunyi. Bacaan terdahulu kekal."),3.5f,true); break;
                 case 13: Notify(L10n.T("KELUAR open. Both guards must cross together.", "Pintu KELUAR dibuka. Kedua-dua pengawal mesti keluar bersama.")); break;
-                case 18: Notify(duo.radioEnd>duo.clock?L10n.T("Machines radio transmitting.", "Radio di Machines berbunyi."):L10n.T("Machines radio silent.", "Radio di Machines sudah dimatikan.")); break;
+                case 18: Notify(duo.radioEnd>duo.clock?L10n.T("ManjaTek radio transmitting.", "Radio di ManjaTek berbunyi."):L10n.T("ManjaTek radio silent.", "Radio di ManjaTek sudah dimatikan.")); break;
                 case 19: Notify(prefix+L10n.T(" used the last cold drink.", " menghabiskan minuman sejuk terakhir.")); break;
                 case 28: Notify(L10n.T("Dispatch confirmed the equipment swap.", "Pertukaran alat disahkan di Dispatch.")); break;
                 case 40:

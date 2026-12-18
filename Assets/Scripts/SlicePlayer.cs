@@ -135,19 +135,23 @@ namespace LastShutter
             // Mouse axes are deltas, not rates. Multiplying these by dt changes sensitivity with FPS.
             if (!skipLook)
             {
-                float keyYaw = (Input.GetKey(KeyCode.RightArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.LeftArrow) ? 1f : 0f);
-                float keyPitch = (Input.GetKey(KeyCode.UpArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.DownArrow) ? 1f : 0f);
-                transform.Rotate(0f, Input.GetAxisRaw("Mouse X") * 1.8f + keyYaw * 110f * dt, 0f);
-                pitch = Mathf.Clamp(pitch - Input.GetAxisRaw("Mouse Y") * 1.8f - keyPitch * 80f * dt, -83f, 83f);
+                float keyYaw = (MobileInput19.Held(KeyCode.RightArrow) ? 1f : 0f) - (MobileInput19.Held(KeyCode.LeftArrow) ? 1f : 0f);
+                float keyPitch = (MobileInput19.Held(KeyCode.UpArrow) ? 1f : 0f) - (MobileInput19.Held(KeyCode.DownArrow) ? 1f : 0f);
+                var touchLook=MobileInput19.Look;
+                transform.Rotate(0f, Input.GetAxisRaw("Mouse X") * 1.8f + keyYaw * 110f * dt + touchLook.x, 0f);
+                pitch = Mathf.Clamp(pitch - Input.GetAxisRaw("Mouse Y") * 1.8f - keyPitch * 80f * dt + touchLook.y, -83f, 83f);
             }
             skipLook = false;
             view.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
-            if (Input.GetKeyDown(KeyCode.F) && flash) flash.enabled = flashOn = !flashOn;
+            if (MobileInput19.Down(KeyCode.F) && flash) flash.enabled = flashOn = !flashOn;
 
-            int x = (Input.GetKey(KeyCode.D) ? 1 : 0) - (Input.GetKey(KeyCode.A) ? 1 : 0);
-            int z = (Input.GetKey(KeyCode.W) ? 1 : 0) - (Input.GetKey(KeyCode.S) ? 1 : 0);
-            Vector3 direction = (transform.forward * z + transform.right * x).normalized;
-            MovePlayer(direction, Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift), dt);
+            int x = (MobileInput19.Held(KeyCode.D) ? 1 : 0) - (MobileInput19.Held(KeyCode.A) ? 1 : 0);
+            int z = (MobileInput19.Held(KeyCode.W) ? 1 : 0) - (MobileInput19.Held(KeyCode.S) ? 1 : 0);
+            var stick=MobileInput19.Motion;
+            var keys=new Vector2(x,z).normalized;
+            var axes=Vector2.ClampMagnitude(keys+stick,1f);
+            Vector3 direction=transform.forward*axes.y + transform.right*axes.x;
+            MovePlayer(direction, MobileInput19.Held(KeyCode.LeftShift) || MobileInput19.Held(KeyCode.RightShift), dt);
         }
 
         // The same world-space movement drives walking on both storeys and both

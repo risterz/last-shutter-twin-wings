@@ -117,8 +117,12 @@ namespace LastShutter
             if(Filming) SkipFilm();
             TwinAt(22,0,29);
             TwinTouch(ActionPoint.Card);
-            TwinAt(0,0,-10.5f);
-            TwinTouch(ActionPoint.Gate);
+            if(TwinB2Branch18())yield return TwinB2Route18();
+            else
+            {
+                TwinAt(0,0,-10.5f);
+                TwinTouch(ActionPoint.Gate);
+            }
             for(int i=0;i<240 && stage==Stage.Escaping;i++) yield return null;
             TwinAssert(stage==Stage.Escaped,"solo exit");
             Debug.Log("TWIN_QA SOLO_PASS "+stage+" steps="+twinWalkSteps+" fixtureRepositions="+twinFixtures+" elapsed="+elapsed);
