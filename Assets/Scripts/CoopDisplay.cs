@@ -173,6 +173,8 @@ namespace LastShutter
         string CoopSignal()
         {
             if (duo.down!=0) return RescueStatus();
+            if (duo.pingKind==2 && duo.pingUntil>CoopClock && MobileViewport19.Active)
+                return (duo.pingBy==guard?L10n.T("You marked the ghost","Anda menanda hantu"):L10n.T("Partner marked the ghost","Rakan menanda hantu"))+"  /  "+SliceDisplay.CoopZone(SignalPoint);
             if (duo.pingUntil>CoopClock) return "0"+(duo.pingBy+1)+"   /   "+SignalName+"   /   "+SliceDisplay.CoopZone(SignalPoint);
             if (duo.arm>0f && duo.arm<12f) return L10n.T("SOUTH ALARM   /   ", "PENGGERA SELATAN   /   ")+Mathf.CeilToInt((12f-duo.arm)/CoopSessionState.DetentsPerSecond)+"s";
             if (duo.winding) return DockStatus();
@@ -190,6 +192,8 @@ namespace LastShutter
             if (duo.pingKind>=4 && duo.pingUntil>CoopClock)
             {
                 string call=duo.pingKind==4?L10n.T("GHOST HERE", "HANTU DI SINI"):L10n.T("DON'T COME YET", "JANGAN DATANG DULU");
+                if (duo.pingKind==4 && MobileViewport19.Active)
+                    call=L10n.T("GHOST WARNING (AREA)", "AMARAN HANTU (KAWASAN)");
                 string place=duo.down!=0?TrapLabel+"  /  "+Mathf.CeilToInt(Mathf.Max(0f,duo.deadline-CoopClock))+"s":
                     SliceDisplay.CoopZone(SignalPoint);
                 status=(duo.pingBy==guard?L10n.T("YOU", "ANDA"):"0"+(duo.pingBy+1))+"  /  "+call+"  /  "+place;

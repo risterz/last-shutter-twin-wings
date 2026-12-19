@@ -1,4 +1,7 @@
 mergeInto(LibraryManager.library,{
+  TW21_UIObjective:function(task,meta,stamina){
+    var u=window.TW21Objective;if(u)u.update(UTF8ToString(task),UTF8ToString(meta),stamina|0);
+  },
   TW19_UIReadMode:function(){
     return window.TW19MobileUI && window.TW19MobileUI.active() ? 1 : 0;
   },

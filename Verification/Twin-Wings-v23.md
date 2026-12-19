@@ -1,0 +1,11 @@
+# Last Shutter - Twin Wings v23 RC3: Solo shift
+- In the Twin Wings lobby choose Solo, then answer the emergency intercom near Lift 04 to start Last Call. Inspect the clock-out and maintenance slips in either order and return to the intercom to file the case. The two-language case can be replayed and does not award a co-op ending.
+- For optional navigation, open the map and switch on Field notes. Hints use active play time and include relay recovery. The original standalone Solo game is separate and was not updated.
+- The intercom uses original modeled perforations, a guarded button, an independent status lens, and an ink-preserving matte fascia. In the exact shipping build independent cloud tests checked direct flashlight on/off at game camera distance on Smooth and Detail, phone case completion and replay, and desktop notebook Tab focus.
+- Other checked flows include mobile pause/resume, field notes, old quest openings, mixed co-op and saved ending counts. Separate diagnostic RC3 passed both original Solo exit routes (South and B2; 9/9 checks each). No claim of a physical handset or home Wi-Fi test.
+- Release site SHA-256: e387ed092f1a28a301cf20f7b6a25e5edc884b864054a6176ba471444419b308
+- Source SHA-256: 644c575834891d5b5e584df9eb39aef7491248128ac2d3f5686c4610ebf414de
+- Stock native SHA-256: 69a59c47f1943a6b3f1de0cdcbe78d610ed4500e6d6cecfab88d969337077849
+- Diagnostic site SHA-256: 40b21e826506ef0efe749b414bee55bd834cd6c543a8d7daf55c8af66792d8e8 (not installed)
+- Diagnostic native SHA-256: 4f97212f2302df407a4b0a27712533a823328f2e8cb763680813590475a8d728
+- The CPU-only Unity build used the Null Device. Both Windows launchers, Play Current shortcut, private save origin (127.0.0.1:41278), four local test edits, older backups, and the original standalone project are preserved. Nothing was publicly deployed.

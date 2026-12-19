@@ -24,6 +24,7 @@ namespace LastShutter
         void Start()
         {
             if(!eye||!game)return;
+            StartCoroutine(ResolveQuality22());
             foreach(var r in game.GetComponentsInChildren<MeshRenderer>(true)){
                 if(!r)continue;var o=r.gameObject;if(o.layer!=8&&o.layer!=0)continue;
                 var t=r.transform;if(t.childCount!=0||o.GetComponent<Collider>()||!o.GetComponent<MeshFilter>())continue;
@@ -63,6 +64,10 @@ namespace LastShutter
             Debug.Log("TW20_VIS indexed="+items.Count);
             RenderPipelineManager.beginCameraRendering+=Begin;
             RenderPipelineManager.endCameraRendering+=End;
+        }
+        System.Collections.IEnumerator ResolveQuality22(){
+            var boundary=new WaitForEndOfFrame();
+            while(true){yield return boundary;TwinWebQuality.EndPhoneFrame22();}
         }
         static bool Finite(Bounds b)=>b.extents.sqrMagnitude>0 && b.extents.sqrMagnitude<1e7f;
         // Plane projection of a whole eye-cell to an object's AABB. Choose extrema of the

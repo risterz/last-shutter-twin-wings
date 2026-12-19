@@ -8,7 +8,7 @@
   const wsURL = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
   const receiver = "LastShutterNet";
   // The lobby and the Unity player are cached and updated independently.
-  const lobbyBuild = 20;
+  const lobbyBuild = 22;
   const reloadMessage = "Game versions don’t match. Reload both tabs and create a new shift.";
   const reloadButton = $("reload-build");
   reloadButton?.addEventListener("click", () => location.reload());

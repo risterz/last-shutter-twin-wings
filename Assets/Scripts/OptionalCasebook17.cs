@@ -23,10 +23,10 @@ namespace LastShutter
             Ah18Tick(dt); B218Tick(dt); Bag18Tick(dt);
             if (!Optional17Usable) return;
             if (caseVisitFrames<3) ++caseVisitFrames;
-            if(Time.unscaledTime<caseBookUntil && MobileInput19.Down(KeyCode.Tab)) casePage18=(casePage18+1)%3;
-            if (MobileInput19.Down(KeyCode.I))
+            if(Time.unscaledTime<caseBookUntil && MobileInput19.Down(KeyCode.Tab)) casePage18=(casePage18+1)%(duo==null?4:3);
+            if (MobileInput19.Down(KeyCode.I) || TwOptional21)
             {
-                int id=Guard17Target(); if(id<0) id=Screening17Target();
+                int id=TwOptional21?twHit21.id:Guard17Target(); if(id<0) id=Screening17Target();
                 if(id<0)id=Ah18Target();if(id<0)id=B218Target();if(id<0)id=Bag18Target();
                 if(id<0) caseBookUntil=Time.unscaledTime<caseBookUntil?0f:float.PositiveInfinity;
                 else
@@ -71,6 +71,7 @@ namespace LastShutter
 
         static void CaseRect17(Rect r,Color c)
         {
+            WorldHudMask21.Paint(r);
             Color was=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=was;
         }
         void DrawOptional17()
@@ -108,6 +109,7 @@ namespace LastShutter
                     string a,b,ta,tb;
                     if(casePage18==0){ta=L10n.T("AFTER HOURS","SYIF LEWAT");a=Ah18Lead();tb=L10n.T("CAR PARK B2","TEMPAT LETAK KERETA B2");b=B218Lead();}
                     else if(casePage18==1){ta=L10n.T("THE UNCLAIMED BAG","BEG TANPA PEMILIK");a=Bag18Lead();tb=L10n.T("FIELD PROCEDURE","TATACARA SIASATAN");b=L10n.T("Inspect each record with I. At the register, compare descriptions before filing.","Tekan I untuk menyiasat. Di kaunter, bandingkan keterangan sebelum merekodkan padanan.");}
+                    else if(duo==null && casePage18==3){ta=L10n.T("LAST CALL","PANGGILAN TERAKHIR");a=LastCallLead23;tb=L10n.T("INCIDENT RECORD","REKOD KEJADIAN");b=LastCallRecord23;}
                     else{ta=L10n.T("MISSING GUARD","PENGAWAL HILANG");a=Guard17Lead();tb=L10n.T("LAST SCREENING","TAYANGAN TERAKHIR");b=Screening17Lead();}
                     float ha=Mathf.Max(38f,caseBody.CalcHeight(new GUIContent(a),w-36));
                     float hb=Mathf.Max(38f,caseBody.CalcHeight(new GUIContent(b),w-36));
@@ -119,7 +121,7 @@ namespace LastShutter
                     GUI.Label(new Rect(x+17,y+55,w-35,ha),a,caseBody);
                     GUI.Label(new Rect(x+17,y+62+ha,w-35,17),tb,caseLabel);
                     GUI.Label(new Rect(x+17,y+81+ha,w-35,hb),b,caseBody);
-                    GUI.Label(new Rect(x+17,y+h-24,w-35,18),(casePage18+1)+"/3    [Tab] "+L10n.T("Next    [I] Close notebook","Seterusnya    [I] Tutup buku nota"),caseLabel);
+                    GUI.Label(new Rect(x+17,y+h-24,w-35,18),(casePage18+1)+"/"+(duo==null?"4":"3")+(phone?L10n.T("    Next page  ·  Close notes","    Hal. berikut  ·  Tutup nota"):"    [Tab] "+L10n.T("Next    [I] Close notebook","Seterusnya    [I] Tutup buku nota")),caseLabel);
                 }
                 else
                 {

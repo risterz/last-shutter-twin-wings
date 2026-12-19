@@ -54,7 +54,7 @@ namespace LastShutter {
     else if(!paired && stage==Stage.Title){mode=1;if(NightShiftUnlocked)flags|=4;}
     else if(!paired && (stage==Stage.Caught||stage==Stage.Escaped)){mode=9;if(CanRetryDispatch)flags|=8;if(SecretEnding)flags|=16;}
     else if(ReadingRecord)mode=5;
-    else if(paused){mode=6;if(Practice)flags|=32;}
+    else if(paused){mode=6;if(Practice)flags|=32;if(muted)flags|=512;if(hud!=null&&hud.ReducedMotion)flags|=1024;}
     else if(mapOpen)mode=4;
     else if(Filming || (paired&&duo.movie!=0))mode=8;
     else if(paired&&Trapped)mode=7;

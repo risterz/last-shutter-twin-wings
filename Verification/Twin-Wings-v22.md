@@ -1,0 +1,11 @@
+# Last Shutter - Twin Wings v22 RC2
+- Phone/tablet: choose Graphics quality (Kualiti grafik) in the lobby or in Pause. Smooth / Lancar reduces 3D world detail; Balanced / Seimbang keeps v21 adaptive behavior exactly; Detail / Terperinci spends more on the 3D image. Each still adapts under sustained load. The choice applies without restarting, is saved on this browser, and is private to each player. Desktop graphics settings and inputs remain unchanged.
+- Shipping site SHA-256: cea4f471881abb69000ca18dd43772d329be308089bcb7f599378adc8f61c919
+- Source SHA-256: 4485659de735306e4bc6dce8d2981fb4f9278e7913a144117d4b54dffa9d013d
+- Stock native SHA-256: 8eb53fb69c9f34f7d9d3fe38a5a1d04ea3a223924d72db9b638b79614c8b465f
+- Diagnostic native SHA-256: 6e8efa2fb94e8be85892edb7bc9ae104496c90f9835dbbc3f03eb136058f0b0b
+- Real cloud Chromium and WebKit software rendering; 191 passed stock browser checks across profiles, touch, rotation/resume, save persistence, mixed two-player reconnect, ghost marking, direct item interaction, old 3/4 versus fresh 0/4 ending saves and B2; 8 passed separate stock server checks.
+- In the 844x390 test, actual steady 3D render viewports were 254x117 (Smooth), 317x146 (Balanced, equal to v21), and 338x156 (Detail after adaptive reduction), with unchanged HUD dimensions. The 1180x820 tablet profile drew 400x278 / 500x347 / 534x371. These are cloud software examples, not guaranteed phone resolution or frame rates.
+- Separate QA camera regression: 36/36 checks in WebKit, 512x288 CCTV destination in every preset; source 3D sharpness can vary. Touch camera cycle/exit, ghost anchors, same viewpoint and synchronized co-op all passed.
+- The exact shipping player scene was decoded and independently booted. Actual MonoScript class/assembly resolved; both clean import and player-scene bootstrap gates passed. RC1 was rejected before any installation.
+- Both Windows launches, Play Current shortcut, private save origin, ending saves, four local test harness edits and standalone solo are deliberately kept. No public release, GPU play at build time, Windows Wi-Fi/firewall change, physical phone test or home-network playtest.

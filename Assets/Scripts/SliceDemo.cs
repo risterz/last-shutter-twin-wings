@@ -13,7 +13,7 @@ namespace LastShutter
     {
         enum Stage { Title, Pass, Cabinet, Fuse, Breaker, Sequence, Keycard, Exit, Scare, Caught, Escaping, Escaped, Fault }
         enum ActionPoint { None, Cartridge, Switch, Gate, Locker, Leave, Card, Forced, Pass, Cabinet, Relay,
-                           Cctv, Radio, Shop, Lift, ReturnLift, Crank, LoadingExit, Record }
+                           Cctv, Radio, Shop, Lift, ReturnLift, Crank, LoadingExit, Record, CallPhone23, CallClock23, CallTimer23 }
         static readonly int[] Circuit = { 2, 3, 1 };
         readonly DispatchCheckpoint checkpoint = new DispatchCheckpoint();
         ClosingShift opening;
@@ -235,6 +235,7 @@ namespace LastShutter
         void BeginRun()
         {
             if (stage != Stage.Title || reloading) return;
+            BuildLastCall23();
             if (NightShift) ApplyNightShift();
             title?.Dispose();
             title = null;
@@ -442,6 +443,9 @@ namespace LastShutter
         void Update()
         {
             Touch19Context();
+            RouteFrame23();
+            TickLastCall23();
+            TwRead21();
             if (reloading || stage == Stage.Fault) return;
 #if UNITY_WEBGL && !UNITY_EDITOR
             TwinWebQuality.Resize();
@@ -519,9 +523,10 @@ namespace LastShutter
                 return;
             }
             available = Nearby();
+            if (twTap21 && twHit21.kind==1) UseSolo21();
             if (InBasement)
             {
-                TickCrank(dt, MobileInput19.Held(KeyCode.E));
+                TickCrank(dt, MobileInput19.Held(KeyCode.E) || (twHold21 && twHit21.kind==1 && twHit21.id==(int)ActionPoint.Crank));
                 if (available == ActionPoint.Crank)
                 {
                     if (bay.Open) available = Nearby();
@@ -559,6 +564,9 @@ namespace LastShutter
                 case ActionPoint.ReturnLift: return L10n.T("Return to the mall", "Kembali ke pusat beli-belah");
                 case ActionPoint.Crank: return L10n.T("Hold to raise shutter", "Tahan untuk buka pintu gulung");
                 case ActionPoint.LoadingExit: return L10n.T("Escape via loading bay", "Lari keluar melalui dok");
+                case ActionPoint.CallPhone23: return CallPrompt23(0);
+                case ActionPoint.CallClock23: return CallPrompt23(1);
+                case ActionPoint.CallTimer23: return CallPrompt23(2);
                 case ActionPoint.Record: return records.Prompt(recordId);
                 default: return null;
             }
@@ -751,17 +759,18 @@ namespace LastShutter
             if (InBasement)
             {
                 if (p.y >= -3f) return ActionPoint.None;
-                if (p.z > bay.ReturnCall.z && Within(bay.ReturnCall, 2.05f)) return ActionPoint.ReturnLift;
+                if (Want21(ActionPoint.ReturnLift) && p.z > bay.ReturnCall.z && Within(bay.ReturnCall, 2.05f)) return ActionPoint.ReturnLift;
                 if (stage != Stage.Exit) return ActionPoint.None;
-                if (!bay.Open && p.z < bay.CrankPoint.z && Within(bay.CrankPoint, 1.72f))
+                if (Want21(ActionPoint.Crank) && !bay.Open && p.z < bay.CrankPoint.z && Within(bay.CrankPoint, 1.72f))
                     return ActionPoint.Crank;
-                if (bay.Open && p.z > 31.90f && Mathf.Abs(p.x) < 2.25f &&
+                if (Want21(ActionPoint.LoadingExit) && bay.Open && p.z > 31.90f && Mathf.Abs(p.x) < 2.25f &&
                     Within(bay.EscapePoint + Vector3.up * 1.28f, 4f))
                     return ActionPoint.LoadingExit;
                 return ActionPoint.None;
             }
             for (int i=0; i<props.LockerCount; ++i)
             {
+                if (!Want21(ActionPoint.Locker) || (twFilter21 && twSub21!=i)) continue;
                 Vector3 centre = props.LockerHide(i);
                 Vector3 front = props.LockerApproach(i) - centre;
                 if (Vector3.Dot(p - centre, front) < .45f * front.magnitude ||
@@ -769,30 +778,30 @@ namespace LastShutter
                 nearbyLocker = i;
                 return ActionPoint.Locker;
             }
-            if (stage == Stage.Pass && SouthOf(p, SliceProps.Pass) &&
+            if (Want21(ActionPoint.Pass) && stage == Stage.Pass && SouthOf(p, SliceProps.Pass) &&
                 (Within(SliceProps.Pass, 1.76f) || Within(SliceProps.Diagram, 1.20f)))
                 return ActionPoint.Pass;
-            if ((stage == Stage.Cabinet || stage == Stage.Fuse) &&
+            if (Want21(stage == Stage.Cabinet ? ActionPoint.Cabinet : ActionPoint.Cartridge) && (stage == Stage.Cabinet || stage == Stage.Fuse) &&
                 Vector3.Dot(p - FuseTarget, FuseFront) > 0f && Within(FuseTarget, 1.72f))
                 return stage == Stage.Cabinet ? ActionPoint.Cabinet : ActionPoint.Cartridge;
-            if ((stage == Stage.Breaker || stage == Stage.Sequence) && SouthOf(p, SliceProps.Relay) &&
+            if (Want21(stage == Stage.Breaker ? ActionPoint.Switch : ActionPoint.Relay) && (stage == Stage.Breaker || stage == Stage.Sequence) && SouthOf(p, SliceProps.Relay) &&
                 (Within(SliceProps.Breaker + Vector3.back * .22f, 1.68f) || Within(SliceProps.Relay, 1.68f)))
                 return stage == Stage.Breaker ? ActionPoint.Switch : ActionPoint.Relay;
-            if (stage == Stage.Keycard && SouthOf(p, SliceProps.Keycard, .12f) &&
+            if (Want21(ActionPoint.Card) && stage == Stage.Keycard && SouthOf(p, SliceProps.Keycard, .12f) &&
                 Within(SliceProps.Keycard, 1.62f)) return ActionPoint.Card;
-            if (stage == Stage.Exit && SouthOf(SliceProps.Exit, p, .1f) &&
+            if (Want21(ActionPoint.Gate) && stage == Stage.Exit && SouthOf(SliceProps.Exit, p, .1f) &&
                 Within(SliceProps.Exit + new Vector3(0, 1.23f, .19f), 1.82f)) return ActionPoint.Gate;
             if (Mathf.Abs(p.y) < .28f)
             {
-                if (p.z < cctv.EyePoint.z && Within(cctv.EyePoint, 1.54f)) return ActionPoint.Cctv;
-                if (p.z < 22.28f && Within(cctv.RadioPoint, 1.44f)) return ActionPoint.Radio;
-                if (shops.TryFind(view.transform.position, view.transform.forward, out shopId, out shopHint))
+                if (Want21(ActionPoint.Cctv) && p.z < cctv.EyePoint.z && Within(cctv.EyePoint, 1.54f)) return ActionPoint.Cctv;
+                if (Want21(ActionPoint.Radio) && p.z < 22.28f && Within(cctv.RadioPoint, 1.44f)) return ActionPoint.Radio;
+                if (Want21(ActionPoint.Shop) && shops.TryFind(view.transform.position, TwAim21, out shopId, out shopHint))
                     return ActionPoint.Shop;
-                if (stage == Stage.Exit && p.z > bay.HallCall.z && Within(bay.HallCall, 1.95f))
+                if (Want21(ActionPoint.Lift) && stage == Stage.Exit && p.z > bay.HallCall.z && Within(bay.HallCall, 1.95f))
                     return ActionPoint.Lift;
             }
-            recordId = FindRecord();
-            return recordId >= 0 ? ActionPoint.Record : ActionPoint.None;
+            recordId = Want21(ActionPoint.Record)?FindRecord():-1;
+            return recordId >= 0 ? ActionPoint.Record : CallNear23();
         }
 
         bool Within(Vector3 target, float radius)
@@ -815,6 +824,9 @@ namespace LastShutter
                 (point == ActionPoint.Shop && expectedShop != shopId)) return;
             switch (point)
             {
+                case ActionPoint.CallPhone23: UseLastCall23(0); break;
+                case ActionPoint.CallClock23: UseLastCall23(1); break;
+                case ActionPoint.CallTimer23: UseLastCall23(2); break;
                 case ActionPoint.Record:
                     ReadRecord(recordId);
                     break;
@@ -923,7 +935,7 @@ namespace LastShutter
                 props.CloseContact(0);
                 effects.Contact(false);
                 ghost.InvestigateNoise(SliceProps.Relay + Vector3.back, 58f);
-                Notify(L10n.T("Feeds tripped. Try again. [M] shows the order.", "Bekalan terputus. Cuba lagi ikut urutan di [M]."), 3.1f, true);
+                SoloRelayTrip23();
                 return;
             }
             noticeTime = 0f;
@@ -1247,7 +1259,7 @@ namespace LastShutter
                 if (stage == Stage.Fault) { hud.Fault(error); return; }
                 hud.Practice = Practice;
                 hud.DispatchReady = CanRetryDispatch;
-                hud.SoundCue = opening.Active ? opening.Caption : soundTime > 0f ? soundCaption : null;
+                hud.SoundCue = opening.Active ? opening.Caption : soundTime > 0f ? soundCaption : LastCallCaption23;
                 hud.FilmPaused = paused && Filming;
                 hud.Dock = InBasement;
                 hud.DockProgress = bay.Progress;
@@ -1262,7 +1274,7 @@ namespace LastShutter
                 hud.VisitorRecordCount = RecordsFound;
                 if (mapOpen)
                 {
-                    hud.Map(player.transform.position, Goal, Leg, player.transform.eulerAngles.y, RelayHint);
+                    DrawRouteMap23();
                     return;
                 }
                 if (stage == Stage.Title) return;
@@ -1299,6 +1311,7 @@ namespace LastShutter
 
         void OnDestroy()
         {
+            DisposeLastCall23();
             StopScares();
             CoopDispose();
             blackout.End();
@@ -1509,7 +1522,7 @@ namespace LastShutter
             {
                 Vector3 face = RecordFace(i), delta = face - eye;
                 if (delta.sqrMagnitude > 4.52f || Vector3.Dot(RecordNormal(i), delta) >= -.05f ||
-                    Vector3.Dot(view.transform.forward, delta.normalized) < .76f) continue;
+                    (twFilter21 && twSub21!=i) || Vector3.Dot(TwAim21, delta.normalized) < .76f) continue;
                 if (Within(face, 1.85f)) return i;
             }
             return -1;

@@ -177,6 +177,8 @@ namespace LastShutter
         float visibleRun, recoveryBeat;
 
         public Action<float> LockerDoorProgress;
+        // Visibility gate for an explicit mobile sighting, not an AI query for HUD updates.
+        internal bool Markable21 => isActiveAndEnabled && armed && rig && rig.Ready && shells.Length!=0;
         public bool Paused { get; set; }
         public bool CanSeePlayer { get; private set; }
         public string StateLabel

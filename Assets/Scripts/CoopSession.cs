@@ -230,21 +230,24 @@ namespace LastShutter
                 if (id==-1) RescueCall(i,extra);
                 return;
             }
-            if (command=="ping" && (extra==4 || extra==5))
+            if (command=="ping" && (extra==4 || extra==5 || extra==MobileGhost21))
             {
                 if (duo.clock<pingReady[i]) return;
+                bool mark=extra==MobileGhost21;
+                int kind=mark?4:extra;
                 Vector3 anchor;
                 if ((duo.down & (1<<i))!=0) anchor=CoopPoint((int)CoopId.Rescue);
                 else if (i==guard ? cctv.Viewing : (PeerFlag&8)!=0)
                 {
                     if (!Reach(i,CoopId.Cctv) || !cctv.SignalAnchor(id,out anchor)) return;
                 }
+                else if (mark && duo.Locker(i)<0 && TryVisibleGhost21(i,out anchor)) kind=2;
                 else anchor=Feet(i)+Vector3.up*.86f;
-                // An explicit warning marks the caller or the fixed feed
-                // centre. It never looks up an unseen ghost through walls.
+                // Ordinary X or an unsuccessful sighting is only an area warning.
+                // Both variants use a fixed world point and the normal five-second TTL.
                 if ((duo.down & (1<<i))!=0) duo.approachUntil=0f;
                 pingReady[i]=duo.clock+1.3f;
-                PingAt(i,anchor,extra);
+                PingAt(i,anchor,kind);
                 FlushChange();
                 return;
             }
@@ -509,6 +512,8 @@ namespace LastShutter
             Request("digit",(int)CoopId.Breaker,digit);
         }
 
+        // "extra" is an intent only, never a peer-supplied target position.
+        const int MobileGhost21 = 6;
         internal void CoopPing() => Request("ping");
         float lastWarning = -10f;
         void CallWarning(int kind)
@@ -531,6 +536,20 @@ namespace LastShutter
         {
             duo.pingX=point.x;duo.pingY=point.y;duo.pingZ=point.z;
             duo.pingBy=i;duo.pingUntil=duo.clock+5f;duo.pingKind=kind;
+        }
+        bool TryVisibleGhost21(int i,out Vector3 point)
+        {
+            point=default;
+            if (duo.fuses==0 || !ghost || !ghost.Markable21) return false;
+            Vector3 origin=Feet(i)+Vector3.up*SlicePlayer.EyeHeight;
+            Vector3 head=ghost.transform.position+Vector3.up*1.34f, delta=head-origin;
+            Vector3 dir=FaceFor(i);
+            float along=Vector3.Dot(delta,dir);
+            if (along<=0f || delta.sqrMagnitude>32f*32f) return false;
+            const float radius=1.02f; // same crosshair tolerance as the ordinary G pin
+            if ((delta-dir*along).sqrMagnitude>=radius*radius) return false;
+            if (Physics.Linecast(origin,head,1<<8,QueryTriggerInteraction.Ignore)) return false;
+            point=head;return true;
         }
         void PlacePing(int i)
         {

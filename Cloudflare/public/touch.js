@@ -1,3 +1,70 @@
+/* V22 mobile graphics. One control moves from the lobby into the paused game.
+   Choosing changes only the per-origin requested profile, never input/room state.
+   Unity polls get() on touch mode; the value is cached and involves no DOM/storage read. */
+(function(w,d){
+ 'use strict';
+ const key='ls.mobile.quality.v22';
+ const decode=v=>v==='0'?0:v==='2'?2:1;
+ let pref=1;
+ try{pref=decode(w.localStorage.getItem(key));}catch(_){}
+ const copy=[
+  {heading:'Graphics quality',names:['Smooth','Balanced','Detail'],lines:[
+   'Lower 3D resolution for steadier play.',
+   'The original adaptive balance of clarity and speed.',
+   'Sharper scenery with a higher graphics load.'
+  ]},
+  {heading:'Kualiti grafik',names:['Lancar','Seimbang','Terperinci'],lines:[
+   'Resolusi 3D lebih rendah untuk gerakan lebih lancar.',
+   'Keseimbangan asal antara kejelasan dan kelancaran.',
+   'Paparan lebih tajam, tetapi beban grafik lebih tinggi.'
+  ]}
+ ];
+ const cl=(en)=>copy[en?0:1];
+ let box,title,group,desc,buttons=[],lobby=null,lobbyOn=false,lobbyEn=true,paused=null,inGame=false,pauseEn=true;
+ function make(tag,cls,host){const e=d.createElement(tag);e.className=cls;if(host)host.appendChild(e);return e;}
+ function choose(i,focus){
+  if(!Number.isInteger(i)||i<0||i>2)return;
+  if(pref!==i){pref=i;try{w.localStorage.setItem(key,String(i));}catch(_){}}
+  refresh();if(focus)buttons[i]?.focus({preventScroll:true});
+ }
+ function init(){
+  if(box)return;
+  box=make('section','tw22-quality');
+  title=make('div','tw22-quality-title',box);title.id='tw22-quality-label';
+  group=make('div','tw22-quality-choices',box);group.setAttribute('role','radiogroup');group.setAttribute('aria-labelledby',title.id);
+  desc=make('p','tw22-quality-note',box);desc.id='tw22-quality-note';desc.setAttribute('aria-live','polite');desc.setAttribute('aria-atomic','true');
+  group.setAttribute('aria-describedby',desc.id);
+  for(let i=0;i<3;i++){
+   const b=make('button','tw22-option',group);b.type='button';b.dataset.quality=String(i);b.setAttribute('role','radio');
+   b.addEventListener('click',()=>choose(i,false));buttons.push(b);
+   b.addEventListener('keydown',e=>{
+    const n=e.key==='ArrowRight'||e.key==='ArrowDown'?(i+1)%3:e.key==='ArrowLeft'||e.key==='ArrowUp'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:-1;
+    if(n>=0){e.preventDefault();e.stopPropagation();choose(n,true);}
+   });
+  }
+  // Isolate settings input from gameplay listeners (including synthesized clicks).
+  // Do not prevent defaults: tapping, keyboard controls, and menu panning still work.
+  for(const event of ['pointerdown','pointermove','pointerup','pointercancel','click','keydown','keyup']){
+   box.addEventListener(event,e=>e.stopPropagation());
+  }
+ }
+ function text(el,value){if(el.textContent!==value)el.textContent=value;}
+ function refresh(){
+  const host=inGame?paused:(lobbyOn?lobby:null);
+  if(!host){if(box&&box.parentNode)box.remove();return;}
+  init();const t=cl(inGame?pauseEn:lobbyEn);
+  if(box.parentNode!==host)host.appendChild(box);
+  text(title,t.heading);text(desc,t.lines[pref]);
+  buttons.forEach((b,i)=>{text(b,t.names[i]);const on=i===pref;b.tabIndex=on?0:-1;b.setAttribute('aria-checked',String(on));});
+ }
+ w.addEventListener('storage',e=>{if(e.key!==key&&e.key!==null)return;pref=decode(e.key===null?null:e.newValue);refresh();});
+ w.TwinWingsQuality22=Object.freeze({
+  get:()=>pref,
+  lobby(host,enabled,en){lobby=host;lobbyOn=!!enabled;lobbyEn=!!en;refresh();},
+  game(host,playing,en){paused=host;inGame=!!playing;pauseEn=!!en;refresh();}
+ });
+})(window,document);
+
 /* Last Shutter: Twin Wings | phone controller. Local input, never game state. */
 (function(w,d){
  "use strict";
@@ -16,6 +83,7 @@
  let playing=false,mode=0,flags=0,lang='ms',expanded=false,visible=false,wasActive=active(),sprint=false;
  let held=0,down=0,mx=0,mz=0,dyaw=0,dpitch=0;
  let leaveConfirm=0;
+ let ghost21;
  let stickId=null,lookId=null,originX=0,originY=0,radius=1,lastX=0,lastY=0;
  let lookGain=1,nubX=0,nubY=0,nubFrame=null,paintX=NaN,paintY=NaN;
  let root,stick,nub,look,dock,more,tray,tag;const ptrs=new Map(), counts=new Map(), labels=new Map();
@@ -45,7 +113,7 @@
   mx=mz=nubX=nubY=0;if(nubFrame!==null){w.cancelAnimationFrame(nubFrame);nubFrame=null;}
   paintNub();
  }
- function reset(){
+ function reset(){ if(w.TW21WorldTap)w.TW21WorldTap.clear();
   ptrs.clear();counts.clear();held=down=0;leaveConfirm=0;stickId=lookId=null;center();
   dyaw=dpitch=0;sprint=false;mark();
  }
@@ -66,7 +134,7 @@
   switch(mode){
    case 1:a=[spec('Enter','Begin shift','Mula syif')];if(flags&4)a.push(spec('N','Night shift','Syif malam'));b=[sound,comfort];break;
    case 2:
-    a=[use,inspect,light,run];b=[map,journal,pause,spec('Tab','Next page','Hal. berikut')];
+    a=[inspect,light,run];b=[use,map,journal,pause,spec('Tab','Next page','Hal. berikut')];
     if(paired)b.push(pin,warning,wait,route,spec('T','Radio lure','Umpan radio'),spec('Space','Call out','Beritahu'));
     if(flags&128){a=[use,...four.slice(0,paired?4:3)];b.unshift(inspect,light,run);}
     if(flags&256){a=[inspect,spec('[','◀ Claim','◀ Tuntutan'),spec(']','Claim ▶','Tuntutan ▶'),use];b.unshift(light,run);}
@@ -76,7 +144,7 @@
     if(paired)b.push(spec('Space','Call code','Sebut kod'),warning,wait);break;
    case 4:a=[spec('M','Close map','Tutup peta')];if(paired)a.push(route);b=[pause];break;
    case 5:a=[prev,next,spec('J','Close file','Tutup fail')];b=[pause];break;
-   case 6:a=[spec('Enter','Resume','Sambung'),sound,comfort];if(paired)b=[spec('Leave',leaveConfirm>Date.now()?'Confirm leave':'Leave room',leaveConfirm>Date.now()?'Sahkan keluar':'Keluar bilik')];else if(flags&32)b=[spec('R','Restart','Mula semula')];break;
+   case 6:a=[spec('Enter','Resume game','Sambung permainan'),spec('V',flags&512?'Sound: off':'Sound: on',flags&512?'Bunyi: mati':'Bunyi: hidup'),spec('H',flags&1024?'Motion: reduced':'Motion: normal',flags&1024?'Gerakan: kurang':'Gerakan: biasa')];if(paired)a.push(spec('Leave',leaveConfirm>Date.now()?'Confirm leave':'Leave room',leaveConfirm>Date.now()?'Sahkan keluar':'Keluar bilik'));else if(flags&32)a.push(spec('R','Restart practice','Ulang latihan'));break;
    case 7:a=[spec('Space','Knock','Ketuk'),spec('R','All clear','Selamat'),map];b=[warning,wait,pause];break;
    case 8:a=[spec('Space','Skip scene','Langkau')];break;
    case 9:
@@ -96,6 +164,9 @@
   stick=make('div','tw-stick','tw-stick');stick.setAttribute('aria-hidden','true');nub=make('i','tw-nub');stick.append(nub);root.append(stick);
   dock=make('div','tw-dock','tw-dock');dock.setAttribute('role','group');root.append(dock);tray=make('div','tw-tools','tw-tools');tray.setAttribute('role','group');root.append(tray);
   more=make('button','tw-more','tw-more');more.type='button';more.setAttribute('aria-controls','tw-tools');root.append(more);
+  // A separate target, not a world tap. Both pointer handlers and assistive
+  // activation use the existing X input bit, so no DOM state can place a ping.
+  ghost21=make('button','tw-action','tw21-ghost');ghost21.type='button';ghost21.dataset.key='X';root.append(ghost21);
   tag=make('div','tw-touch-tip','tw-touch-tip');tag.setAttribute('aria-hidden','true');root.append(tag);
   d.body.append(root);
   root.addEventListener('pointerdown',start,{passive:false});
@@ -112,7 +183,7 @@
  }
  function populate(panel,list){
   const need=new Map(list.map(v=>[v[0],v]));
-  for(let el of [...panel.children])if(!need.has(el.dataset.key))el.remove();
+  for(let el of [...panel.children])if(!need.has(el.dataset.key)&&!el.classList.contains('tw22-quality'))el.remove();
   let order=0;for(let [key,name,help] of list){
    let b=[...panel.children].find(el=>el.dataset.key===key);
    if(!b){b=make('button','tw-action');b.type='button';b.dataset.key=key;panel.append(b);}
@@ -123,20 +194,39 @@
    if(b.getAttribute('aria-label')!==help){b.setAttribute('aria-label',help);b.title=help;}
   }
  }
- function toggleMore(){expanded=!expanded;leaveConfirm=0;render();}
+ function toggleMore(){if(w.TW21WorldTap)w.TW21WorldTap.clear();expanded=!expanded;leaveConfirm=0;render();}
  function confirmLeave(k){if(k!=='Leave')return true;let now=Date.now();if(leaveConfirm>now){leaveConfirm=0;return true;}leaveConfirm=now+2800;render();w.setTimeout(()=>{if(leaveConfirm&&Date.now()>=leaveConfirm){leaveConfirm=0;render();}},2850);return false;}
  function render(){
   init();if(!root)return;
   const show=active()&&playing&&mode>0;
   if(visible&&!show)reset();visible=show;root.hidden=!show;
   root.dataset.mode=names[mode]||'waiting';root.dataset.paired=flags&1?'true':'false';
-  if(!show){expanded=false;return;}
-  let [a,b]=sets();root.dataset.menu=expanded?'open':'closed';populate(dock,a);populate(tray,b);
+  if(!show){expanded=false;w.TwinWingsQuality22.game(null,playing,lang!=='ms');return;}
+  let [a,b]=sets();
+  const canMark21=!!(flags&1) && ((mode===2 && !(flags&64)) || mode===3 || mode===7 || mode===11);
+  // Only one ghost button in the active UI. Looking, moving or holding an
+  // item still use their own pointer IDs; opening a modal removes this target.
+  ghost21.hidden=!canMark21||expanded;
+  root.dataset.mark21=ghost21.hidden?'off':'on';
+  if(canMark21){
+   ghost21.style.setProperty('--tw21-rows',String(mode===2?Math.ceil(a.length/2):1));
+   if(!expanded)b=b.filter(v=>v[0]!=='X');
+   else b=b.map(v=>v[0]==='X'?spec('X','Mark ghost','Tanda hantu'):v);
+   const title=mode===3?tr('Warn partner at this camera','Beri amaran di lokasi kamera'):
+     mode===7||mode===11?tr('Warn partner at your location','Beri amaran di lokasi anda'):
+     tr('Mark ghost in your sights, or warn partner at your location','Tanda hantu dalam bidikan atau beri amaran di lokasi anda');
+   ghost21.textContent=tr('Mark ghost','Tanda hantu');ghost21.setAttribute('aria-label',title);ghost21.title=title;
+  }
+  root.dataset.menu=expanded?'open':'closed';populate(dock,a);populate(tray,b);
   dock.setAttribute('aria-label',tr('Shift controls','Kawalan syif'));tray.setAttribute('aria-label',tr('Additional controls','Kawalan tambahan'));
   tray.hidden=!expanded||!b.length;more.hidden=!b.length;more.textContent=expanded?tr('Close ×','Tutup ×'):tr('Tools','Alat');
   more.setAttribute('aria-expanded',String(expanded));more.setAttribute('aria-label',expanded?tr('Close tools','Tutup alat'):tr('More controls','Kawalan lain'));
+  root.dataset.notes=(mode===2 && (flags&64))?'open':'closed';
+  dock.setAttribute('role',mode===6?'dialog':'group');
+  if(mode===6){dock.dataset.title=tr('Shift paused','Syif dijeda');dock.setAttribute('aria-label',tr('Paused · settings','Jeda · tetapan'));dock.setAttribute('aria-modal','true');}else{dock.removeAttribute('aria-modal');delete dock.dataset.title;}
+  w.TwinWingsQuality22.game(mode===6?dock:null,playing,lang!=='ms');
   let travel=mode===2 && !(flags&64);stick.hidden=look.hidden=!travel;tag.hidden=!travel;
-  tag.textContent=tr('DRAG TO LOOK','LERET UNTUK LIHAT');mark();
+  tag.textContent=tr('TAP AN ITEM · DRAG TO LOOK','KETIK BARANG · LERET UNTUK LIHAT');mark();
  }
  function start(e){
   if(!visible||e.button>0||ptrs.has(e.pointerId))return;

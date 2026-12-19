@@ -12,9 +12,10 @@ Made by **Risterz** · Galeri Seri, Kuala Lumpur
 [![WebGL 2](https://img.shields.io/badge/Target-WebGL%202%20(Desktop%20%2B%20Mobile)-1b3a4b?style=for-the-badge&logo=webgl&logoColor=white)](Cloudflare/START-HERE.md)
 [![Cloudflare Workers](https://img.shields.io/badge/Relay-Cloudflare%20Workers%20%2B%20DO-f38020?style=for-the-badge&logo=cloudflare&logoColor=white)](Cloudflare/wrangler.jsonc)
 [![Languages](https://img.shields.io/badge/UI-Bahasa%20Malaysia%20%C2%B7%20English-c9a227?style=for-the-badge)](Cloudflare/public/index.html)
-[![Build v20](https://img.shields.io/badge/Room%20Build-v20-7cdde4?style=for-the-badge)](Verification/Twin-Wings-v20.md)
+[![Build v23](https://img.shields.io/badge/Twin%20Wings-v23%20(Wire%2022)-7cdde4?style=for-the-badge)](Verification/Twin-Wings-v23.md)
+[![Live Demo](https://img.shields.io/badge/Play%20Live-workers.dev-2ea44f?style=for-the-badge&logo=cloudflare&logoColor=white)](https://last-shutter-twin-wings.harisharraz02.workers.dev)
 
-[Play Locally](#play-locally) · [Screenshots](#inside-galeri-seri) · [How the Shift Works](#how-the-shift-works) · [Controls](#controls) · [Architecture](#architecture) · [Deploy Live](#deploy-to-cloudflare-workers) · [Tests](#verification)
+[Play Live](https://last-shutter-twin-wings.harisharraz02.workers.dev) · [Play Locally](#play-locally) · [Screenshots](#inside-galeri-seri) · [How the Shift Works](#how-the-shift-works) · [Controls](#controls) · [Architecture](#architecture) · [Deploy Live](#deploy-to-cloudflare-workers) · [Tests](#verification)
 
 </div>
 
@@ -90,7 +91,7 @@ Every co-op match rolls a fresh seed for fuse cabinets, contact order, gauge seq
    - **B1 Loading Bay:** Wind the crank for 20 cumulative seconds while your partner braces the B1 stairwell for up to 8 seconds (`E`).
    - **Car Park B2 (v18):** Take the freight panel beside the B1 return lift after clearing the main shift. One guard dispatches the lane sequence over CCTV while the partner confirms at the B2 call posts before crossing the open ramp together.
 
-> **Optional Side Mysteries & v15 Ambient Scares:** Press `I` to open the field notebook or investigate optional cases: **Missing Guard** (Security archive), **Last Screening** (CSG's dented film reel), **After Hours** (south entrance brass shift roster remix), and the **Unclaimed Bag** mystery. Service Lift 04 steel reflections, CCTV-only Shopper premonitions, and side-bay locker rattles fire once per shift without stealing camera control. Sound (`V`) and reduced motion (`H`) toggle independently.
+> **Optional Side Mysteries & Solo Shift (v17–v23):** Press `I` to open the field notebook or investigate optional cases: **Missing Guard** (Security archive), **Last Screening** (CSG's dented film reel), **After Hours** (south entrance brass shift roster remix), and the **Unclaimed Bag** mystery. In **Solo** mode, answer the emergency intercom near Lift 04 for **Last Call** (inspect the clock-out and maintenance slips, then file the case), and toggle **Field notes** on the map (`M`) for optional route hints. Service Lift 04 steel reflections, CCTV-only Shopper premonitions, and side-bay locker rattles fire once per shift without stealing camera control. Sound (`V`) and reduced motion (`H`) toggle independently.
 
 ---
 
@@ -113,7 +114,7 @@ Opening Map (`M`), Records (`J`), or Pause (`P`) in co-op locks only your own mo
 | `[` · `]` | Cycle claim-register descriptions (Unclaimed Bag mystery) |
 | `V` · `H` | Mute audio (`V`), toggle reduced motion and flash comfort (`H`) |
 
-**Mobile touch play (v19/v20):** Landscape recommended. Use the left thumb stick to walk, right-side swipe to look, **Light / Suluh** for the flashlight, **Use / Guna** (hold) for machinery, and **Tools / Alat** for map, casebook, and CCTV. Mobile defaults to Low graphics with dynamic 3D render scaling.
+**Mobile & tablet touch play (v19–v22):** Landscape recommended. Use the left thumb stick (anchored on tablets) to walk, swipe right to look, and tap nearby visible objects to use or inspect them (hold for continuous mechanisms). Tap **Mark Ghost** while aiming at the Shopper for a fixed marker or to warn your partner at your location, and open **Tools / Alat** for map, casebook, and CCTV. Choose **Smooth / Balanced / Detail** (`Lancar / Seimbang / Terperinci`) in the lobby or Pause settings without restarting.
 
 Running on integrated graphics or two windows on one PC? Append `?quality=low` to the lobby URL (or `&quality=low` to an invite link) before loading.
 
@@ -148,7 +149,7 @@ Loopback links work only on the same computer. To play across two networks, depl
 
 ## Architecture
 
-Unity WebGL exports (`WebGL.data.gz` is 61.73 MB) exceed Cloudflare Workers' 25 MiB per-asset limit. `Cloudflare/server/pack.js` slices precompressed Unity payloads into verified `<= 8 MiB` chunks under `public/__packs/` with a SHA-256 manifest (`server/packs.json`), and `server/worker.js` streams them back at Unity's original URLs with `encodeBody: 'manual'` and `ETag` `304` revalidation.
+Unity WebGL exports (`WebGL.data.gz` is 62.86 MB) exceed Cloudflare Workers' 25 MiB per-asset limit. `Cloudflare/server/pack.js` slices precompressed Unity payloads into verified `<= 8 MiB` chunks under `public/__packs/` with a SHA-256 manifest (`server/packs.json`), and `server/worker.js` streams them back at Unity's original URLs with `encodeBody: 'manual'` and `ETag` `304` revalidation.
 
 ```mermaid
 flowchart LR
@@ -156,7 +157,7 @@ flowchart LR
     G["Guest Browser · Guard 02 (Unity WebGL 2, Actions)"]
     W["Cloudflare Worker (server/worker.js + Static Assets)"]
     P["public/__packs/*.bin (8 MiB chunks + packs.json)"]
-    DO["GuardPosts Durable Object (server/relay.js · Build 20)"]
+    DO["GuardPosts Durable Object (server/relay.js · Build 22)"]
 
     H -- "HTTPS GET /Build/WebGL.*.gz" --> W
     G -- "HTTPS GET /Build/WebGL.*.gz" --> W
@@ -167,7 +168,7 @@ flowchart LR
 
 - **Host-Authoritative Simulation:** Guard 01 runs `PursuitGrid` A*, line-of-sight checks, Shopper state (`G`), and authoritative quest snapshots (`E`). Guard 02 sends pose (`P`) and bounded action requests (`A`).
 - **Local CCTV Rendering:** No video or audio streams cross the relay. Both browsers render local 512x288 CCTV RenderTextures from replicated guard and Shopper transforms.
-- **Strict Wire Guard (`ROOM_BUILD = 20`):** `CoopNetClient.cs`, `public/lobby.js`, and `server/relay.js` reject mismatched cached tabs with `BUILD_MISMATCH` before assigning a seat.
+- **Strict Wire Guard (`ROOM_BUILD = 22`):** `CoopNetClient.cs`, `public/lobby.js`, and `server/relay.js` reject mismatched cached tabs with `BUILD_MISMATCH` before assigning a seat.
 - **30-Second Reconnect Hold:** Each running shift issues private 128-bit in-memory seat tickets (never logged or placed in URLs). Short network drops pause the shift and rescue timer and resync both tabs before unfreezing.
 - **Private Playtest Scope:** One Durable Object holds up to 12 rooms (24 concurrent players) in memory with no database. Redeploys clear active rooms.
 
@@ -214,7 +215,7 @@ Last Shutter Multiplayer/
 │   ├── server/             # worker.js (Durable Object + chunk streamer), relay.js, server.js, pack.js, tests
 │   └── wrangler.jsonc      # Worker bindings (ASSETS + SQLite Durable Object GuardPosts)
 ├── Tests/                  # Browser adapter tests (*.mjs) and standalone .NET 8 reducer proof (TwinWings/)
-├── Verification/           # Release records, v7-v20 changelogs, and original SHA-256 inventory
+├── Verification/           # Release records, v7-v23 changelogs, and original SHA-256 inventory
 └── docs/media/             # Curated gameplay screenshots
 ```
 
@@ -256,6 +257,9 @@ dotnet run --project Tests/TwinWings/TwinWingsProof.csproj --configuration Relea
 - [Player guide, controls, and shift walkthrough (BM + EN)](Cloudflare/START-HERE.md)
 - [Phone play on trusted home Wi-Fi](Cloudflare/PHONE-WIFI.md)
 - [Cloudflare Worker, WebSocket protocol, and repacking guide](Cloudflare/ROOMS.md)
+- [v23 Solo Last Call and Field notes record](Verification/Twin-Wings-v23.md)
+- [v22 mobile graphics quality record](Verification/Twin-Wings-v22.md)
+- [v21 touch controls and mark-ghost record](Verification/Twin-Wings-v21.md)
 - [v20 mobile smoothness release record](Verification/Twin-Wings-v20.md)
 - [v18 After Hours and Car Park B2 record](Verification/Twin-Wings-v18.md)
 - [v16 fictional tenant rebrand record](Verification/Twin-Wings-v16.md)

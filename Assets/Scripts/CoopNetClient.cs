@@ -56,7 +56,7 @@ namespace LastShutter
             public Profile host = null, guest = null;
         }
         // Bump together with public/lobby.js and server/relay.js on incompatible updates.
-        const int RoomBuild = 20;
+        const int RoomBuild = 22;
         const string ReloadShift = "Game versions don’t match. Reload both tabs and create a new shift.";
         [Serializable] sealed class CheckIn
         {

@@ -7,11 +7,17 @@ using LastShutter;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public static class BuildTwinWings
 {
-    const string Scene = "Assets/Scenes/Pharmacy.unity";
+    internal const string Scene = "Assets/Scenes/Pharmacy.unity";
+    const string SceneGuid = "8f53ac1b27ac540e7345ded14718e4f0";
+    const string BootstrapPath = "Assets/Scripts/SliceDemo.cs";
+    const string BootstrapGuid = "678bbf0d0943fa8eacb5e2f214459b14";
+    const long MonoScriptFileId = 11500000;
     const string Target = "Builds/WebGL";
     const string Packets = "Assets/Resources/" + PacketIO.Prefix;
     static readonly string[] Inputs = {
@@ -22,6 +28,71 @@ public static class BuildTwinWings
 
     static bool QA => Array.Exists(Environment.GetCommandLineArgs(), s =>
         String.Equals(s, "-twinQA", StringComparison.OrdinalIgnoreCase));
+
+    // RC1 player boot exposed a startup failure not caught by
+    // the editor's successful build report. Validate the imported asset and the
+    // actual enabled component that starts the game, not just their YAML bytes.
+    static void VerifyBootstrapImport()
+    {
+        const ImportAssetOptions refresh = ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport;
+        AssetDatabase.ImportAsset(BootstrapPath, refresh);
+        AssetDatabase.ImportAsset(Scene, refresh);
+        var script = AssetDatabase.LoadAssetAtPath<MonoScript>(BootstrapPath);
+        if (!script || script.GetClass() != typeof(SliceDemo) ||
+            AssetDatabase.GetAssetPath(script) != BootstrapPath ||
+            AssetDatabase.AssetPathToGUID(BootstrapPath) != BootstrapGuid ||
+            AssetDatabase.GUIDToAssetPath(BootstrapGuid) != BootstrapPath ||
+            !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(script, out string guid, out long localId) ||
+            guid != BootstrapGuid || localId != MonoScriptFileId ||
+            AssetDatabase.AssetPathToGUID(Scene) != SceneGuid ||
+            AssetDatabase.GUIDToAssetPath(SceneGuid) != Scene)
+            throw new BuildFailedException("Pharmacy scene has an invalid or unresolved SliceDemo MonoScript reference.");
+
+        var scene = SceneManager.GetSceneByPath(Scene);
+        bool openedForVerification = !scene.IsValid() || !scene.isLoaded;
+        if (openedForVerification) scene = EditorSceneManager.OpenScene(Scene, OpenSceneMode.Additive);
+        try
+        {
+            if (scene.isDirty)
+                throw new BuildFailedException("Save Pharmacy scene changes before verifying the player entry point.");
+            VerifyBootstrapScene(scene);
+            Debug.Log("TW22_BOOTSTRAP_PREFLIGHT_OK script=LastShutter.SliceDemo guid=" + BootstrapGuid +
+                " localId=" + MonoScriptFileId + " root=1 missing=0");
+        }
+        finally
+        {
+            if (openedForVerification && !EditorSceneManager.CloseScene(scene, true))
+                throw new BuildFailedException("Unable to close the temporarily opened Pharmacy scene.");
+        }
+    }
+
+    internal static void VerifyBootstrapScene(UnityEngine.SceneManagement.Scene scene)
+    {
+        if (!scene.IsValid() || !scene.isLoaded || scene.path != Scene)
+            throw new BuildFailedException("Unable to verify player entry point for " + scene.path);
+        GameObject[] roots = scene.GetRootGameObjects();
+        int bootstrapCount = 0;
+        foreach (var root in roots)
+        {
+            foreach (var child in root.GetComponentsInChildren<Transform>(true))
+            {
+                var obj = child.gameObject;
+                if (GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(obj) != 0 ||
+                    Array.Exists(obj.GetComponents<Component>(), component => !component))
+                    throw new BuildFailedException("Component missing from Pharmacy scene object: " + obj.name);
+                var instances = obj.GetComponents<SliceDemo>();
+                if (instances.Length == 0) continue;
+                bootstrapCount += instances.Length;
+                var bootstrap = obj.GetComponent<SliceDemo>();
+                if (obj != root || obj.name != "Last Shutter - Pharmacy" || !obj.activeInHierarchy ||
+                    !bootstrap || !bootstrap.enabled ||
+                    AssetDatabase.GetAssetPath(MonoScript.FromMonoBehaviour(bootstrap)) != BootstrapPath)
+                    throw new BuildFailedException("Pharmacy scene bootstrap must be a valid enabled SliceDemo on its active root.");
+            }
+        }
+        if (bootstrapCount != 1)
+            throw new BuildFailedException("Expected exactly one Pharmacy scene bootstrap; found " + bootstrapCount);
+    }
 
     // Verify imported size, plus the written artwork bytes, before native WebGL packaging.
     static void VerifyTenants()
@@ -96,6 +167,20 @@ public static class BuildTwinWings
     }
 
     [MenuItem("Last Shutter/Build WebGL Prototype")]
+    static void ValidateLastCall23()
+    {
+        var station=Resources.Load<TextAsset>("TwinWings23/GS-Intercom23");
+        if(!station || station.bytes.Length!=582812) throw new BuildFailedException("Last Call intercom packet not imported intact");
+        foreach(var name in new[]{"BrokenLine","RecoveredLine","Ring"}) {
+            var clip=Resources.Load<AudioClip>("LastCall23/"+name);
+            if(!clip || clip.channels!=1 || clip.length<.25f) throw new BuildFailedException("Invalid Last Call clip "+name);
+        }
+        foreach(var name in new[]{"ClockRoll","RelayTest"}) {
+            var t=Resources.Load<Texture2D>("LastCall23/"+name);
+            if(!t || t.width<128 || t.height<64) throw new BuildFailedException("Invalid Last Call document "+name);
+        }
+        Debug.Log("TW23_LAST_CALL_IMPORT_OK station=1 slips=2 clips=3");
+    }
     public static void Build()
     {
         if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.WebGL, BuildTarget.WebGL))
@@ -103,6 +188,7 @@ public static class BuildTwinWings
         if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.WebGL)
             throw new BuildFailedException("Switch to Web in Build Profiles or use -buildTarget WebGL.");
         if (!File.Exists(Scene)) throw new BuildFailedException("Missing " + Scene);
+        VerifyBootstrapImport();
         if (QA) LastShutter.GhostPursuit.VerifyTwinPursuit();
         LastShutter.SeleraWashSet.VerifyForBuild();
         LastShutter.TwinFittingsImport.Verify();
@@ -114,7 +200,7 @@ public static class BuildTwinWings
                 throw new BuildFailedException("Missing input " + name);
 
         VerifyTenants();
-        VerifyNightCases(); Validate18();
+        VerifyNightCases(); Validate18(); ValidateLastCall23();
         bool background = PlayerSettings.runInBackground;
         var format = PlayerSettings.WebGL.compressionFormat;
         bool fallback = PlayerSettings.WebGL.decompressionFallback;
@@ -142,7 +228,7 @@ public static class BuildTwinWings
             Debug.Log($"TWINS_PACKETS_OK count={Inputs.Length} bytes={size} QA={QA}");
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = new[] { Scene }, locationPathName = Target, target = BuildTarget.WebGL,
-                options = BuildOptions.None,
+                options = BuildOptions.CleanBuildCache,
                 extraScriptingDefines = QA ? new[] { "TWINS_QA" } : Array.Empty<string>()
             });
             if (report == null || report.summary.result != BuildResult.Succeeded)
@@ -173,5 +259,20 @@ public static class BuildTwinWings
                 Debug.LogWarning("Could not remove temporary imports: " + generated);
             AssetDatabase.SaveAssets();
         }
+    }
+}
+
+// Check again on the build pipeline's actual scene instance before it is
+// serialized into player data. The editor preflight alone cannot cover this.
+public sealed class TwinWingsBootstrapBuildCheck22 : IProcessSceneWithReport
+{
+    public int callbackOrder => int.MaxValue;
+
+    public void OnProcessScene(Scene scene, BuildReport report)
+    {
+        if (report == null || report.summary.platform != BuildTarget.WebGL || scene.path != BuildTwinWings.Scene)
+            return;
+        BuildTwinWings.VerifyBootstrapScene(scene);
+        Debug.Log("TW22_BOOTSTRAP_PLAYER_SCENE_OK root=1 missing=0");
     }
 }

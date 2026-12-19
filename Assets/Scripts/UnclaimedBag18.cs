@@ -95,12 +95,12 @@ namespace LastShutter {
    if(bagArt.props[0].activeSelf!=(B18S.bag18Outcome==0))bagArt.props[0].SetActive(B18S.bag18Outcome==0);
    if(bagArt.phone)bagArt.phone.mute=muted;
    if(!Optional17Usable){bagReading=-1;if(bagArt.phone&&bagArt.phone.isPlaying)bagArt.phone.Stop();return;}
-   int id=Bag18Target();if(id>=123&&id<=126){
+   int id=TwOptional21?twHit21.id:Bag18Target();if(id>=123&&id<=126){
     if(MobileInput19.Down(KeyCode.LeftBracket))bagChoice=(bagChoice+3)%4;
     if(MobileInput19.Down(KeyCode.RightBracket))bagChoice=(bagChoice+1)%4;
     id=123+bagChoice;
    }
-   if(!MobileInput19.Down(KeyCode.I)||id<0)return;
+   if((!MobileInput19.Down(KeyCode.I)&&!TwOptional21)||id<120||id>127)return;
    if(id<=122) {
     int k=id-120;bagReading=k;bagPageUntil=Time.unscaledTime+(k==2?11f:6.5f);
     if(k==2){int s=(BagTrail18.Codes(Bag18Seed)>>2)&1;bagArt.phone.Stop();if(!muted&&bagArt.calls[s])bagArt.phone.PlayOneShot(bagArt.calls[s]);}

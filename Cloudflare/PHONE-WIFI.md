@@ -1,3 +1,15 @@
+## Mobile graphics (v22) · Grafik mudah alih (v22)
+
+In the mobile lobby or pause settings, choose Smooth for lower 3D rendering cost, Balanced for the previous automatic behavior, or Detail for a sharper world image. Changes apply without restarting. The choice is remembered in this browser. The game can lower the world resolution under pressure; interface text and CCTV feeds keep their own resolution. Desktop controls and desktop graphics settings are unchanged.
+
+Di lobi atau tetapan jeda pada telefon atau tablet, pilih Lancar untuk mengurangkan beban paparan 3D, Seimbang untuk pelarasan automatik seperti sebelum ini, atau Terperinci untuk paparan dunia yang lebih tajam. Pilihan berkuat kuasa tanpa memulakan semula permainan dan disimpan dalam pelayar ini. Resolusi dunia boleh dikurangkan jika beban tinggi tanpa mengurangkan resolusi teks atau paparan CCTV.
+
+## Touch controls (v21) · Kawalan sentuh (v21)
+
+Tap a nearby visible item to use or inspect it. Swipe to look; hold a mechanism when it needs continuous input. The tablet movement stick is on the left. Hide or show the objective at the top, and tap Resume on the pause screen. In co-op, use Mark Ghost to send your partner a warning; it is not a live tracker.
+
+Ketik barang yang dekat dan kelihatan untuk guna atau periksa. Leret untuk memandang; tekan dan tahan mekanisme jika diperlukan. Kayu bedik tablet terletak di kiri. Sorok atau tunjuk objektif di atas, dan ketik Sambung pada menu jeda. Dalam ko-op, gunakan Tanda Hantu untuk memberi amaran kepada rakan. Ia bukan penjejak langsung.
+
 # Play on a phone (same home Wi-Fi)
 
 1. Finish any current desktop session and close its launcher. On the PC double-click **Play Twin Wings on Wi-Fi.cmd**, not the normal desktop launcher. Node.js 22.19 or later must already be on the PC.

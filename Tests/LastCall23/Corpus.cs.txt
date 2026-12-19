@@ -1,0 +1,40 @@
+using System;
+using LastShutter;
+internal static class Program
+{
+    static int assertions;
+    static void Check(bool truth,string msg) { if(!truth)throw new Exception(msg); assertions++; }
+    static int Main() {
+        const int length=7,alphabet=5;
+        int count=(int)Math.Pow(alphabet,length);
+        for(int word=0;word<count;word++){
+            var f=new LastCallFile23();int mask=0,n=word,awards=0,rings=0;bool a=false,done=false;
+            for(int j=0;j<length;j++){
+                int k=n%alphabet-1;n/=alphabet; // -1,0,1,2,3
+                bool oldA=a,oldDone=done;int oldMask=mask;
+                var result=f.Inspect(k);
+                if(k==0){if(a&&mask==3)done=true;a=true;}
+                if(a&&(k==1||k==2))mask|=1<<(k-1);
+                if(result==LastCallFile23.Result.Caller)rings++;
+                if(result==LastCallFile23.Result.Filed)awards++;
+                Check(f.Answered==a&&f.Marks==mask&&f.Closed==done,"State differs from independent incident rule.");
+                Check(rings==(a?1:0)&&awards==(done?1:0),"Duplicate alarm or incident filing.");
+                if(k<0||k>2)Check(result==LastCallFile23.Result.None,"Unknown input");
+                else if(k>0&&!a)Check(result==LastCallFile23.Result.Unassigned,"Early records pre-filled file");
+                else if(k==0&&oldDone)Check(result==LastCallFile23.Result.ReplayFile,"Closed phone is not replayable");
+                else if(k==0&&oldA&&oldMask==0)Check(result==LastCallFile23.Result.RepeatCaller,"No clue replay");
+                else if(k==0&&oldA&&(oldMask==1||oldMask==2))Check(result==LastCallFile23.Result.NeedOther,"Single clue unexpectedly files");
+            }
+            // From literally every reachable prefix there is still a player-input-only path to closure.
+            f.Inspect(0);f.Inspect(1);f.Inspect(2);f.Inspect(0);
+            Check(f.Closed,"Reachable softlock");
+            Check(f.Inspect(0)==LastCallFile23.Result.ReplayFile,"Full tape no longer replayable");
+        }
+        var a0=new LastCallFile23();var b0=new LastCallFile23();
+        foreach(int id in new[]{0,2,1,0})a0.Inspect(id);
+        Check(a0.Closed&&!b0.Answered&&b0.Marks==0&&!b0.Closed,"Progress leaks across runs/directors");
+        Console.WriteLine("PASS / "+count+" seven-action traces; "+assertions+" assertions; both clue orders, early/repeated/unknown interactions, file-once, replay, run isolation and softlock recovery.");
+        return 0;
+    }
+}
+

@@ -120,13 +120,13 @@ namespace LastShutter
             if (guard17Badge) guard17Badge.SetActive(q.guardCase<4);
             if (guard17Slip) guard17Slip.SetActive(q.guardCase<2);
             if (!Guard17Able(Guard17Actor)) {guard17Clip=-1;return;}
-            int target=Guard17Target();
-            if (target==70 && MobileInput19.Down(KeyCode.I))
+            int target=TwOptional21?twHit21.id:Guard17Target();
+            if (target==70 && (TwOptional21 || MobileInput19.Down(KeyCode.I)))
             {
                 guard17Clip=q.guardCase<2?0:q.guardCase<4?1:2;
                 guard17Age=0f;
             }
-            else if (target>=71 && target<=73 && MobileInput19.Down(KeyCode.I))
+            else if (target>=71 && target<=73 && (TwOptional21 || MobileInput19.Down(KeyCode.I)))
             {
                 if(q.guardCase==1 && (!IsCoop||guard+1!=q.guardReader) && target!=GuardCase17.CorrectPocket(Guard17Seed))
                     Notify(L10n.T("Only till receipts. Check the pocket letter in Tape A.","Resit kedai sahaja. Semak huruf poket dalam Pita A."),3f);
@@ -146,16 +146,17 @@ namespace LastShutter
         {
             guard17Installed=true;
             var evidence=new GameObject("Case 04 / missing guard");evidence.transform.SetParent(transform,false);
-            TwinQuestArt.Spawn("tape",evidence.transform,Guard17Anchor(70),Quaternion.identity);
+            TwCache21(70,TwinQuestArt.Spawn("tape",evidence.transform,Guard17Anchor(70),Quaternion.identity));
             for(int n=0;n<3;++n){
                 int id=71+n;var p=Guard17Anchor(id);var pack=TwinQuestArt.Spawn("evidence",evidence.transform,p,Quaternion.Euler(0,0,-90));
+                TwCache21(id,pack);
                 if(id==GuardCase17.CorrectPocket(Guard17Seed))guard17Slip=pack;
                 var g=new GameObject("Pocket "+Guard17Letter(id));g.transform.SetParent(evidence.transform,false);g.transform.localPosition=p+new Vector3(.026f,.19f,0);
                 // Unity TextMesh front is -Z; stock shop sign reads facing +X.
                 g.transform.localRotation=Quaternion.Euler(0,-90,0);
                 var t=g.AddComponent<TextMesh>();t.text=Guard17Letter(id);t.anchor=TextAnchor.MiddleCenter;t.alignment=TextAlignment.Center;t.characterSize=.052f;t.fontSize=56;t.color=new Color32(255,233,182,255);
             }
-            guard17Badge=TwinQuestArt.Spawn("badge",evidence.transform,Guard17Anchor(74),Quaternion.Euler(90,0,0));
+            guard17Badge=TwinQuestArt.Spawn("badge",evidence.transform,Guard17Anchor(74),Quaternion.Euler(90,0,0));TwCache21(74,guard17Badge);
         }
 
         // Independent from the live CCTV renderer: works when the relay cuts its
@@ -171,6 +172,7 @@ namespace LastShutter
                 bool mobile19=MobileViewport19.Active;float scaled=mobile19?Mathf.Min(Screen.width/760f,Screen.height/472f):Mathf.Min(Screen.width/1050f,Screen.height/680f);
                 float w=460*scaled,h=193*scaled,x=mobile19?(Screen.width-w)*.5f:16*scaled,y=mobile19?Screen.height*.20f:88*scaled;
                 GUI.matrix=Matrix4x4.TRS(new Vector3(x,y,0),Quaternion.identity,Vector3.one*scaled);
+                WorldHudMask21.Paint(new Rect(0,0,460,193));
                 GUI.color=new Color(.035f,.064f,.068f,.96f);GUI.DrawTexture(new Rect(0,0,460,193),Texture2D.whiteTexture);
                 GUI.color=new Color(.57f,.82f,.73f,1f);GUI.DrawTexture(new Rect(0,0,460,2),Texture2D.whiteTexture);GUI.color=Color.white;
                 if(guard17Caption==null){

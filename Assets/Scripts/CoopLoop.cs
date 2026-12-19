@@ -101,7 +101,9 @@ namespace LastShutter
                 if (map || esc || click) SetMap(false);
                 return;
             }
-            if (MobileInput19.Down(KeyCode.X)) CallWarning(4);
+            // Physical X remains the original location warning, even on a tablet
+            // with a keyboard. The phone's Mark ghost requests a host-verified sighting.
+            if (MobileInput19.Down(KeyCode.X)) CallWarning(Input.GetKeyDown(KeyCode.X) ? 4 : MobileGhost21);
             else if (MobileInput19.Down(KeyCode.B)) CallWarning(5);
             if (cctv.Viewing)
             {
@@ -139,12 +141,13 @@ namespace LastShutter
             if (MobileInput19.Down(KeyCode.F) && !player.Hidden) effects.Torch(flash.enabled);
             if (MobileInput19.Down(KeyCode.T)) CoopLure();
             if (!player.Hidden && (MobileInput19.Down(KeyCode.G)||Input.GetMouseButtonDown(2))) CoopPing();
-            grip=MobileInput19.Held(KeyCode.E);
+            grip=MobileInput19.Held(KeyCode.E) || (twHold21 && twHit21.kind==2 && HoldId21(twHit21.id));
             CoopQaHold(ref grip);
-            if (use)
+            if (use || (twTap21 && twHit21.kind==2))
             {
-                int id=CoopNearby();
-                if (id>=0) CoopUse(id);
+                int id=twTap21 && twHit21.kind==2 ? twHit21.id : CoopNearby();
+                if (twTap21 && twHit21.kind==2 && id==(int)CoopId.Breaker && twHit21.sub>0) CoopDigit(twHit21.sub);
+                else if (id>=0) CoopUse(id);
                 else if (Reach(guard,CoopId.Gate)) Notify(!duo.card?L10n.T("Security keycard required.", "Kad akses diperlukan."):!duo.ExitReady?SealMission():
                     duo.owner==guard && duo.arm>=12f?L10n.T("Your partner must raise the South shutter.", "Rakan perlu buka pintu gulung selatan."):L10n.T("Hold the loud Security override for 6s.", "Di Bilik Kawalan, tahan suis kecemasan 6s. Bunyinya kuat."));
                 else if (Reach(guard,CoopId.Lift)) Notify(L10n.T("Take the L2 Dispatch pass first.", "Ambil pas di Dispatch, Aras 2 dahulu."));
@@ -163,7 +166,7 @@ namespace LastShutter
         {
             bool active=i==guard ? grip && !paused && !mapOpen && !cctv.Viewing :
                 Present && Partner.Age<.26f && (PeerFlag&60)==32;
-            return active && duo.Available(i,id) && Reach(i,id);
+            return active && (i!=guard || !twHold21 || twHit21.kind!=2 || MobileInput19.Held(KeyCode.E) || twHit21.id==(int)id) && duo.Available(i,id) && Reach(i,id);
         }
         int Operator(CoopId id) => Holds(0,id)?0:Holds(1,id)?1:-1;
         static bool SouthZone(Vector3 p) => Mathf.Abs(p.y)<.35f && Mathf.Abs(p.x)<1.2f && p.z<=-11.8f && p.z>=-12.48f;

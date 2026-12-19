@@ -34,9 +34,72 @@
 #tw-touch .tw-tools button{min-height:42px;max-width:106px;}
 #tw-touch .tw-touch-tip{position:absolute;right:calc(var(--tw-right) + 2px);bottom:calc(var(--tw-bottom) + var(--tw-keyh)*2 + 12px);
  font:600 9px/1.1 system-ui,sans-serif;letter-spacing:.08em;opacity:.75;pointer-events:none;text-shadow:0 1px 3px #000;}
+/* Keep the paired warning above the thumb controls, away from the objective,
+   Tools, stick and centre crosshair. Only interactive when actually visible. */
+#tw-touch #tw21-ghost{position:absolute;right:var(--tw-right);bottom:calc(var(--tw-bottom) + var(--tw-keyh)*var(--tw21-rows,2) + 5px*var(--tw21-rows,2) + 5px);min-height:44px;min-width:74px;padding:4px 9px;border-color:#e8b28a;background:#442c24ed;color:#fff4e5;}
+#tw-touch #tw21-ghost.tw-pressed{background:#fcc197;color:#27170c;}
+#tw-touch:not([data-mode="play"]) #tw21-ghost{bottom:calc(var(--tw-bottom) + var(--tw-keyh) + 9px);}
+#tw-touch[data-mark21="on"] .tw-touch-tip{display:none;}
 #tw-touch:not([data-mode="play"]) .tw-dock{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(49px,auto);max-width:calc(100% - var(--tw-left) - var(--tw-right));}
 #tw-touch:not([data-mode="play"]) .tw-action{max-width:115px;min-width:56px;}
 @media(orientation:portrait){#tw-touch{--tw-keyw:clamp(57px,16vw,80px);--tw-keyh:clamp(44px,11.5vw,54px);}
 #tw-touch .tw-stick{width:clamp(92px,27vw,128px);height:clamp(92px,27vw,128px);}
 #tw-touch .tw-tools{max-width:80vw;}}
 @media(max-height:345px) and (orientation:landscape){#tw-touch{--tw-keyh:38px;}#tw-touch .tw-tools{grid-template-columns:repeat(4,minmax(46px,auto));}#tw-touch .tw-tools button{min-height:36px;}}
+/* V21 touch-only HUD. Use viewport coordinates (not the virtual Unity canvas)
+   for joystick and menu reach; never centre a tablet stick in the play region. */
+#tw-touch .tw-nub{margin:0}
+@media(min-width:650px) and (min-height:540px){
+ #tw-touch .tw-stick{left:max(8px,env(safe-area-inset-left,0px));right:auto;bottom:max(18px,env(safe-area-inset-bottom,0px));width:112px;height:112px;transform:none}
+}
+#tw-touch .tw-stick::after{content:'';position:absolute;left:20%;right:20%;bottom:-5px;height:2px;border-radius:2px;pointer-events:none;
+ background:linear-gradient(to right,#b9b68f 0 var(--tw21-stamina,100%),#363a35 var(--tw21-stamina,100%) 100%)}
+#tw21-objective{position:absolute;z-index:1;left:var(--tw-left);top:var(--tw-top);display:flex;gap:3px;align-items:flex-start;
+ max-width:min(330px,calc(100% - var(--tw-left) - var(--tw-right) - 93px));pointer-events:none}
+#tw-touch:not([data-mode="play"]):not([data-mode="trapped"]) #tw21-objective,
+#tw-touch[data-notes="open"] #tw21-objective,#tw-touch[data-menu="open"] #tw21-objective{display:none}
+#tw21-objective-body{min-width:0;max-width:clamp(126px,36vw,236px);align-self:center;overflow:hidden;padding:2px 6px;
+ background:#101819da;border:1px solid #87928168;border-left:2px solid #cbb67a;border-radius:3px}
+#tw21-objective-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+ color:#f1f0df;font:600 12px/1.15 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+#tw21-objective-meta{display:block;font:500 10px/1.08 system-ui,sans-serif;color:#b4c4b9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tw-touch #tw21-objective-toggle{position:relative;pointer-events:auto;min-width:44px;min-height:44px;width:auto;padding:2px 5px;align-self:center;background:transparent;border-color:transparent;box-shadow:none;font-size:11px;color:#efedda;isolation:isolate}
+#tw21-objective-toggle::before{content:'';position:absolute;inset:8px 0;border:1px solid #80908a;border-radius:6px;background:#182627df;z-index:-1}
+@media(orientation:portrait){
+ .tw19-mobile body:has(#tw19-rotate:not([hidden])) #tw21-objective{top:calc(var(--tw-top) + 60px)}
+}
+#tw-touch[data-mode="pause"]{display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 40%,#26332ff5,#0c1817fc 77%);
+ padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+#tw-touch[data-mode="pause"] .tw-dock{
+ position:relative;inset:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-columns:auto;grid-auto-flow:row;align-content:start;
+ width:min(100%,360px);max-width:100%;max-height:100%;overflow-y:auto;gap:8px;padding:10px 12px 12px;border:1px solid #899b8770;border-top:2px solid #c9b376;background:#1b2824;border-radius:7px;box-shadow:0 6px 28px #0006;touch-action:pan-y}
+#tw-touch[data-mode="pause"] .tw-dock::before{content:attr(data-title);grid-column:1/-1;display:block;font:700 clamp(18px,4vmin,24px)/1.15 system-ui,sans-serif;color:#f2eddb}
+#tw-touch[data-mode="pause"] .tw-action{min-height:44px;max-width:none;width:100%;touch-action:manipulation}
+#tw-touch[data-mode="pause"] .tw-dock [data-key="Enter"]{grid-column:1/-1;min-height:49px;background:#e1c886;color:#14201c;border:2px solid #f5e3aa;box-shadow:0 2px 5px #0003;font-weight:750;font-size:16px}
+#tw-touch[data-mode="pause"] .tw-dock [data-key="R"],#tw-touch[data-mode="pause"] .tw-dock [data-key="Leave"]{grid-column:1/-1;border-color:#7e8173;background:#24302a}
+.tw19-mobile body:has(#tw-touch[data-mode="pause"]:not([hidden])) #tw19-rotate{display:none}
+
+/* Touch-only graphics selector. The component is never mounted in keyboard mode.
+   Game text, buttons and the resume action do not use the 3D resolution budget. */
+.tw22-quality{box-sizing:border-box;text-align:left;min-width:0;width:100%;grid-column:1/-1;order:3;
+ padding:9px 0 0;border-top:1px solid #75807766;color:#e9ebdf;font:600 13px/1.2 system-ui,-apple-system,sans-serif}
+.tw22-quality-title{margin:0 0 6px;font:700 13px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.01em;color:#e9ebdf}
+.tw22-quality-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0}
+#tw-touch .tw22-quality button,#lobby .tw22-quality button{
+ appearance:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:0;
+ min-width:0;width:100%;min-height:44px;height:auto;max-width:none;margin:0;padding:5px 3px;
+ font:650 13px/1.13 system-ui,-apple-system,sans-serif;letter-spacing:0;text-align:center;white-space:normal;
+ touch-action:manipulation;cursor:pointer;border-radius:6px;border:1px solid #77877aab;
+ background:#17251f;color:#e0e6d9;box-shadow:none}
+#tw-touch .tw22-quality button[aria-checked=true],#lobby .tw22-quality button[aria-checked=true]{
+ color:#fff2c6;background:#3b3626;border:1px solid #dfc47d;box-shadow:inset 0 -3px #dfc47d}
+#tw-touch .tw22-quality button:focus-visible,#lobby .tw22-quality button:focus-visible{outline:2px solid #fff4b9;outline-offset:1px}
+.tw22-quality-note{margin:6px 0 0;color:#c4cdc3;font:400 12px/1.32 system-ui,-apple-system,sans-serif;letter-spacing:0}
+#tw-touch[data-mode="pause"] .tw-dock [data-key="Leave"],#tw-touch[data-mode="pause"] .tw-dock [data-key="R"]{order:5!important}
+@media(max-height:380px) and (orientation:landscape){
+ #tw-touch[data-mode="pause"] .tw-dock{gap:5px;padding:6px 9px 8px}
+ #tw-touch[data-mode="pause"] .tw22-quality{padding-top:4px}
+ #tw-touch[data-mode="pause"] .tw22-quality-title{margin-bottom:3px}
+ #tw-touch[data-mode="pause"] .tw22-quality-note{margin-top:3px}
+}

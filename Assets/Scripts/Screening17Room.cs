@@ -20,6 +20,7 @@ namespace LastShutter
             director=owner;
             projector=TwinQuestArt.Spawn("projector",transform,cart,Quaternion.Euler(0,-90,0));
             canister=TwinQuestArt.Spawn("reel",transform,can,Quaternion.Euler(0,22,0));
+            director.TwCache21(80,canister); director.TwCache21(81,projector);
             // A single capsule-scale cart footprint, not a collider per authored prop part.
             var stool=new GameObject("CSG / cast base footprint"); stool.layer=8;
             stool.transform.SetParent(transform,false); stool.transform.localPosition=cart+new Vector3(0,.51f,0);

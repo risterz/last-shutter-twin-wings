@@ -1,0 +1,11 @@
+# Last Shutter - Twin Wings v21 RC1
+- Phone: Tap a nearby visible object to use or inspect it. Hold for continuous mechanisms; swiping still looks around. The Use button remains under Tools.
+- Tablet: movement joystick is anchored on the left.
+- The compact quest ribbon has Hide/Show. Pause has a large Resume game action with on-screen settings.
+- Co-op: Tap Mark ghost while aiming at a visible ghost to place a fixed marker. Without sight, it warns your teammate at your location. CCTV markers use the selected feed.
+- Exact verified shipping site SHA-256: 5615aa1ec741bf7bd7d6a566006dc11e5d2a1842c4d1abb2573cd137eb18d7c2
+- Source SHA-256: 6a5e3259079793855232fc9d8f87d00fa7c9800e72a1336ac2639ed9180e1b9d
+- Stock native SHA-256: 9f2f0fbec4982ec199357b6a77c8cd12725bfd3836ae84892033d23d6ec727ab
+- Independent Cloud Chromium/WebKit: 248 shipping checks across 6 sessions including saves, mixed-input reconnect and the Car Park B2 path. 8 server checks. 54 separate controlled QA checks, not included in shipping. Physical phones and home Wi-Fi were not tested.
+- Windows CPU-only Unity 6000.7.0f1: Null Device; no GPU draw. Both launchers, localhost save origin and original solo game kept. No public deployment.
+- Four local test harness edits are intentionally kept exactly. No changes to Windows Wi-Fi, firewall, or router settings.

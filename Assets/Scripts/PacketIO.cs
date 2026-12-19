@@ -36,6 +36,17 @@ namespace LastShutter
         static int lastW, lastH;
         static MobileFramePolicy20 phoneFrames;
         static float applied=-1f; static bool gameActive;
+        static double nextPresetPoll22;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]static extern int TW22_QualityRead();
+#endif
+        static int Requested22(){
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return MobileFramePolicy20.Valid22(TW22_QualityRead());
+#else
+            return 1;
+#endif
+        }
         static UniversalRenderPipelineAsset phonePipeline;
         internal static int PhoneTarget20 => phoneFrames!=null ? phoneFrames.Target : 30;
         internal static void Gameplay20(bool value){if(gameActive!=value){gameActive=value;Focus20();}}
@@ -43,23 +54,40 @@ namespace LastShutter
         static float PhoneScale20(int w,int h,bool cpu){
             // Only scale the 3D scene; IMGUI and the DOM controls stay at v19 dimensions.
             float baseScale=cpu ? Budget(w,h) : .60f;
-            return Mathf.Clamp(baseScale*phoneFrames.Multiplier,.1f,.60f);
+            return phoneFrames.SceneScale22(baseScale);
         }
         static void ResizePhone20(){
             int w=Screen.width,h=Screen.height;
             if(w<1||h<1)return;
+            if(w!=lastW||h!=lastH){lastW=w;lastH=h;phoneFrames.ResetWindow();}
+            if(gameActive && Application.isFocused && Time.timeScale>0f)
+                phoneFrames.Frame(Time.unscaledDeltaTime);
+        }
+        // Called after every camera and HUD has rendered. Touch/JS events only
+        // set a cached choice; no render targets are resized from a DOM event,
+        // during another camera render, or multiple times in the same frame.
+        internal static void EndPhoneFrame22(){
+            if(!MobileViewport19.Active || phoneFrames==null)return;
+            int w=Screen.width,h=Screen.height;if(w<1||h<1)return;
             if(!phonePipeline)phonePipeline=UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             if(!phonePipeline)return;
-            if(w!=lastW||h!=lastH){lastW=w;lastH=h;phoneFrames.ResetWindow();}
-            bool changed=gameActive && Application.isFocused && Time.timeScale>0f && phoneFrames.Frame(Time.unscaledDeltaTime);
-            if(changed) {
-                if(Application.targetFrameRate!=phoneFrames.Target)Application.targetFrameRate=phoneFrames.Target;
+            double now=Time.realtimeSinceStartupAsDouble;bool choice=false;
+            // No localStorage or DOM access on this path. 10 Hz maximum; pause
+            // menus/solo timeScale zero use an unscaled clock too.
+            if(now>=nextPresetPoll22){
+                nextPresetPoll22=now+.10;choice=phoneFrames.SetPreset22(Requested22());
             }
             float scale=PhoneScale20(w,h,software);
+            bool cap=Application.targetFrameRate!=phoneFrames.Target;
             bool scaled=Mathf.Abs(applied-scale)>.0001f;
+            if(cap)Application.targetFrameRate=phoneFrames.Target;
             if(scaled)phonePipeline.renderScale=applied=scale;
-            if(scaled||changed){
-                Debug.Log("TW20_RENDER tier="+phoneFrames.Tier+" target="+phoneFrames.Target+" scale="+scale.ToString("F3",System.Globalization.CultureInfo.InvariantCulture));}
+            if(scaled||cap||choice){
+                string value=scale.ToString("F3",System.Globalization.CultureInfo.InvariantCulture);
+                Debug.Log("TW20_RENDER tier="+phoneFrames.Tier+" target="+phoneFrames.Target+" scale="+value);
+                Debug.Log("TW22_QUALITY preset="+phoneFrames.Preset22+" tier="+phoneFrames.Tier+
+                          " target="+phoneFrames.Target+" scale="+value+" canvas="+w+"x"+h);
+            }
         }
 
         // A larger window must not multiply the CPU raster cost. Only the
@@ -85,7 +113,7 @@ namespace LastShutter
             MobileViewport19.Select();
             Low=MobileViewport19.Active || SelectLow(Application.absoluteURL,SystemInfo.graphicsDeviceName);
             software=Low && SelectLow(null,SystemInfo.graphicsDeviceName);
-            phoneFrames=MobileViewport19.Active?new MobileFramePolicy20(software):null; applied=-1;lastW=lastH=0;phonePipeline=null;gameActive=false;
+            phoneFrames=MobileViewport19.Active?new MobileFramePolicy20(software,Requested22()):null; nextPresetPoll22=0;applied=-1;lastW=lastH=0;phonePipeline=null;gameActive=false;
             Debug.Log("TWINS_VIDEO "+(Low?"low":"high"));
         }
         internal static void MainCamera(Camera camera)

@@ -21,6 +21,7 @@
     html.classList.toggle('tw19-mobile',isMobile);
     html.classList.toggle('tw19-can-touch',(navigator.maxTouchPoints||0)>0||mq('(any-pointer:coarse)')||isMobile);
     if(!card)return;
+    window.TwinWingsQuality22?.lobby(card,isMobile,english);
     const showConfig=html.classList.contains('tw19-can-touch');
     card.hidden=!showConfig;
     mode.disabled=locked;
@@ -30,9 +31,9 @@
     text(mode.options[0],english?'Automatic':'Automatik');
     text(mode.options[1],english?'Touch':'Sentuh');
     text(mode.options[2],english?'Keyboard + mouse':'Papan kekunci + tetikus');
-    text(detail,locked?(english?'Reload the lobby to change the control setup.':'Muat semula lobi untuk menukar tetapan kawalan.'):(isMobile?(english?'Touch enabled · Low graphics':'Sentuhan aktif · Grafik rendah'):(english?'Keyboard controls enabled':'Kawalan papan kekunci aktif')));
+    text(detail,locked?(english?'Reload the lobby to change the control setup.':'Muat semula lobi untuk menukar tetapan kawalan.'):(isMobile?(english?'Touch controls enabled':'Kawalan sentuh aktif'):(english?'Keyboard controls enabled':'Kawalan papan kekunci aktif')));
     text(guide,english?'Phone field guide':'Panduan telefon');
-    text(guideItems,english?'Left thumb: move. Swipe the view: look. Hold Use for cranks and doors. Open Tools for the map, casebook and radio. Play sideways for the widest view.':'Ibu jari kiri: bergerak. Leret paparan: pandang. Tahan Guna untuk engkol dan pintu. Buka Alat untuk peta, buku kes dan radio. Pegang melintang untuk paparan luas.');
+    text(guideItems,english?'Move with your left thumb; swipe to look. Tap a nearby item or hold a mechanism. Use Mark Ghost to warn your teammate. Hide or show your objective at the top. From Pause, tap Resume game.':'Gerakkan kayu ria di kiri dan leret untuk memandang. Ketik barang berdekatan atau tahan mekanisme. Ketik Tanda Hantu untuk memberitahu rakan. Sembunyikan atau papar tugas di atas. Dalam menu Jeda, ketik Sambung permainan.');
     if(footer)text(footer,isMobile?(english?'Touch controls':'Kawalan sentuh'):(english?'Keyboard + mouse':'Papan kekunci + tetikus'));
     if(tip)text(tip,isMobile?(english?'Same Wi-Fi co-op: open the phone link supplied by the host, then enter the room code.':'Ko-op Wi-Fi sama: buka pautan telefon daripada hos, kemudian masukkan kod bilik.'):(english?tip.dataset.en:tip.dataset.tw19Bm));
     text(description,english?'Turn your phone sideways for a wider view.':'Pusing telefon melintang untuk paparan lebih luas.');
@@ -76,4 +77,45 @@
     bindAudio:fn=>{if(typeof fn==='function')wakeAudio=fn;},
     dpr:()=>capDpr(innerWidth,innerHeight,devicePixelRatio),capDpr});
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+
+// DOM ribbon: the engine sends presentation strings only when they change.
+// Hidden preference is local to this browser; hiding never mutates objectives.
+(()=> {
+  'use strict';
+  const d=document, w=window, KEY='LastShutter.ObjectiveHidden21';
+  let off=false,box,text,meta,toggle,detail,task='',zone='',stamina=100;
+  try{off=w.localStorage.getItem(KEY)==='1';}catch(_){}
+  const english=()=>d.documentElement.lang.toLowerCase().startsWith('en');
+  function paint(){
+    const root=d.getElementById('tw-touch');if(!root)return;
+    if(!box){
+      box=d.createElement('section');box.id='tw21-objective';box.hidden=true;
+      detail=d.createElement('div');detail.id='tw21-objective-body';
+      text=d.createElement('span');text.id='tw21-objective-text';
+      meta=d.createElement('small');meta.id='tw21-objective-meta';
+      detail.append(text,meta);
+      toggle=d.createElement('button');toggle.type='button';toggle.id='tw21-objective-toggle';toggle.setAttribute('aria-controls',detail.id);
+      // A real HTML button, not a gameplay press. Native click supports touch
+      // and assistive keyboard input. Keep the rest of the strip transparent to hits.
+      for(const k of ['pointerdown','pointerup','pointercancel'])toggle.addEventListener(k,e=>e.stopPropagation());
+      toggle.addEventListener('click',e=>{e.stopPropagation();off=!off;try{w.localStorage.setItem(KEY,off?'1':'0');}catch(_){}paint();});
+      box.append(detail,toggle);root.append(box);
+      new MutationObserver(paint).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
+    }
+    const en=english(), flip=off?(en?'Show task':'Papar tugas'):(en?'Hide':'Sorok');
+    box.setAttribute('aria-label',en?'Current objective':'Tugas semasa');box.hidden=!task;detail.hidden=off;
+    toggle.textContent=flip;toggle.setAttribute('aria-expanded',String(!off));toggle.setAttribute('aria-label',off?(en?'Show objective':'Papar tugas'):(en?'Hide objective':'Sorok tugas'));
+    if(text.textContent!==task)text.textContent=task;
+    if(meta.textContent!==zone)meta.textContent=zone;
+    detail.title=[task,zone].filter(Boolean).join(' · ');
+    root.style.setProperty('--tw21-stamina',stamina+'%');
+  }
+  // Stamina can change repeatedly during a sprint. Change one custom property
+  // only for stamina-only updates; no layout measurement and no label rerender.
+  w.TW21Objective=Object.freeze({update(t,z,s){
+    t=String(t||'');z=String(z||'');s=Math.min(100,Math.max(0,s|0));
+    if(box&&t===task&&z===zone){if(s!==stamina){stamina=s;box.parentElement.style.setProperty('--tw21-stamina',s+'%');}return;}
+    task=t;zone=z;stamina=s;paint();
+  }});
 })();

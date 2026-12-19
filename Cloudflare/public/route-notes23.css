@@ -1,0 +1,24 @@
+/* Optional map reading page only; never resize the compact objective or touch HUD. */
+#tw-touch:not([data-mode="map"]) #tw23-notes-toggle,
+#tw-touch:not([data-mode="map"]) #tw23-notes-page,
+#tw-touch[data-paired="true"] #tw23-notes-toggle,#tw-touch[data-paired="true"] #tw23-notes-page,
+#tw-touch[data-menu="open"] #tw23-notes-toggle,#tw-touch[data-menu="open"] #tw23-notes-page {display:none!important}
+#tw-touch #tw23-notes-toggle {
+ position:absolute;left:var(--tw-left);bottom:var(--tw-bottom);max-width:46%;min-height:44px;
+ min-width:88px;padding:6px 12px;background:#182a27;color:#eff5e8;border-color:#a9c3b4;
+ font:650 14px/1.15 system-ui,sans-serif;touch-action:manipulation
+}
+#tw-touch[data-route23="open"]{touch-action:pan-y}
+#tw-touch .tw23-notes-page{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;
+ width:min(510px,calc(100% - var(--tw-left) - var(--tw-right)));max-height:calc(100% - 136px);
+ overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px clamp(12px,3vw,20px);
+ border:1px solid #899b8799;border-top:3px solid #8bdbc4;border-radius:5px;background:#0b1718fa;color:#f3f1de;
+ box-shadow:0 8px 24px #0009;text-align:left
+}
+#tw-touch .tw23-notes-page h2{margin:0 0 9px;color:#8bdbc4;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.1em}
+#tw-touch .tw23-notes-page h3{margin:0 0 10px;color:#efbf75;font:700 clamp(18px,4.3vmin,23px)/1.18 system-ui,sans-serif}
+#tw-touch .tw23-notes-page p{margin:0 0 8px;color:#f3f1de;font:500 clamp(15px,3vmin,17px)/1.34 system-ui,sans-serif}
+#tw-touch .tw23-notes-page p:last-child{margin-bottom:0}
+#tw-touch .tw23-notes-page .tw23-notes-trip{color:#f2c580}
+.tw19-mobile body:has(#tw-touch[data-mode="map"][data-route23="open"]:not([hidden])) #tw19-rotate{display:none}

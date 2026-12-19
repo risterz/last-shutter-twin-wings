@@ -8,7 +8,7 @@ export const HEARTBEAT_MS = 15_000;
 export const REJOIN_MS = 30_000;
 // Wire compatibility, not identity or authorization. Neither an old tab nor a
 // partially updated site may enter a room with a different simulation schema.
-export const ROOM_BUILD = 20;
+export const ROOM_BUILD = 22;
 const buildMismatch = client => error(client, 'BUILD_MISMATCH',
   'Game versions don’t match. Reload both tabs and create a new shift.');
 const compatible = msg => msg.build === ROOM_BUILD && msg.lobbyBuild === ROOM_BUILD;

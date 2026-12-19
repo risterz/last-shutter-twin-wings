@@ -23,6 +23,7 @@ namespace LastShutter
         float MobileUnit19 => Mathf.Min(w/640f,h/355f);
         void Card19(float x,float y,float width,float height,string message,float size,Color tint,bool center=false) {
             if(string.IsNullOrEmpty(message)||width<1||height<1)return;
+            WorldHudMask21.Paint(new Rect(x,y,width,height));
             if(mobileStyle19==null)mobileStyle19=new GUIStyle(GUI.skin.label){wordWrap=true,richText=false,clipping=TextClipping.Clip,padding=new RectOffset(0,0,0,0)};
             float u=MobileUnit19;
             Fill(x,y,width,height,Ink); Fill(x,y,2*u,height,tint);
@@ -35,17 +36,29 @@ namespace LastShutter
             while(font>lower && mobileStyle19.CalcHeight(mobileContent19,rect.width)>rect.height)mobileStyle19.fontSize=--font;
             GUI.color=Color.white;GUI.Label(rect,mobileContent19,mobileStyle19);
         }
+        // Keep objective text at native CSS resolution; no layout/DOM work on unchanged frames.
+        // Only presentation is bridged; a hidden objective never changes progress or marker logic.
+        string postedTask21,postedMeta21;
+        int postedStamina21=-1;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal")]static extern void TW21_UIObjective(string task,string meta,int stamina);
+#endif
+        void MobileObjective21(string task,string meta,float stamina){
+#if UNITY_WEBGL && !UNITY_EDITOR
+            int st=Mathf.RoundToInt(Mathf.Clamp01(stamina)*25);
+            if(postedTask21==task && postedMeta21==meta && st==postedStamina21)return;
+            postedTask21=task;postedMeta21=meta;postedStamina21=st;
+            TW21_UIObjective(task??"",meta??"",st*4);
+#endif
+        }
         void MobileSoloHUD19(Camera camera,int leg,Vector3 goal,int prompt,bool hidden,float stamina,float danger,bool muted,Vector3 player,int relay,string notice,bool warn) {
-            float u=MobileUnit19,left=8*u,top=6*u;
+            float u=MobileUnit19;
             var accent=leg==6?Tide:Gold;
-            float available=w-92*u-left,ow=Mathf.Min(377*u,available*.64f);
-            Card19(left,top,ow,43*u,CurrentTask(player,leg),16,Paper);
-            Fill(left,top+42*u,ow,2*u,Rim); Fill(left,top+42*u,ow*Mathf.Clamp01(stamina),2*u,accent);
             string floor=player.y< -8.5f?"B2":Dock?"B1":BetweenFloors(player)?L10n.T("TRANSIT","TRANSIT"):player.y>=2?"L2":"G";
             string right=Chapters[leg]+"   /   "+floor;
             if(Dock)right+="   "+Mathf.RoundToInt(100f*Mathf.Clamp01(DockProgress))+"%";
             if(muted)right+=L10n.T("   MUTED","   SENYAP");
-            Card19(left+ow+5*u,top,Mathf.Min(176*u,available-ow-8*u),26*u,right,13,Tide,true);
+            MobileObjective21(CurrentTask(player,leg),right,stamina);
             string alert=!string.IsNullOrEmpty(notice)?notice:SoundCue;
             if(string.IsNullOrEmpty(alert)&&DockPursuit)alert=L10n.T("She is in the loading bay","Dia sudah di dok pemunggahan");
             float mid=w*.5f,cw=w*.47f;
@@ -63,12 +76,10 @@ namespace LastShutter
             if(danger>.3f&&!ReducedMotion){var tint=new Color(.65f,.1f,.04f,(danger-.3f)*.7f);Fill(0,0,w,2*u,tint);Fill(0,h-2*u,w,2*u,tint);}
         }
         void MobilePairHUD19(CoopSessionState d,int who,Vector3 p,Vector3 buddy,bool live,Camera camera,Vector3 goal,string marker,string order,string prompt,int id,float stamina,float threat,bool mute,string caption,bool warn,string signal,Vector3 ping,string pingLabel,bool hidden) {
-            float u=MobileUnit19,left=8*u,top=6*u,mid=w*.5f;
+            float u=MobileUnit19,mid=w*.5f,cw=w*.47f;
             bool locked=(d.down&(1<<who))!=0;
-            float available=w-92*u-left,ow=Mathf.Min(377*u,available*.64f),rw=Mathf.Min(210*u,available-ow-8*u),cw=w*.47f;
-            Card19(left,top,ow,43*u,order,16,Paper); Fill(left,top+42*u,ow,2*u,Rim);Fill(left,top+42*u,ow*Mathf.Clamp01(stamina),2*u,Badge(who));
             string mate=live?CoopZone(buddy):L10n.T("Awaiting partner","Menunggu rakan");
-            Card19(left+ow+5*u,top,rw,34*u,(who==0?"02  /  ":"01  /  ")+mate,13,live?Tide:Grey,true);
+            MobileObjective21(order,(who==0?"02  /  ":"01  /  ")+mate,stamina);
             var alert=!string.IsNullOrEmpty(signal)?signal:caption;
             if(!string.IsNullOrEmpty(alert))Card19(mid-cw*.5f,53*u,cw,37*u,alert,13,warn||d.down!=0?Danger:Tide,true);
             if(locked) {
